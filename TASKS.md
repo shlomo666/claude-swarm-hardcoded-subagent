@@ -88,7 +88,7 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 - [x] 7.2 Skill install via npx verification: Verify `npx <github-repo-or-local-path> install --target ./.claude` works. Confirm files exist: `./.claude/skills/architect/SKILL.md`, `./.claude/skills/architect/references/QUICKSTART.md`, `./.claude/skills/architect/assets/workflow-template.ts`. Run `doctor` and ensure it passes.
 
-- [ ] 7.3 Notebook semantics verification: Run Script 1 (define), confirm `./.architect/workspaces/default/session.json` created with agent definition and sessionId. Run Script 2 (resume), confirm it resumes prior context. Verify reset story works (delete workspace dir or `architect reset`).
+- [x] 7.3 Notebook semantics verification: Run Script 1 (define), confirm `./.architect/workspaces/default/session.json` created with agent definition and sessionId. Run Script 2 (resume), confirm it resumes prior context. Verify reset story works (delete workspace dir or `architect reset`).
 
 ---
 

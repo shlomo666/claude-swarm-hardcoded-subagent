@@ -963,3 +963,43 @@ Files created:
 
 Files modified:
 - TASKS.md (marked task 7.2 complete)
+
+## 2026-01-18: Task 7.3 - Notebook semantics verification
+
+Completed Task 7.3 in Section 7 - Acceptance criteria verification:
+- Verified Script 1 (define) creates `./.architect/workspaces/default/session.json`
+- Verified state file contains valid JSON with workspaceId and agents record
+- Verified agent state includes name, systemPrompt, and sessionId (after first query)
+- Verified Script 2 (resume) can retrieve agent with persisted sessionId
+- Verified agent systemPrompt is preserved across define/resume cycles
+- Verified multiple agents can coexist in same workspace
+- Verified reset story works:
+  - `deleteWorkspace()` removes workspace directory
+  - `rm -rf` on workspace dir effectively resets state
+  - Reset preserves other workspaces
+  - After reset, `readStateSync()` returns new empty state
+- Verified environment variable overrides:
+  - `ARCHITECT_WORKSPACE_KEY` changes workspace location
+  - `ARCHITECT_SESSION_FILE` overrides state file path
+- Verified example scripts structure:
+  - `02-define-planner.ts` uses `Agent.define("planner", ...)`
+  - `03-resume-planner.ts` uses `Agent.resume("planner")`
+  - Both scripts reference same state file location
+  - Scripts use same agent name for continuity
+
+Created `tests/acceptance-7.3-notebook-semantics.test.ts` with 34 tests covering:
+- Script 1 (define) creates session.json (8 tests)
+- Script 2 (resume) resumes prior context (5 tests)
+- Reset story (delete workspace dir) (6 tests)
+- Example scripts structure verification (8 tests)
+- Environment variable overrides (2 tests)
+- State file schema validation (5 tests)
+
+All 685 tests pass (34 new + 651 existing)
+TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- tests/acceptance-7.3-notebook-semantics.test.ts
+
+Files modified:
+- TASKS.md (marked task 7.3 complete)
