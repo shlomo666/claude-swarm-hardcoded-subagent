@@ -76,7 +76,7 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 ## 6) Docs (v0 + roadmap documentation only)
 
-- [ ] 6.1 Add docs/ROADMAP.md: Copy post-v0 roadmap bullets from `PLAN.md`, add top note "Do not implement in v0".
+- [x] 6.1 Add docs/ROADMAP.md: Copy post-v0 roadmap bullets from `PLAN.md`, add top note "Do not implement in v0".
 
 - [ ] 6.2 Decide poc/artitect-dynamic-swarm.md location: Keep under `poc/` as source document, or move/rename into `docs/` and update references.
 

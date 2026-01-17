@@ -32,7 +32,12 @@ test("docs/ is a directory", () => {
   assert.ok(stats.isDirectory(), "docs/ should be a directory");
 });
 
-test("docs/.gitkeep exists to track empty directory", () => {
+test("docs/ROADMAP.md exists", () => {
+  const roadmapPath = join(DOCS_DIR, "ROADMAP.md");
+  assert.ok(existsSync(roadmapPath), "docs/ROADMAP.md should exist");
+});
+
+test("docs/.gitkeep does not exist (replaced by ROADMAP.md)", () => {
   const gitkeepPath = join(DOCS_DIR, ".gitkeep");
-  assert.ok(existsSync(gitkeepPath), "docs/.gitkeep should exist to track the directory in git");
+  assert.ok(!existsSync(gitkeepPath), "docs/.gitkeep should not exist now that ROADMAP.md exists");
 });

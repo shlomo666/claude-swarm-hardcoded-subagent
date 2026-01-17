@@ -800,3 +800,47 @@ Files created:
 
 Files modified:
 - examples/README.md
+## 2026-01-18: Task 6.1 - Add docs/ROADMAP.md
+
+Completed Task 6.1 in Milestone 6 - Docs:
+- Created `docs/ROADMAP.md` with post-v0 roadmap content from PLAN.md:
+  - **Top note warning**: "Do not implement these features in v0"
+  - **Redis-backed workspace channels section**:
+    - SDK installs/uses local Redis if missing
+    - Dedicated Redis server on non-default, randomly-chosen free port
+    - Port persistence in state file or ARCHITECT_REDIS_URL
+    - Redis Streams for channel history and late-joining agent catch-up
+    - Channel concepts: stream:workflow, stream:agent, stream:thread
+  - **SDK tool expansion section**:
+    - First-class tool registry with stable tool IDs, schemas, permission gating
+    - Built-in tools (filesystem, git, http, parsing, etc.)
+    - Optional MCP wiring for external tool servers
+    - Minimal surface area principle maintained
+  - **Current v0 boundaries section** (for reference):
+    - No Redis dependency or process management
+    - No Agent/Channel/Workflow/Inspector abstraction layer
+    - No custom tool framework beyond SDK
+    - Reference to PLAN.md for complete v0 specification
+- Removed `docs/.gitkeep` (replaced by ROADMAP.md)
+- Updated `tests/examples-docs-structure.test.ts`:
+  - Changed .gitkeep test to check for ROADMAP.md
+  - Added test to verify .gitkeep no longer exists
+- Created `tests/roadmap.test.ts` with 23 tests covering:
+  - ROADMAP.md existence (3 tests)
+  - Do-not-implement warning (2 tests)
+  - Redis roadmap content (5 tests)
+  - SDK tool expansion content (5 tests)
+  - v0 boundaries section (4 tests)
+  - Document structure (4 tests)
+- All 578 tests pass (23 new + 555 existing)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- docs/ROADMAP.md
+- tests/roadmap.test.ts
+
+Files modified:
+- tests/examples-docs-structure.test.ts
+
+Files removed:
+- docs/.gitkeep
