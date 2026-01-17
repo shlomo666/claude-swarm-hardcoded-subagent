@@ -751,3 +751,52 @@ Files created:
 
 Files modified:
 - examples/README.md
+
+## 2026-01-18: Task 5.2 - Create notebook semantics smoke scripts
+
+Completed Task 5.2 in Milestone 5 - Examples:
+- Created `examples/02-define-planner.ts` (Script 1 of 2):
+  - Imports `Agent` from `@shlomo/architect`
+  - Defines agent "planner" with concise system prompt for task breakdown
+  - Seeds agent memory with project context (React, TypeScript, pnpm)
+  - Instructs agent to remember the seeded information
+  - Prints response and hints to run 03-resume-planner.ts next
+  - Includes documentation comment with usage and state file location
+- Created `examples/03-resume-planner.ts` (Script 2 of 2):
+  - Imports `Agent` from `@shlomo/architect`
+  - Uses `Agent.resume("planner")` to resume the defined agent
+  - Does NOT use `Agent.define()` (only resume)
+  - Asks agent to recall the seeded tech stack context
+  - Demonstrates state persistence across separate process runs
+  - References 02-define-planner.ts in documentation
+- Updated `examples/README.md`:
+  - Documented both 02 and 03 examples with run commands
+  - Removed "coming soon" markers
+  - Added section explaining the notebook semantics demonstration
+  - Added step-by-step sequence for running the full demo
+  - Added reset story commands for re-running the demo
+- Created `tests/notebook-semantics-examples.test.ts` with 39 tests covering:
+  - 02-define-planner.ts existence tests (2 tests)
+  - 02-define-planner.ts SDK import tests (1 test)
+  - 02-define-planner.ts Agent.define() tests (3 tests)
+  - 02-define-planner.ts Memory seeding tests (3 tests)
+  - 02-define-planner.ts Output tests (2 tests)
+  - 02-define-planner.ts Documentation tests (3 tests)
+  - 03-resume-planner.ts existence tests (2 tests)
+  - 03-resume-planner.ts SDK import tests (1 test)
+  - 03-resume-planner.ts Agent.resume() tests (3 tests)
+  - 03-resume-planner.ts Memory recall tests (2 tests)
+  - 03-resume-planner.ts Output tests (2 tests)
+  - 03-resume-planner.ts Documentation tests (4 tests)
+  - Cross-script consistency tests (3 tests)
+  - README.md documentation tests (8 tests)
+- All 555 tests pass (39 new + 516 existing)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- examples/02-define-planner.ts
+- examples/03-resume-planner.ts
+- tests/notebook-semantics-examples.test.ts
+
+Files modified:
+- examples/README.md

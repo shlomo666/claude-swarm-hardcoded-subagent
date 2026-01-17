@@ -68,7 +68,7 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 - [x] 5.1 Create v0 hello example: Create `examples/01-hello.ts` accepting argv prompt with default, using `Agent.define()` with simple system prompt, printing assistant output. Add `examples/README.md` with canonical commands (`pnpm install`, `npx tsx examples/01-hello.ts "Hello"`).
 
-- [ ] 5.2 Create notebook semantics smoke scripts: Add `examples/02-define-planner.ts` (defines `planner`, runs prompt seeding memory). Add `examples/03-resume-planner.ts` (resumes `planner`, asks to recall seeded memory). Ensure scripts work across separate process runs using persisted `session.json`.
+- [x] 5.2 Create notebook semantics smoke scripts: Add `examples/02-define-planner.ts` (defines `planner`, runs prompt seeding memory). Add `examples/03-resume-planner.ts` (resumes `planner`, asks to recall seeded memory). Ensure scripts work across separate process runs using persisted `session.json`.
 
 - [ ] 5.3 Optional: migrate/curate POC examples: Decide which `poc/examples/*` remain valuable. Move selected examples to `examples/`, update imports to use `@shlomo/architect`, update paths in README.
 

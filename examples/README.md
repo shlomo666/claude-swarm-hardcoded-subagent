@@ -36,11 +36,37 @@ npx tsx examples/01-hello.ts "Hello! What's 2 + 2?"
 
 ### 02-define-planner.ts
 
-Defines a planner agent and seeds its memory (coming soon).
+Defines a planner agent and seeds its memory with project context. This demonstrates the first half of "notebook semantics" - creating an agent and giving it information to remember.
+
+```bash
+npx tsx examples/02-define-planner.ts
+```
 
 ### 03-resume-planner.ts
 
-Resumes the planner agent from a previous session (coming soon).
+Resumes the planner agent from a previous session and asks it to recall seeded memory. This demonstrates the second half of "notebook semantics" - resuming an agent in a separate process and verifying context persistence.
+
+```bash
+# Run after 02-define-planner.ts
+npx tsx examples/03-resume-planner.ts
+```
+
+### Running the notebook semantics demonstration
+
+To verify state persistence across process runs:
+
+```bash
+# 1. Define the planner and seed its memory
+npx tsx examples/02-define-planner.ts
+
+# 2. Resume in a new process and recall the context
+npx tsx examples/03-resume-planner.ts
+
+# 3. (Optional) Reset and try again
+rm -rf .architect/workspaces/default
+npx tsx examples/02-define-planner.ts
+npx tsx examples/03-resume-planner.ts
+```
 
 ## Notes
 
