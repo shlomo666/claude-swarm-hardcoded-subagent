@@ -253,3 +253,40 @@ Files created:
 
 Files modified:
 - sdk/src/index.ts
+
+## 2026-01-18: Task 2.3 - Implement minimal Agent wrapper API
+
+Completed Task 2.3 in Milestone 1 - v0 SDK package:
+- Created `sdk/src/agent.ts` with the Agent class providing "Jupyter Notebook semantics":
+  - **Agent.define(name, systemPrompt, options?)**: Creates a new agent with:
+    - Name validation (must start with letter, alphanumeric/dash/underscore only, max 64 chars)
+    - State persistence to workspace state file
+    - Collision behavior: preserves existing sessionId when redefining (allows prompt iteration)
+    - Options: workspaceKey, model (default: "claude-sonnet-4-5")
+  - **Agent.resume(name, options?)**: Resumes an existing agent by:
+    - Loading agent state from workspace
+    - Throwing error if agent doesn't exist
+    - Returning instance with sessionId for conversation continuation
+  - **.run(prompt, options?)**: Executes a query with:
+    - Building query() invocation with systemPrompt and resume option
+    - Stream handling to capture session_id from system/init message
+    - Collecting text blocks from assistant messages
+    - Persisting sessionId after successful query
+    - Returns collected assistant text
+  - **getSessionId()**: Returns current session ID (undefined if no session exists)
+- Updated `sdk/src/index.ts` to export Agent class and option types
+- Created `tests/agent.test.ts` with 46 tests covering:
+  - Agent.define (11 tests): creation, persistence, model options, session preservation, validation
+  - Agent.resume (6 tests): resuming agents, session IDs, workspace isolation
+  - Agent.getSessionId (2 tests): new agents, resumed agents
+  - Agent name validation (22 tests): valid names, invalid names (various patterns)
+  - Multiple agents in workspace (5 tests): coexistence, non-interference
+- All 176 tests pass (46 new + 130 existing)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- sdk/src/agent.ts
+- tests/agent.test.ts
+
+Files modified:
+- sdk/src/index.ts

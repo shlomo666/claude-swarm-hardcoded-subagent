@@ -6,6 +6,9 @@
  * @packageDocumentation
  */
 
+// Agent wrapper API (Task 2.3)
+export { Agent, type AgentDefineOptions, type AgentRunOptions } from "./agent.js";
+
 // State file schema and IO utilities (Task 2.2)
 export {
   // Types
