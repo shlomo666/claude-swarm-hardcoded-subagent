@@ -10,6 +10,9 @@
     "test": "pnpm -r test",
     "lint": "pnpm -r lint"
   },
+  "dependencies": {
+    "@shlomo/architect": "workspace:*"
+  },
   "devDependencies": {
     "typescript": "^5.3.3",
     "tsx": "^4.7.0",

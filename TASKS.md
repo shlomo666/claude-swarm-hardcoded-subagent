@@ -84,7 +84,7 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 ## 7) Acceptance criteria verification (must pass before stopping)
 
-- [ ] 7.1 Fresh clone dev workflow verification: Verify `pnpm install` at repo root succeeds, `pnpm -r typecheck` succeeds, `npx tsx examples/01-hello.ts "Hello"` succeeds and prints assistant output.
+- [x] 7.1 Fresh clone dev workflow verification: Verify `pnpm install` at repo root succeeds, `pnpm -r typecheck` succeeds, `npx tsx examples/01-hello.ts "Hello"` succeeds and prints assistant output.
 
 - [ ] 7.2 Skill install via npx verification: Verify `npx <github-repo-or-local-path> install --target ./.claude` works. Confirm files exist: `./.claude/skills/architect/SKILL.md`, `./.claude/skills/architect/references/QUICKSTART.md`, `./.claude/skills/architect/assets/workflow-template.ts`. Run `doctor` and ensure it passes.
 

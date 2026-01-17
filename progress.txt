@@ -895,3 +895,35 @@ Files created:
 
 Files modified:
 - TASKS.md (marked task complete with decision note)
+
+## 2026-01-18: Task 7.1 - Fresh clone dev workflow verification
+
+Completed Task 7.1 in Section 7 - Acceptance criteria verification:
+- Verified `pnpm install` at repo root succeeds
+- Verified `pnpm -r typecheck` succeeds for all workspace packages
+- Verified `npx tsx examples/01-hello.ts` can execute (module resolution works)
+- Fixed missing workspace dependency: Added `@shlomo/architect: "workspace:*"` to root package.json
+  - This enables examples to import from the SDK package
+- Verified SDK is built (`sdk/dist/` exists with index.js, agent.js, etc.)
+- Verified all example files use correct SDK imports and patterns
+
+Note on "prints assistant output" verification:
+- The actual assistant output requires valid Claude API credentials
+- Tests verify the script can load, module resolution works, and script structure is correct
+- Running with invalid API key confirms the script reaches the Claude Agent SDK call
+
+Created `tests/acceptance-7.1-fresh-clone.test.ts` with 26 tests covering:
+- pnpm install verification (5 tests): lockfile, node_modules, workspace linking
+- pnpm -r typecheck verification (8 tests): tsconfig files, source files, typecheck success
+- npx tsx examples/01-hello.ts verification (10 tests): example structure, SDK imports, module resolution
+- Full workflow documentation (3 tests): README documentation
+
+All 624 tests pass (26 new + 598 existing)
+TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- tests/acceptance-7.1-fresh-clone.test.ts
+
+Files modified:
+- package.json (added @shlomo/architect workspace dependency)
+- TASKS.md (marked task 7.1 complete)

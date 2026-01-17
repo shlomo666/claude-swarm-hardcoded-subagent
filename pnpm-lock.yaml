@@ -7,6 +7,10 @@ settings:
 importers:
 
   .:
+    dependencies:
+      '@shlomo/architect':
+        specifier: workspace:*
+        version: link:sdk
     devDependencies:
       '@types/node':
         specifier: ^20.11.0
