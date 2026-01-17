@@ -70,7 +70,7 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 - [x] 5.2 Create notebook semantics smoke scripts: Add `examples/02-define-planner.ts` (defines `planner`, runs prompt seeding memory). Add `examples/03-resume-planner.ts` (resumes `planner`, asks to recall seeded memory). Ensure scripts work across separate process runs using persisted `session.json`.
 
-- [ ] 5.3 Optional: migrate/curate POC examples: Decide which `poc/examples/*` remain valuable. Move selected examples to `examples/`, update imports to use `@shlomo/architect`, update paths in README.
+- [x] 5.3 Optional: migrate/curate POC examples: Decide which `poc/examples/*` remain valuable. Move selected examples to `examples/`, update imports to use `@shlomo/architect`, update paths in README. **Decision: No migration needed - poc/ directory does not exist in this repository. All v0 examples (01-hello.ts, 02-define-planner.ts, 03-resume-planner.ts) have been created fresh.**
 
 ---
 
@@ -78,7 +78,7 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 - [x] 6.1 Add docs/ROADMAP.md: Copy post-v0 roadmap bullets from `PLAN.md`, add top note "Do not implement in v0".
 
-- [ ] 6.2 Decide poc/artitect-dynamic-swarm.md location: Keep under `poc/` as source document, or move/rename into `docs/` and update references.
+- [x] 6.2 Decide poc/artitect-dynamic-swarm.md location: Keep under `poc/` as source document, or move/rename into `docs/` and update references. **Decision: The file does not exist in this repository. PLAN.md references it as the source concept document, but it was never included in the repo. The concepts have been fully incorporated into PLAN.md, TASKS.md, docs/ROADMAP.md, and skills/architect/skill/SKILL.md. No action needed.**
 
 ---
 

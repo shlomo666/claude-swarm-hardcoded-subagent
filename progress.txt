@@ -844,3 +844,54 @@ Files modified:
 
 Files removed:
 - docs/.gitkeep
+
+## 2026-01-18: Task 5.3 - Optional: migrate/curate POC examples (Decision: No-op)
+
+Completed Task 5.3 in Milestone 5 - Examples:
+- **Decision: No migration needed** - the `poc/` directory does not exist in this repository
+- Verified no `poc/` directory exists
+- Verified no `poc/examples/` directory exists
+- All v0 examples have been created fresh in `examples/`:
+  - `examples/01-hello.ts` (Task 5.1)
+  - `examples/02-define-planner.ts` (Task 5.2)
+  - `examples/03-resume-planner.ts` (Task 5.2)
+- `examples/README.md` documents SDK usage with `@shlomo/architect`
+- Created `tests/poc-examples-migration.test.ts` with 10 tests validating:
+  - POC directory verification (2 tests): poc/ and poc/examples/ don't exist
+  - examples/ directory content (6 tests): README.md, all example files exist
+  - Decision documentation (2 tests): SDK usage and npx tsx in README
+- All 598 tests pass (10 new + 588 existing)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- tests/poc-examples-migration.test.ts
+
+Files modified:
+- TASKS.md (marked task complete with decision note)
+
+## 2026-01-18: Task 6.2 - Decide poc/artitect-dynamic-swarm.md location (Decision: No-op)
+
+Completed Task 6.2 in Milestone 6 - Docs:
+- **Decision: No action needed** - the `artitect-dynamic-swarm.md` file does not exist in this repository
+- Verified file doesn't exist at:
+  - `poc/artitect-dynamic-swarm.md`
+  - `docs/artitect-dynamic-swarm.md`
+  - Root `artitect-dynamic-swarm.md`
+- PLAN.md references it as the source concept document, but it was never included in the repo
+- The concepts from the source document have been fully incorporated into:
+  - `PLAN.md` (v0 implementation plan with Goals, Notebook semantics, Agent API)
+  - `TASKS.md` (executable task breakdown)
+  - `docs/ROADMAP.md` (post-v0 Redis and tool expansion roadmap)
+  - `skills/architect/skill/SKILL.md` (user-facing skill documentation)
+- Created `tests/artitect-doc-location.test.ts` with 10 tests validating:
+  - Source document verification (3 tests): file doesn't exist anywhere
+  - Concept incorporation (4 tests): PLAN.md, ROADMAP.md, SKILL.md, TASKS.md exist
+  - Documentation completeness (3 tests): key concepts present in docs
+- All 598 tests pass (20 new tests total for 5.3 and 6.2)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- tests/artitect-doc-location.test.ts
+
+Files modified:
+- TASKS.md (marked task complete with decision note)
