@@ -24,3 +24,24 @@ Files created:
 - tests/package-json.test.ts
 - node_modules/ (via pnpm install)
 - pnpm-lock.yaml
+
+## 2026-01-18: Task 1.1.3 - Add root tsconfig.json
+
+Completed the third task in Milestone 0 - Repo scaffold (section 1.1):
+- Created root `tsconfig.json` with base configuration for ESM TypeScript projects
+- Standardized compiler options:
+  - `target`: ES2022 (modern JavaScript features)
+  - `module`: NodeNext (ESM support for Node.js)
+  - `moduleResolution`: NodeNext (matches module setting)
+  - `strict`: true (full type safety)
+  - `types`: ["node"] (Node.js type definitions)
+- Added recommended settings: esModuleInterop, skipLibCheck, forceConsistentCasingInFileNames
+- Added declaration generation and source maps for debugging
+- Added isolatedModules and verbatimModuleSyntax for modern tooling compatibility
+- Design decision: Packages will extend this root tsconfig for consistency
+- Created tests in `tests/tsconfig.test.ts` to validate the configuration
+- All 10 tests pass (16 total including package.json tests)
+
+Files created:
+- tsconfig.json
+- tests/tsconfig.test.ts

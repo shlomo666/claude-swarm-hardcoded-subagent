@@ -47,9 +47,9 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
     - [x] `pnpm -r typecheck`
     - [x] `pnpm -r build` (optional; align with chosen build strategy)
   - [x] Add dev tooling dependencies (at root or per package) consistent with the chosen build strategy.
-- [ ] Add root `tsconfig.json` (base config).
-  - [ ] Standardize `target`, `module`, `moduleResolution`, `strict`, and `types`.
-  - [ ] Decide whether packages extend the root tsconfig or each package is self-contained.
+- [x] Add root `tsconfig.json` (base config).
+  - [x] Standardize `target`, `module`, `moduleResolution`, `strict`, and `types`.
+  - [x] Decide whether packages extend the root tsconfig or each package is self-contained.
 - [ ] Add root `.gitignore`.
   - [ ] Ignore `node_modules/`, `dist/`, `*.tsbuildinfo`.
   - [ ] Ignore v0 state dirs: `/.architect/` (and any other state path you implement).
