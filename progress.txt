@@ -672,3 +672,45 @@ Files modified:
 
 Files removed:
 - skills/architect/skill/references/.gitkeep
+
+## 2026-01-18: Task 4.3 - Add workflow template asset
+
+Completed Task 4.3 in Milestone 1 - Skill payload content:
+- Created `skills/architect/skill/assets/workflow-template.ts` as the canonical workflow template:
+  - **SDK Import**: `import { Agent } from "@shlomo/architect"`
+  - **Agent.define() demonstration**: Creates agent named "assistant" with system prompt
+  - **User prompt handling**:
+    - Accepts prompt from command line: `process.argv[2]`
+    - Accepts prompt from environment variable: `process.env.PROMPT`
+    - Has default fallback prompt for when neither is provided
+  - **.run() demonstration**: Runs agent with user prompt and captures result
+  - **Output**: Prints result with `console.log()`
+  - **Documentation**: Usage examples for npx tsx, command-line args, and env vars
+  - **Concise**: Under 30 lines, short and canonical as required
+- Removed `skills/architect/skill/assets/.gitkeep` (replaced by workflow-template.ts)
+- Updated `tests/skills-architect-structure.test.ts`:
+  - Changed .gitkeep test to check for workflow-template.ts
+- Created `tests/workflow-template.test.ts` with 22 tests covering:
+  - Existence tests (3 tests): file exists, not empty, .gitkeep removed
+  - SDK import tests (1 test): imports Agent from @shlomo/architect
+  - Agent.define() tests (3 tests): demonstrates define, name argument, system prompt
+  - .run() tests (2 tests): demonstrates run, passes prompt
+  - User prompt handling (3 tests): argv, env var, default fallback
+  - Output tests (2 tests): console.log, captures result
+  - Documentation tests (3 tests): usage docs, npx tsx, canonical template
+  - Async/await tests (1 test): top-level await
+  - Conciseness tests (1 test): under 50 lines
+  - Integration tests (1 test): matches SKILL.md pattern
+  - TypeScript validity tests (2 tests): valid structure, no extension in import
+- All 485 tests pass (22 new + 463 existing)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- skills/architect/skill/assets/workflow-template.ts
+- tests/workflow-template.test.ts
+
+Files modified:
+- tests/skills-architect-structure.test.ts
+
+Files removed:
+- skills/architect/skill/assets/.gitkeep
