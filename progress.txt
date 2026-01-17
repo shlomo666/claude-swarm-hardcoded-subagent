@@ -714,3 +714,40 @@ Files modified:
 
 Files removed:
 - skills/architect/skill/assets/.gitkeep
+
+## 2026-01-18: Task 5.1 - Create v0 hello example
+
+Completed Task 5.1 in Milestone 5 - Examples:
+- Created `examples/01-hello.ts` with basic hello world example:
+  - Imports `Agent` from `@shlomo/architect`
+  - Defines agent "hello-assistant" with simple system prompt
+  - Accepts prompt from command line `process.argv[2]` with default fallback
+  - Runs agent with `.run()` and prints response with `console.log()`
+  - Includes usage documentation in comments
+  - Clean, minimal implementation (under 30 lines)
+- Updated `examples/README.md` with canonical commands:
+  - Added API credentials prerequisite (`ANTHROPIC_API_KEY`)
+  - Added specific section for `01-hello.ts` with code blocks
+  - Documented running with default prompt: `npx tsx examples/01-hello.ts`
+  - Documented running with custom prompt: `npx tsx examples/01-hello.ts "Hello! What's 2 + 2?"`
+  - Marked upcoming examples (02, 03) as "coming soon"
+- Created `tests/hello-example.test.ts` with 31 tests covering:
+  - Existence tests (2 tests): file exists, not empty
+  - SDK import tests (2 tests): correct import, no extension
+  - Agent.define() tests (4 tests): demonstrates define, name, system prompt, simple prompt
+  - .run() tests (3 tests): demonstrates run, passes prompt, captures result
+  - User prompt handling (2 tests): argv support, default fallback
+  - Output tests (2 tests): console.log, prints response
+  - Documentation tests (3 tests): doc comment, npx tsx, usage mention
+  - Async/await tests (2 tests): await define, await run
+  - Simplicity tests (2 tests): under 40 lines, no advanced features
+  - README.md tests (9 tests): documents example, canonical commands, prerequisites, state persistence
+- All 516 tests pass (31 new + 485 existing)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- examples/01-hello.ts
+- tests/hello-example.test.ts
+
+Files modified:
+- examples/README.md

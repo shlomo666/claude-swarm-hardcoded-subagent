@@ -6,6 +6,7 @@ This directory contains runnable TypeScript workflow scripts demonstrating the A
 
 - Node.js >= 18.0.0
 - pnpm (for workspace management)
+- Valid Claude API credentials (via `ANTHROPIC_API_KEY` environment variable)
 
 ## Running Examples
 
@@ -21,11 +22,25 @@ npx tsx examples/<example-name>.ts
 
 ## Available Examples
 
-Examples will be added as part of Milestone 5 of the v0 implementation:
+### 01-hello.ts
 
-- `01-hello.ts` - Basic hello world demonstrating `Agent.define()` and `.run()`
-- `02-define-planner.ts` - Defines a planner agent and seeds its memory
-- `03-resume-planner.ts` - Resumes the planner agent from a previous session
+Basic hello world demonstrating `Agent.define()` and `.run()`.
+
+```bash
+# Run with default prompt
+npx tsx examples/01-hello.ts
+
+# Run with custom prompt
+npx tsx examples/01-hello.ts "Hello! What's 2 + 2?"
+```
+
+### 02-define-planner.ts
+
+Defines a planner agent and seeds its memory (coming soon).
+
+### 03-resume-planner.ts
+
+Resumes the planner agent from a previous session (coming soon).
 
 ## Notes
 
