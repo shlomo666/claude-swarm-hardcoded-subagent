@@ -927,3 +927,39 @@ Files created:
 Files modified:
 - package.json (added @shlomo/architect workspace dependency)
 - TASKS.md (marked task 7.1 complete)
+
+## 2026-01-18: Task 7.2 - Skill install via npx verification
+
+Completed Task 7.2 in Section 7 - Acceptance criteria verification:
+- Verified skill installer CLI works via `node dist/cli.js install --target <path>`
+- Verified all expected files are installed:
+  - `./.claude/skills/architect/SKILL.md`
+  - `./.claude/skills/architect/references/QUICKSTART.md`
+  - `./.claude/skills/architect/references/PATTERNS.md`
+  - `./.claude/skills/architect/assets/workflow-template.ts`
+  - `./.claude/skills/architect/node_modules/@shlomo/architect/` (SDK)
+- Verified `doctor` command passes after installation
+- Verified uninstall command works correctly
+- Verified help and version commands work
+
+Created `tests/acceptance-7.2-skill-install.test.ts` with 27 tests covering:
+- Skill install via CLI (4 tests): CLI build verification, payload source, install command, directory structure
+- Installed files verification (11 tests): SKILL.md, QUICKSTART.md, PATTERNS.md, workflow-template.ts, SDK installation
+- Doctor command verification (5 tests): doctor passes, reports all checks, verifies SKILL.md/template/SDK
+- npx invocation simulation (3 tests): relative path, -t shorthand, default target
+- Uninstall verification (2 tests): uninstall command, directory removal
+- Help and version commands (2 tests): help output, version output
+
+All 651 tests pass (624 existing + 27 new)
+TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Note on npx verification:
+- Since the package is not published to npm, tests verify the CLI via direct `node dist/cli.js` invocation
+- This is equivalent to npx invocation behavior since npx ultimately runs the bin entry
+- The CLI supports all expected options: `--target`, `-t`, `install`, `uninstall`, `doctor`, `help`, `version`
+
+Files created:
+- tests/acceptance-7.2-skill-install.test.ts
+
+Files modified:
+- TASKS.md (marked task 7.2 complete)
