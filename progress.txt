@@ -217,3 +217,39 @@ Files modified:
 
 Files removed:
 - sdk/src/.gitkeep
+
+## 2026-01-18: Task 2.2 - Define state file schema and file IO utilities
+
+Completed Task 2.2 in Milestone 1 - v0 SDK package:
+- Created `sdk/src/state.ts` with comprehensive state management utilities:
+  - **State schema types**: `AgentState` (name, systemPrompt, sessionId) and `WorkspaceState` (workspaceId, agents record)
+  - **Path resolution**: `getWorkspaceDir()`, `getStateFilePath()`, `sanitizeWorkspaceKey()`
+    - Default location: `.architect/workspaces/<workspaceKey>/session.json`
+    - `ARCHITECT_SESSION_FILE` env var override for absolute path
+    - `ARCHITECT_WORKSPACE_KEY` env var for workspace selection (default: "default")
+    - Workspace key sanitization (replace unsafe chars, limit length, prevent dots)
+  - **State file IO**:
+    - `readState()` / `readStateSync()` - handles missing file, invalid JSON, schema mismatch gracefully
+    - `writeState()` / `writeStateSync()` - atomic write (temp file + rename), creates parent dirs, pretty-prints JSON
+  - **Validation**: `isValidState()` type guard for runtime schema validation
+  - **Reset helpers**: `workspaceExists()`, `deleteWorkspace()` for the reset story
+- Updated `sdk/src/index.ts` to export all state utilities
+- Created `tests/state.test.ts` with 50 tests covering:
+  - sanitizeWorkspaceKey (8 tests)
+  - getWorkspaceDir (5 tests)
+  - getStateFilePath (5 tests)
+  - createEmptyState (3 tests)
+  - isValidState (12 tests)
+  - readState and writeState (7 tests)
+  - readStateSync and writeStateSync (3 tests)
+  - workspaceExists (3 tests)
+  - deleteWorkspace (4 tests)
+- All 133 tests pass
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- sdk/src/state.ts
+- tests/state.test.ts
+
+Files modified:
+- sdk/src/index.ts

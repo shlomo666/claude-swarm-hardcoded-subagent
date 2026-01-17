@@ -6,7 +6,23 @@
  * @packageDocumentation
  */
 
-// Placeholder for v0 API implementation
-// See Task 2.2+ for state file schema and Agent wrapper implementation
-
-export {};
+// State file schema and IO utilities (Task 2.2)
+export {
+  // Types
+  type AgentState,
+  type WorkspaceState,
+  // Path resolution
+  sanitizeWorkspaceKey,
+  getWorkspaceDir,
+  getStateFilePath,
+  // State file IO
+  createEmptyState,
+  isValidState,
+  readState,
+  readStateSync,
+  writeState,
+  writeStateSync,
+  // Reset helpers
+  workspaceExists,
+  deleteWorkspace,
+} from "./state.js";
