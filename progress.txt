@@ -91,3 +91,26 @@ Completed the first task in Milestone 0 - Target directory layout (section 1.2):
 Files created:
 - sdk/src/.gitkeep
 - tests/sdk-structure.test.ts
+
+## 2026-01-18: Task 1.2.2 - Create skills/architect/ package folder
+
+Completed the second task in Milestone 0 - Target directory layout (section 1.2):
+- Created `skills/architect/` directory at repo root
+- Created `skills/architect/src/` subdirectory for source files
+- Created `skills/architect/skill/` directory for skill payload
+- Created `skills/architect/skill/references/` subdirectory for reference documentation
+- Created `skills/architect/skill/assets/` subdirectory for template assets
+- Added `.gitkeep` files to track empty directories in git:
+  - `skills/architect/src/.gitkeep`
+  - `skills/architect/skill/.gitkeep`
+  - `skills/architect/skill/references/.gitkeep`
+  - `skills/architect/skill/assets/.gitkeep`
+- Created tests in `tests/skills-architect-structure.test.ts` to validate the directory structure
+- All 51 tests pass (16 new skills/architect structure tests + 35 existing tests)
+
+Files created:
+- skills/architect/src/.gitkeep
+- skills/architect/skill/.gitkeep
+- skills/architect/skill/references/.gitkeep
+- skills/architect/skill/assets/.gitkeep
+- tests/skills-architect-structure.test.ts
