@@ -35,6 +35,7 @@ import {
 } from "./paths.js";
 import { install } from "./install.js";
 import { uninstall } from "./uninstall.js";
+import { doctor } from "./doctor.js";
 
 // CLI version
 const VERSION = "0.0.1";
@@ -181,16 +182,14 @@ async function uninstallCommand(target: string): Promise<number> {
 
 /**
  * Doctor command - validates prerequisites and installation
- * Full implementation in Task 3.5
  */
 async function doctorCommand(target: string): Promise<number> {
-  const paths = getSkillPayloadPaths(target);
-  console.log(`Running doctor checks...`);
-  console.log(`  Target base:    ${resolveTargetPath(target)}`);
-  console.log(`  Skill dir:      ${paths.skillDir}`);
-  console.log(`  SKILL.md:       ${paths.skillMd}`);
-  console.log(`  SDK dir:        ${paths.sdkDir}`);
-  console.log("(Implementation pending - Task 3.5)");
+  const result = await doctor(target);
+
+  if (!result.success) {
+    return 1;
+  }
+
   return 0;
 }
 

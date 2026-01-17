@@ -530,3 +530,56 @@ Files created:
 
 Files modified:
 - skills/architect/src/cli.ts
+
+## 2026-01-18: Task 3.5 - Implement doctor command
+
+Completed Task 3.5 in Milestone 1 - Skill installer package:
+- Created `skills/architect/src/doctor.ts` with comprehensive validation functionality:
+  - **Runtime prerequisite checks**:
+    - `checkNodeVersion()`: Validates Node.js >= 18.0.0 with semver comparison
+    - `checkNpx()`: Validates npx availability in PATH with version detection
+    - `checkTsx()`: Validates tsx availability for TypeScript workflow scripts
+    - `checkClaudeAgentSdk()`: Validates @anthropic-ai/claude-agent-sdk is installed via npm/pnpm
+  - **Skill payload validation**:
+    - `checkSkillPayload(target, cwd?)`: Validates skill installation at target directory
+    - Checks: skill directory, SKILL.md, references directory, assets directory, workflow template, SDK installation
+    - Returns early if skill directory doesn't exist (skips remaining payload checks)
+  - **Utility functions**:
+    - `parseVersion(version)`: Parse semver version string to number array
+    - `compareVersions(a, b)`: Compare two semver versions (-1, 0, 1)
+    - `commandExists(command)`: Check if command exists in PATH (cross-platform)
+    - `getCommandVersion(command)`: Get version string from `--version` output
+    - `fileExists(path)`, `directoryExists(path)`: Async file/directory existence checks
+  - **Main doctor function**:
+    - `doctor(target, options?)`: Run all validation checks
+    - Returns `DoctorResult` with success status, checks array, and summary counts
+    - Options: `cwd` for path resolution, `log` callback, `skipPayloadChecks` flag
+    - Logs progress and issues with actionable remediation messages
+  - **Constants**: `MIN_NODE_VERSION` = "18.0.0"
+  - **Types**: `CheckResult`, `DoctorResult`, `DoctorOptions`
+- Updated `skills/architect/src/cli.ts`:
+  - Imports `doctor` function from `./doctor.js`
+  - Updated `doctorCommand()` to use the doctor function
+  - Returns exit code 0 on success, 1 on failure
+- Created `tests/doctor.test.ts` with 58 tests covering:
+  - Module structure (12 tests): exports all required functions and constants
+  - parseVersion (5 tests): simple versions, v prefix, extra parts, fewer parts, non-numeric
+  - compareVersions (7 tests): equality, less than, greater than, major/minor, lengths, v prefix
+  - commandExists (2 tests): existing (node), non-existent commands
+  - getCommandVersion (2 tests): returns version for node, null for non-existent
+  - checkNodeVersion (3 tests): returns CheckResult, passes for current Node, includes version in message
+  - checkNpx (2 tests): returns CheckResult, passes when npx available
+  - checkTsx (2 tests): returns CheckResult, helpful message when missing
+  - checkClaudeAgentSdk (2 tests): returns CheckResult, passes when SDK installed
+  - checkSkillPayload (8 tests): array results, fails without skill dir, skips when missing, checks all items, passes when complete, fails for missing SKILL.md/template/SDK
+  - doctor function (10 tests): returns DoctorResult, summary counts, logs progress, checks prerequisites, payload checks, skipPayloadChecks option, success/failure reporting, cwd option
+  - CLI integration (3 tests): import statement, function call, exit code handling
+- All 404 tests pass (58 new + 346 existing)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- skills/architect/src/doctor.ts
+- tests/doctor.test.ts
+
+Files modified:
+- skills/architect/src/cli.ts

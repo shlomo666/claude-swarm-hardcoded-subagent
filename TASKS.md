@@ -50,7 +50,7 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 - [x] 3.4 Implement uninstall command: Remove `<target>/skills/architect/` safely (no-op if missing, recursive delete if exists). Remove SDK/runtime payload if installed. Print what was removed and what was left behind (e.g., `.architect` state).
 
-- [ ] 3.5 Implement doctor command: Validate runtime prerequisites (Node version, `npx`, `tsx`, `@anthropic-ai/claude-agent-sdk` resolvable). Validate skill payload presence (`SKILL.md`, template, references exist). Optionally run smoke test script and surface actionable auth errors.
+- [x] 3.5 Implement doctor command: Validate runtime prerequisites (Node version, `npx`, `tsx`, `@anthropic-ai/claude-agent-sdk` resolvable). Validate skill payload presence (`SKILL.md`, template, references exist). Optionally run smoke test script and surface actionable auth errors.
 
 ---
 
