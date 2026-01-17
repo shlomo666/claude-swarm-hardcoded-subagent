@@ -44,7 +44,7 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 - [x] 3.1 Skill package scaffolding: Create `skills/architect/package.json` with `bin` entry (`architect-skill`), ensure packed files include `skill/**` payload, add minimal dependencies. Add `skills/architect/tsconfig.json` if needed. Implement CLI entrypoint `skills/architect/src/cli.ts` with subcommands: `install`, `uninstall`, `doctor` (optionally `reset`).
 
-- [ ] 3.2 CLI argument contract: Define stable CLI usage strings (`install --target <path>`, `uninstall --target <path>`, `doctor --target <path>`). Define what `--target` means (base dir containing `skills/`), derive skill dir path and SDK/runtime dir path. Set default `--target` value for v0.
+- [x] 3.2 CLI argument contract: Define stable CLI usage strings (`install --target <path>`, `uninstall --target <path>`, `doctor --target <path>`). Define what `--target` means (base dir containing `skills/`), derive skill dir path and SDK/runtime dir path. Set default `--target` value for v0.
 
 - [ ] 3.3 Implement install command: Implement target path resolution (accept relative, resolve to absolute, create if missing). Copy skill payload (`skills/architect/skill/**` → `<target>/skills/architect/**`). Make SDK available post-install (copy SDK output, ensure imports work, handle runtime dependencies). Print post-install next steps (install location, how to run template via `npx tsx`, where state is stored).
 

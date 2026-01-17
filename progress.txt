@@ -394,3 +394,47 @@ Files modified:
 
 Files removed:
 - skills/architect/src/.gitkeep
+
+## 2026-01-18: Task 3.2 - CLI argument contract
+
+Completed Task 3.2 in Milestone 1 - Skill installer package:
+- Created `skills/architect/src/paths.ts` with path utilities and constants:
+  - **Constants**:
+    - `DEFAULT_TARGET`: `./.claude` (default base directory for skill installation)
+    - `SKILL_NAME`: `architect` (skill identifier)
+    - `SDK_PACKAGE_NAME`: `@shlomo/architect` (SDK package name for imports)
+    - `SKILL_DIR_NAME`: `architect` (directory name within skills/)
+    - `SKILLS_SUBDIR`: `skills` (subdirectory name)
+  - **CLI usage strings** (`CLI_USAGE`):
+    - `install`: `install [--target <path>]`
+    - `uninstall`: `uninstall [--target <path>]`
+    - `doctor`: `doctor [--target <path>]`
+    - `targetDescription`: Explains that target is the base dir containing `skills/architect/`
+  - **Path resolution utilities**:
+    - `resolveTargetPath(target, cwd?)`: Resolves relative paths to absolute
+    - `getSkillDirPath(target, cwd?)`: Returns `<target>/skills/architect/`
+    - `getSdkDirPath(target, cwd?)`: Returns `<target>/skills/architect/node_modules/@shlomo/architect/`
+    - `getSkillPayloadPaths(target, cwd?)`: Returns object with all skill payload paths (skillDir, skillMd, referencesDir, assetsDir, templateFile, sdkDir)
+- Updated `skills/architect/src/cli.ts`:
+  - Imports path utilities from `./paths.js`
+  - Updated help message to document what `--target` means
+  - Added target directory structure documentation
+  - Updated command stubs to show derived paths
+  - Re-exports all path utilities for external use
+- Created `tests/cli-paths.test.ts` with 32 tests covering:
+  - Constants (5 tests): DEFAULT_TARGET, SKILL_NAME, SDK_PACKAGE_NAME, SKILL_DIR_NAME, SKILLS_SUBDIR
+  - CLI_USAGE strings (4 tests): install, uninstall, doctor, targetDescription
+  - resolveTargetPath (5 tests): absolute paths, relative paths, parent dirs, default cwd
+  - getSkillDirPath (4 tests): path derivation, absolute paths, default target
+  - getSdkDirPath (4 tests): SDK path under skill dir, node_modules inclusion
+  - getSkillPayloadPaths (7 tests): all paths, consistency with other functions
+  - Path contract (3 tests): install/uninstall/doctor use same paths
+- All 279 tests pass (32 new + 247 existing)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- skills/architect/src/paths.ts
+- tests/cli-paths.test.ts
+
+Files modified:
+- skills/architect/src/cli.ts

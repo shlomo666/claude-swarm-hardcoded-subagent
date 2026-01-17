@@ -10,16 +10,32 @@
  *   architect-skill uninstall [--target <path>] Remove skill from target directory
  *   architect-skill doctor [--target <path>]    Validate skill installation and prerequisites
  *
- * Default target: ./.claude
+ * Target Directory:
+ *   The --target option specifies the base directory that will contain skills/architect/.
+ *   Default: ./.claude
+ *
+ * Resulting Structure:
+ *   <target>/
+ *     └── skills/
+ *         └── architect/
+ *             ├── SKILL.md
+ *             ├── references/
+ *             ├── assets/
+ *             └── node_modules/@shlomo/architect/
  */
 
 import { parseArgs } from "node:util";
+import {
+  DEFAULT_TARGET,
+  CLI_USAGE,
+  getSkillDirPath,
+  getSdkDirPath,
+  getSkillPayloadPaths,
+  resolveTargetPath,
+} from "./paths.js";
 
 // CLI version
 const VERSION = "0.0.1";
-
-// Default target directory for skill installation
-const DEFAULT_TARGET = "./.claude";
 
 /**
  * Parsed CLI arguments
@@ -40,17 +56,27 @@ Usage:
   architect-skill <command> [options]
 
 Commands:
-  install     Install skill to target directory
-  uninstall   Remove skill from target directory
-  doctor      Validate skill installation and prerequisites
-  help        Show this help message
-  version     Show version number
+  ${CLI_USAGE.install.padEnd(30)} Install skill to target directory
+  ${CLI_USAGE.uninstall.padEnd(30)} Remove skill from target directory
+  ${CLI_USAGE.doctor.padEnd(30)} Validate skill installation and prerequisites
+  help                           Show this help message
+  version                        Show version number
 
 Options:
-  --target <path>   Target directory (default: ${DEFAULT_TARGET})
+  --target <path>   Base directory for skill installation (default: ${DEFAULT_TARGET})
   -t <path>         Alias for --target
   --help, -h        Show help
   --version, -v     Show version
+
+Target Directory:
+  ${CLI_USAGE.targetDescription}
+
+  After installation, the structure will be:
+    <target>/skills/architect/
+      ├── SKILL.md           # Main skill definition
+      ├── references/        # Reference documentation
+      ├── assets/            # Templates (workflow-template.ts)
+      └── node_modules/      # SDK (@shlomo/architect)
 
 Examples:
   architect-skill install
@@ -128,7 +154,11 @@ function parseCliArgs(args: string[]): ParsedArgs {
  * Full implementation in Task 3.3
  */
 async function installCommand(target: string): Promise<number> {
-  console.log(`Installing architect skill to: ${target}`);
+  const paths = getSkillPayloadPaths(target);
+  console.log(`Installing architect skill...`);
+  console.log(`  Target base:    ${resolveTargetPath(target)}`);
+  console.log(`  Skill dir:      ${paths.skillDir}`);
+  console.log(`  SDK dir:        ${paths.sdkDir}`);
   console.log("(Implementation pending - Task 3.3)");
   return 0;
 }
@@ -138,7 +168,9 @@ async function installCommand(target: string): Promise<number> {
  * Full implementation in Task 3.4
  */
 async function uninstallCommand(target: string): Promise<number> {
-  console.log(`Uninstalling architect skill from: ${target}`);
+  const skillDir = getSkillDirPath(target);
+  console.log(`Uninstalling architect skill...`);
+  console.log(`  Skill dir:      ${skillDir}`);
   console.log("(Implementation pending - Task 3.4)");
   return 0;
 }
@@ -148,7 +180,12 @@ async function uninstallCommand(target: string): Promise<number> {
  * Full implementation in Task 3.5
  */
 async function doctorCommand(target: string): Promise<number> {
-  console.log(`Running doctor checks for: ${target}`);
+  const paths = getSkillPayloadPaths(target);
+  console.log(`Running doctor checks...`);
+  console.log(`  Target base:    ${resolveTargetPath(target)}`);
+  console.log(`  Skill dir:      ${paths.skillDir}`);
+  console.log(`  SKILL.md:       ${paths.skillMd}`);
+  console.log(`  SDK dir:        ${paths.sdkDir}`);
   console.log("(Implementation pending - Task 3.5)");
   return 0;
 }
@@ -186,10 +223,23 @@ async function main(): Promise<void> {
 // Export for testing
 export {
   parseCliArgs,
-  DEFAULT_TARGET,
   VERSION,
   type ParsedArgs,
 };
+
+// Re-export path utilities for testing and external use
+export {
+  DEFAULT_TARGET,
+  SKILL_NAME,
+  SDK_PACKAGE_NAME,
+  SKILL_DIR_NAME,
+  SKILLS_SUBDIR,
+  CLI_USAGE,
+  resolveTargetPath,
+  getSkillDirPath,
+  getSdkDirPath,
+  getSkillPayloadPaths,
+} from "./paths.js";
 
 // Run CLI only when executed directly (not when imported for testing)
 // Check if this module is the main entry point
