@@ -45,3 +45,21 @@ Completed the third task in Milestone 0 - Repo scaffold (section 1.1):
 Files created:
 - tsconfig.json
 - tests/tsconfig.test.ts
+
+## 2026-01-18: Task 1.1.4 - Add root .gitignore
+
+Completed the fourth task in Milestone 0 - Repo scaffold (section 1.1):
+- Created root `.gitignore` with comprehensive ignore patterns
+- Ignores build artifacts: `node_modules/`, `dist/`, `*.tsbuildinfo`
+- Ignores v0 state dirs: `.architect/`
+- Ignores local skill install dirs: `.claude/`
+- Ignores IDE/editor files: `.vscode/`, `.idea/`, swap files
+- Ignores OS files: `.DS_Store`, `Thumbs.db`
+- Ignores environment files: `.env`, `.env.local`, `.env.*.local`
+- Ignores log files and test coverage
+- Created tests in `tests/gitignore.test.ts` to validate the configuration
+- All 24 tests pass (8 new gitignore tests + 16 existing tests)
+
+Files created:
+- .gitignore
+- tests/gitignore.test.ts

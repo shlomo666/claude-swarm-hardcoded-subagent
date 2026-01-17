@@ -50,10 +50,10 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 - [x] Add root `tsconfig.json` (base config).
   - [x] Standardize `target`, `module`, `moduleResolution`, `strict`, and `types`.
   - [x] Decide whether packages extend the root tsconfig or each package is self-contained.
-- [ ] Add root `.gitignore`.
-  - [ ] Ignore `node_modules/`, `dist/`, `*.tsbuildinfo`.
-  - [ ] Ignore v0 state dirs: `/.architect/` (and any other state path you implement).
-  - [ ] Ignore local skill install dirs if you expect them to be created in-repo (e.g., `/.claude/`).
+- [x] Add root `.gitignore`.
+  - [x] Ignore `node_modules/`, `dist/`, `*.tsbuildinfo`.
+  - [x] Ignore v0 state dirs: `/.architect/` (and any other state path you implement).
+  - [x] Ignore local skill install dirs if you expect them to be created in-repo (e.g., `/.claude/`).
 - [ ] Consolidate lockfiles:
   - [ ] Move/merge `poc/pnpm-lock.yaml` to repo root (or regenerate at root).
   - [ ] Ensure a single lockfile drives the workspace install.
