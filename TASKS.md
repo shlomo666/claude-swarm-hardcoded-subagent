@@ -48,7 +48,7 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 - [x] 3.3 Implement install command: Implement target path resolution (accept relative, resolve to absolute, create if missing). Copy skill payload (`skills/architect/skill/**` → `<target>/skills/architect/**`). Make SDK available post-install (copy SDK output, ensure imports work, handle runtime dependencies). Print post-install next steps (install location, how to run template via `npx tsx`, where state is stored).
 
-- [ ] 3.4 Implement uninstall command: Remove `<target>/skills/architect/` safely (no-op if missing, recursive delete if exists). Remove SDK/runtime payload if installed. Print what was removed and what was left behind (e.g., `.architect` state).
+- [x] 3.4 Implement uninstall command: Remove `<target>/skills/architect/` safely (no-op if missing, recursive delete if exists). Remove SDK/runtime payload if installed. Print what was removed and what was left behind (e.g., `.architect` state).
 
 - [ ] 3.5 Implement doctor command: Validate runtime prerequisites (Node version, `npx`, `tsx`, `@anthropic-ai/claude-agent-sdk` resolvable). Validate skill payload presence (`SKILL.md`, template, references exist). Optionally run smoke test script and surface actionable auth errors.
 

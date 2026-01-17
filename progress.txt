@@ -483,3 +483,50 @@ Files created:
 
 Files modified:
 - skills/architect/src/cli.ts
+
+## 2026-01-18: Task 3.4 - Implement uninstall command
+
+Completed Task 3.4 in Milestone 1 - Skill installer package:
+- Created `skills/architect/src/uninstall.ts` with comprehensive uninstall functionality:
+  - **Safe removal behavior**:
+    - `uninstall(target, options?)`: Main uninstall function
+    - No-op if skill directory doesn't exist (returns success with no changes)
+    - Recursive delete of entire skill directory if it exists
+  - **Directory cleanup**:
+    - Removes `<target>/skills/architect/` directory recursively
+    - SDK/runtime payload removed as part of skill directory removal
+    - Cleans up empty `skills/` parent directory after removal
+    - Preserves `skills/` directory if other skills exist
+  - **Reporting**:
+    - Returns `UninstallResult` with `success`, `error`, `removed`, and `leftBehind` fields
+    - Reports what was removed (skillDir, skillsDirCleaned)
+    - Reports what was left behind (.architect state, other skills)
+    - Logs removal process and completion status
+  - **Utility functions**:
+    - `directoryExists(path)`: Async check if directory exists
+    - `isDirectoryEmpty(path)`: Async check if directory is empty
+  - **Types**: `UninstallResult`, `UninstallOptions`
+- Updated `skills/architect/src/cli.ts`:
+  - Imports `uninstall` function from `./uninstall.js`
+  - Updated `uninstallCommand()` to use the uninstall function
+  - Returns exit code 0 on success, 1 on error
+- Created `tests/uninstall.test.ts` with 36 tests covering:
+  - Module structure (4 tests): exports uninstall, directoryExists, isDirectoryEmpty
+  - directoryExists utility (3 tests): existing dir, non-existent, file
+  - isDirectoryEmpty utility (3 tests): empty dir, non-empty dir, non-existent
+  - uninstall function - basic behavior (5 tests): success, skill dir removal, SDK removal, references removal, assets removal
+  - uninstall function - no-op when missing (3 tests): success on empty, no changes reported, appropriate logging
+  - uninstall function - result reporting (5 tests): removed fields, leftBehind array, state mention, logging
+  - uninstall function - skills directory cleanup (5 tests): empty removal, cleanup reporting, preserve other skills
+  - uninstall function - cwd option (1 test): relative path resolution
+  - uninstall function - logging (4 tests): start message, target path, completion, state removal info
+  - CLI integration (3 tests): import statement, function call, error handling
+- All 346 tests pass (36 new + 310 existing)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- skills/architect/src/uninstall.ts
+- tests/uninstall.test.ts
+
+Files modified:
+- skills/architect/src/cli.ts

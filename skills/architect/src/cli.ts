@@ -34,6 +34,7 @@ import {
   resolveTargetPath,
 } from "./paths.js";
 import { install } from "./install.js";
+import { uninstall } from "./uninstall.js";
 
 // CLI version
 const VERSION = "0.0.1";
@@ -166,13 +167,15 @@ async function installCommand(target: string): Promise<number> {
 
 /**
  * Uninstall command - removes skill from target directory
- * Full implementation in Task 3.4
  */
 async function uninstallCommand(target: string): Promise<number> {
-  const skillDir = getSkillDirPath(target);
-  console.log(`Uninstalling architect skill...`);
-  console.log(`  Skill dir:      ${skillDir}`);
-  console.log("(Implementation pending - Task 3.4)");
+  const result = await uninstall(target);
+
+  if (!result.success) {
+    console.error(`Error: ${result.error}`);
+    return 1;
+  }
+
   return 0;
 }
 
