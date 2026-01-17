@@ -583,3 +583,49 @@ Files created:
 
 Files modified:
 - skills/architect/src/cli.ts
+
+## 2026-01-18: Task 4.1 - Write SKILL.md for v0
+
+Completed Task 4.1 in Milestone 1 - Skill payload content:
+- Created `skills/architect/skill/SKILL.md` with comprehensive skill documentation:
+  - **Quick Start**: Steps for generating and running workflow scripts via `npx tsx`
+  - **Canonical Template**: Reference to `assets/workflow-template.ts`
+  - **SDK API documentation**:
+    - `Agent.define(name, systemPrompt, options?)` - Creates and persists new agents
+    - `Agent.resume(name)` - Resumes existing agents with session continuity
+    - `.run(prompt, options?)` - Executes queries against agents
+  - **Notebook Semantics (State Persistence)**:
+    - State file location: `.architect/workspaces/<workspaceKey>/session.json`
+    - Default workspace: `.architect/workspaces/default/session.json`
+    - Environment variables: `ARCHITECT_WORKSPACE_KEY`, `ARCHITECT_SESSION_FILE`
+    - Agent name reuse automatically resumes prior context
+    - Reset story: `rm -rf ./.architect/workspaces/default`
+  - **Script 1/Script 2 Example**: Demonstrates `Agent.define()` then `Agent.resume("planner")` pattern
+  - **Allowed Tools**: `Bash(npx:*)`, `Read`, `Write`, `Edit`
+  - **Limitations (v0)**: Redis channels and advanced orchestration are roadmap items
+  - **References**: Links to `references/QUICKSTART.md` and `references/PATTERNS.md`
+  - **Troubleshooting**: Common errors and solutions
+- Removed `skills/architect/skill/.gitkeep` (replaced by SKILL.md)
+- Updated `tests/skills-architect-structure.test.ts` to check for SKILL.md instead of .gitkeep
+- Created `tests/skill-md.test.ts` with 23 tests covering:
+  - SKILL.md existence (2 tests)
+  - Workflow script guidance (2 tests)
+  - Template reference (1 test)
+  - Allowed tools (2 tests)
+  - Roadmap disclaimer (1 test)
+  - Notebook semantics (5 tests): state file location, default workspace, env vars, resume, reset
+  - Script 1/Script 2 example (4 tests): Agent.define, Agent.resume, pattern, npx tsx execution
+  - SDK documentation (4 tests): signatures, .run() method, import statement
+  - References section (2 tests): QUICKSTART.md, PATTERNS.md
+- All 427 tests pass (23 new + 404 existing)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- skills/architect/skill/SKILL.md
+- tests/skill-md.test.ts
+
+Files modified:
+- tests/skills-architect-structure.test.ts
+
+Files removed:
+- skills/architect/skill/.gitkeep
