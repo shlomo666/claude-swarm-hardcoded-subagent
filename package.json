@@ -1,0 +1,22 @@
+{
+  "name": "architect-dynamic-swarm",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Architect Dynamic Swarm - TypeScript workflow orchestration via Claude Agent SDK",
+  "type": "module",
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "tsx": "^4.7.0",
+    "@types/node": "^20.11.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

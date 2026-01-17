@@ -42,11 +42,11 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 - [x] Add `pnpm-workspace.yaml` at repo root.
   - [x] Include workspace globs for `sdk`, `skills/*`, and any other packages you introduce.
-- [ ] Add root `package.json` (workspace root).
-  - [ ] Define workspace scripts:
-    - [ ] `pnpm -r typecheck`
-    - [ ] `pnpm -r build` (optional; align with chosen build strategy)
-  - [ ] Add dev tooling dependencies (at root or per package) consistent with the chosen build strategy.
+- [x] Add root `package.json` (workspace root).
+  - [x] Define workspace scripts:
+    - [x] `pnpm -r typecheck`
+    - [x] `pnpm -r build` (optional; align with chosen build strategy)
+  - [x] Add dev tooling dependencies (at root or per package) consistent with the chosen build strategy.
 - [ ] Add root `tsconfig.json` (base config).
   - [ ] Standardize `target`, `module`, `moduleResolution`, `strict`, and `types`.
   - [ ] Decide whether packages extend the root tsconfig or each package is self-contained.

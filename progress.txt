@@ -7,3 +7,20 @@ Completed the first task in Milestone 0 - Repo scaffold:
 
 Files created:
 - pnpm-workspace.yaml
+
+## 2026-01-17: Task 1.1.2 - Add root package.json
+
+Completed the second task in Milestone 0 - Repo scaffold (section 1.1):
+- Created root `package.json` with workspace configuration
+- Added workspace scripts: `typecheck`, `build`, `test`, `lint` (all using `pnpm -r`)
+- Added dev tooling dependencies: typescript, tsx, @types/node
+- Configured ESM module format (`"type": "module"`)
+- Set Node engine constraint to >=18.0.0
+- Created tests in `tests/package-json.test.ts` to validate the configuration
+- All 6 tests pass
+
+Files created:
+- package.json
+- tests/package-json.test.ts
+- node_modules/ (via pnpm install)
+- pnpm-lock.yaml
