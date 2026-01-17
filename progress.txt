@@ -173,3 +173,47 @@ Files modified:
 
 Files removed:
 - examples/.gitkeep
+
+## 2026-01-18: Task 2.1 - SDK package scaffolding
+
+Completed Task 2.1 in Milestone 1 - v0 SDK package:
+- Created `sdk/package.json` with:
+  - `name`: `@shlomo/architect`
+  - `type`: `module` (ESM)
+  - Dependency on `@anthropic-ai/claude-agent-sdk`
+  - `types` and `exports` fields pointing to `dist/`
+  - Scripts: `typecheck`, `build`, `test`, `lint`
+  - TypeScript and @types/node dev dependencies
+- Created `sdk/tsconfig.json`:
+  - Extends root `../tsconfig.json`
+  - Sets `rootDir` to `src` and `outDir` to `dist`
+  - Includes only `src/**/*.ts`
+- Created `sdk/README.md` documenting:
+  - v0 API (`Agent.define()`, `Agent.resume()`, `.run()`)
+  - Environment variables (`ARCHITECT_WORKSPACE_KEY`, `ARCHITECT_SESSION_FILE`)
+  - State file location (`.architect/workspaces/<workspaceKey>/session.json`)
+  - Reset story (delete workspace directory)
+  - Dependencies
+- Created `sdk/src/index.ts` placeholder for v0 API implementation
+- Removed `sdk/src/.gitkeep` (no longer needed with real source file)
+- Created `tests/sdk-package.test.ts` with 18 tests validating:
+  - package.json structure, name, dependencies, exports, scripts
+  - tsconfig.json extends root, has correct rootDir/outDir
+  - README.md documents API, env vars, state file, reset story
+  - src/index.ts exists
+- Updated `tests/sdk-structure.test.ts` to check for index.ts instead of .gitkeep
+- All 83 tests pass
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- sdk/package.json
+- sdk/tsconfig.json
+- sdk/README.md
+- sdk/src/index.ts
+- tests/sdk-package.test.ts
+
+Files modified:
+- tests/sdk-structure.test.ts
+
+Files removed:
+- sdk/src/.gitkeep

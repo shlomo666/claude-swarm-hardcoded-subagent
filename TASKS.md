@@ -28,7 +28,7 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 ## 2) Milestone 1 — v0 SDK package (`sdk/`)
 
-- [ ] 2.1 SDK package scaffolding: Create `sdk/package.json` with `name` set to `@shlomo/architect`, dependency on `@anthropic-ai/claude-agent-sdk`, `types` + `exports` fields, and scripts (`typecheck`, `build`). Add `sdk/tsconfig.json` if using per-package configs. Add `sdk/README.md` focusing on v0 API, env vars, state file path, and reset story.
+- [x] 2.1 SDK package scaffolding: Create `sdk/package.json` with `name` set to `@shlomo/architect`, dependency on `@anthropic-ai/claude-agent-sdk`, `types` + `exports` fields, and scripts (`typecheck`, `build`). Add `sdk/tsconfig.json` if using per-package configs. Add `sdk/README.md` focusing on v0 API, env vars, state file path, and reset story.
 
 - [ ] 2.2 Define state file schema and file IO utilities: Create minimal state model types for persisted notebook semantics (`workspaceId`, `agents` record with `name`, `systemPrompt`, `sessionId`). Implement state path resolution (`ARCHITECT_SESSION_FILE` override, then compute from `ARCHITECT_WORKSPACE_KEY` + base dir, sanitize `workspaceKey`). Implement `readState()` (handle missing file, invalid JSON, schema mismatch). Implement `writeState()` (ensure parent dirs, atomic write via temp file + rename, pretty-print JSON). Add workspace dir path helper for reset story.
 
