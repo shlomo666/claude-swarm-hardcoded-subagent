@@ -78,3 +78,16 @@ Note: The TASKS.md mentioned merging `poc/pnpm-lock.yaml` but the `poc/` directo
 
 Files created:
 - tests/lockfile.test.ts
+
+## 2026-01-18: Task 1.2.1 - Create sdk/ package folder
+
+Completed the first task in Milestone 0 - Target directory layout (section 1.2):
+- Created `sdk/` directory at repo root
+- Created `sdk/src/` subdirectory for source files
+- Added `sdk/src/.gitkeep` to ensure empty directory is tracked by git
+- Created tests in `tests/sdk-structure.test.ts` to validate the directory structure
+- All 35 tests pass (5 new SDK structure tests + 30 existing tests)
+
+Files created:
+- sdk/src/.gitkeep
+- tests/sdk-structure.test.ts

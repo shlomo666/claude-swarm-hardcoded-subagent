@@ -60,8 +60,8 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 ### 1.2 Target directory layout (create folders + placeholders)
 
-- [ ] Create `sdk/` package folder.
-  - [ ] Create `sdk/src/`.
+- [x] Create `sdk/` package folder.
+  - [x] Create `sdk/src/`.
 - [ ] Create `skills/architect/` package folder.
   - [ ] Create `skills/architect/src/`.
   - [ ] Create `skills/architect/skill/`.
