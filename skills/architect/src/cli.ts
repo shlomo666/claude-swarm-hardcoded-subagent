@@ -33,6 +33,7 @@ import {
   getSkillPayloadPaths,
   resolveTargetPath,
 } from "./paths.js";
+import { install } from "./install.js";
 
 // CLI version
 const VERSION = "0.0.1";
@@ -151,15 +152,15 @@ function parseCliArgs(args: string[]): ParsedArgs {
 
 /**
  * Install command - copies skill payload to target directory
- * Full implementation in Task 3.3
  */
 async function installCommand(target: string): Promise<number> {
-  const paths = getSkillPayloadPaths(target);
-  console.log(`Installing architect skill...`);
-  console.log(`  Target base:    ${resolveTargetPath(target)}`);
-  console.log(`  Skill dir:      ${paths.skillDir}`);
-  console.log(`  SDK dir:        ${paths.sdkDir}`);
-  console.log("(Implementation pending - Task 3.3)");
+  const result = await install(target);
+
+  if (!result.success) {
+    console.error(`Error: ${result.error}`);
+    return 1;
+  }
+
   return 0;
 }
 

@@ -438,3 +438,48 @@ Files created:
 
 Files modified:
 - skills/architect/src/cli.ts
+
+## 2026-01-18: Task 3.3 - Implement install command
+
+Completed Task 3.3 in Milestone 1 - Skill installer package:
+- Created `skills/architect/src/install.ts` with comprehensive install functionality:
+  - **Source directory resolution**:
+    - `getSourceSkillDir()`: Locates skill payload directory (skill/) relative to CLI
+    - `getSourceSdkDir()`: Locates SDK directory (sdk/) relative to CLI
+  - **Utility functions**:
+    - `directoryExists(path)`: Async check if directory exists
+    - `fileExists(path)`: Async check if file exists
+    - `copyDirectory(src, dest)`: Recursive directory copy excluding .gitkeep files
+  - **Main install function**:
+    - `install(target, options?)`: Installs skill to target directory
+    - Accepts relative or absolute target path
+    - Creates target directory structure if missing
+    - Copies skill payload (references/, assets/, top-level files)
+    - Installs SDK to node_modules/@shlomo/architect/
+    - Copies SDK dist/, src/, package.json, README.md
+    - Validates SDK is built before install (checks for dist/index.js)
+    - Returns success/error result with paths
+    - Prints post-install next steps and state location info
+  - **Types**: `InstallResult`, `InstallOptions`
+- Updated `skills/architect/src/cli.ts`:
+  - Imports `install` function from `./install.js`
+  - Updated `installCommand()` to use the install function
+  - Returns exit code 0 on success, 1 on error
+- Created `tests/install.test.ts` with 31 tests covering:
+  - Module structure (6 tests): exports install, getSourceSkillDir, getSourceSdkDir, directoryExists, fileExists
+  - getSourceSkillDir (3 tests): path existence, references dir, assets dir
+  - getSourceSdkDir (3 tests): path existence, package.json, src dir
+  - directoryExists utility (3 tests): existing dir, non-existent, file
+  - fileExists utility (3 tests): existing file, non-existent, directory
+  - install function (10 tests): success, directory structure, SDK installation, dist copying, package.json, paths result, relative path resolution, directory creation, .gitkeep exclusion, logging
+  - install error handling (1 test): SDK not built error
+  - CLI integration (2 tests): import statement, function call
+- All 310 tests pass (31 new + 279 existing)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- skills/architect/src/install.ts
+- tests/install.test.ts
+
+Files modified:
+- skills/architect/src/cli.ts
