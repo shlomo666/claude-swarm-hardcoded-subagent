@@ -63,3 +63,18 @@ Completed the fourth task in Milestone 0 - Repo scaffold (section 1.1):
 Files created:
 - .gitignore
 - tests/gitignore.test.ts
+
+## 2026-01-18: Task 1.1.5 - Consolidate lockfiles
+
+Completed the fifth task in Milestone 0 - Repo scaffold (section 1.1):
+- Verified single `pnpm-lock.yaml` exists at repo root
+- Confirmed no `poc/` directory exists (no legacy lockfile to merge)
+- Validated lockfile is up-to-date with `pnpm install --frozen-lockfile`
+- Confirmed no npm (`package-lock.json`) or yarn (`yarn.lock`) lockfiles exist
+- Created tests in `tests/lockfile.test.ts` to validate the lockfile configuration
+- All 30 tests pass (6 new lockfile tests + 24 existing tests)
+
+Note: The TASKS.md mentioned merging `poc/pnpm-lock.yaml` but the `poc/` directory does not exist in this repository. The lockfile was already properly generated at the root during task 1.1.2 when `package.json` was created.
+
+Files created:
+- tests/lockfile.test.ts

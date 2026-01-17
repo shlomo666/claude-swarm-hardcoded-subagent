@@ -54,9 +54,9 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
   - [x] Ignore `node_modules/`, `dist/`, `*.tsbuildinfo`.
   - [x] Ignore v0 state dirs: `/.architect/` (and any other state path you implement).
   - [x] Ignore local skill install dirs if you expect them to be created in-repo (e.g., `/.claude/`).
-- [ ] Consolidate lockfiles:
-  - [ ] Move/merge `poc/pnpm-lock.yaml` to repo root (or regenerate at root).
-  - [ ] Ensure a single lockfile drives the workspace install.
+- [x] Consolidate lockfiles:
+  - [x] Move/merge `poc/pnpm-lock.yaml` to repo root (or regenerate at root).
+  - [x] Ensure a single lockfile drives the workspace install.
 
 ### 1.2 Target directory layout (create folders + placeholders)
 
