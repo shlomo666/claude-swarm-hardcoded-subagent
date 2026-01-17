@@ -66,9 +66,14 @@ test("skills/architect/skill/references/ is a directory", () => {
   assert.ok(stats.isDirectory(), "skills/architect/skill/references/ should be a directory");
 });
 
-test("skills/architect/skill/references/.gitkeep exists to track empty directory", () => {
-  const gitkeepPath = join(REFERENCES_DIR, ".gitkeep");
-  assert.ok(existsSync(gitkeepPath), "skills/architect/skill/references/.gitkeep should exist to track the directory in git");
+test("skills/architect/skill/references/QUICKSTART.md exists", () => {
+  const quickstartPath = join(REFERENCES_DIR, "QUICKSTART.md");
+  assert.ok(existsSync(quickstartPath), "skills/architect/skill/references/QUICKSTART.md should exist");
+});
+
+test("skills/architect/skill/references/PATTERNS.md exists", () => {
+  const patternsPath = join(REFERENCES_DIR, "PATTERNS.md");
+  assert.ok(existsSync(patternsPath), "skills/architect/skill/references/PATTERNS.md should exist");
 });
 
 test("skills/architect/skill/assets/ directory exists", () => {

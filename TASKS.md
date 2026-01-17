@@ -58,7 +58,7 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 - [x] 4.1 Write SKILL.md for v0: Focus on generating workflow script + running via `npx tsx`. Provide canonical template path (`assets/workflow-template.ts`). List minimal allowed tools (`Bash(npx:*)`, `Read`, `Write`, `Edit`). State Redis/advanced orchestration are roadmap items. Explain notebook semantics (state file location, env overrides, agent name reuse resumes context, reset story). Include Script 1/Script 2 example using `Agent.define()` then `Agent.resume("planner")`.
 
-- [ ] 4.2 Add reference docs: Create `skills/architect/skill/references/QUICKSTART.md` (install, run template, state location, reset, troubleshooting). Create `skills/architect/skill/references/PATTERNS.md` (define once/resume later, parallel queries, iterating on scripts).
+- [x] 4.2 Add reference docs: Create `skills/architect/skill/references/QUICKSTART.md` (install, run template, state location, reset, troubleshooting). Create `skills/architect/skill/references/PATTERNS.md` (define once/resume later, parallel queries, iterating on scripts).
 
 - [ ] 4.3 Add workflow template asset: Create `skills/architect/skill/assets/workflow-template.ts` with SDK import, demonstrating `Agent.define()` and `.run()`, passing user prompt via argv/env, printing output. Keep short and canonical.
 

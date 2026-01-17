@@ -629,3 +629,46 @@ Files modified:
 
 Files removed:
 - skills/architect/skill/.gitkeep
+
+## 2026-01-18: Task 4.2 - Add reference docs
+
+Completed Task 4.2 in Milestone 1 - Skill payload content:
+- Created `skills/architect/skill/references/QUICKSTART.md` with comprehensive quick start guide:
+  - **Prerequisites**: Node.js >= 18.0.0, pnpm, Claude API credentials
+  - **Installation**: npx install command, doctor verification
+  - **Running First Workflow**: Copy template, edit, run with npx tsx
+  - **State File Location**: Table showing default and custom locations
+  - **Reset Story**: Commands for single workspace and all state reset
+  - **Environment Variables**: ARCHITECT_WORKSPACE_KEY, ARCHITECT_SESSION_FILE
+  - **Troubleshooting**: Agent not found, tsx not found, state corruption, auth errors
+  - **Uninstalling**: Command and state cleanup
+  - **Next Steps**: Links to PATTERNS.md and SKILL.md
+- Created `skills/architect/skill/references/PATTERNS.md` with common workflow patterns:
+  - **Pattern 1: Define Once, Resume Later**: Multi-script examples (define, resume, iterate)
+  - **Pattern 2: Parallel Queries**: runParallel usage with continueOnError option
+  - **Pattern 3: Iterating on Scripts**: Reset and re-run workflow, state preservation
+  - **Pattern 4: Multi-Agent Pipelines**: Analyst → Architect → Implementer chain
+  - **Pattern 5: Workspace Isolation**: Different workspaces for different features
+  - **Pattern 6: Prompt Templating**: Reusable prompt template functions
+  - **Pattern 7: Agent Specialization**: Complementary specialized agents
+  - **Best Practices**: Descriptive names, focused prompts, seeding context, error handling
+- Removed `skills/architect/skill/references/.gitkeep` (replaced by real content)
+- Updated `tests/skills-architect-structure.test.ts`:
+  - Changed .gitkeep test to check for QUICKSTART.md and PATTERNS.md
+- Created `tests/reference-docs.test.ts` with 36 tests covering:
+  - QUICKSTART.md (17 tests): existence, installation, templates, state location, reset, troubleshooting, env vars, prerequisites, doctor, references
+  - PATTERNS.md (14 tests): existence, define/resume pattern, parallel queries, runParallel, iteration, code examples, Agent import, workspace isolation, multi-script, best practices
+  - Cross-reference tests (3 tests): SKILL.md references both docs
+- All 463 tests pass (36 new + 427 existing)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- skills/architect/skill/references/QUICKSTART.md
+- skills/architect/skill/references/PATTERNS.md
+- tests/reference-docs.test.ts
+
+Files modified:
+- tests/skills-architect-structure.test.ts
+
+Files removed:
+- skills/architect/skill/references/.gitkeep
