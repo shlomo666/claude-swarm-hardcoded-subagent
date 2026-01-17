@@ -20,7 +20,7 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 - [x] 1.1 Workspace root: Add `pnpm-workspace.yaml` with workspace globs for `sdk`, `skills/*`. Add root `package.json` with workspace scripts (`pnpm -r typecheck`, `pnpm -r build`) and dev tooling dependencies. Add root `tsconfig.json` (base config with standardized `target`, `module`, `moduleResolution`, `strict`, `types`). Add root `.gitignore` ignoring `node_modules/`, `dist/`, `*.tsbuildinfo`, `/.architect/`, `/.claude/`. Consolidate lockfiles to repo root.
 
-- [ ] 1.2 Target directory layout: Create `sdk/` and `sdk/src/`. Create `skills/architect/`, `skills/architect/src/`, `skills/architect/skill/`, `skills/architect/skill/references/`, `skills/architect/skill/assets/`. Create `examples/` and `docs/` folders. WIP
+- [x] 1.2 Target directory layout: Create `sdk/` and `sdk/src/`. Create `skills/architect/`, `skills/architect/src/`, `skills/architect/skill/`, `skills/architect/skill/references/`, `skills/architect/skill/assets/`. Create `examples/` and `docs/` folders.
 
 - [ ] 1.3 Migrate existing POC assets: Decide which files are kept verbatim vs migrated (`poc/examples/*` → `examples/*`, `poc/artitect-dynamic-swarm.md` location, `poc/index.ts` fate). If migrating examples, add `examples/README.md` and ensure each migrated example uses the new workspace layout and dependency resolution.
 

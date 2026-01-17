@@ -114,3 +114,28 @@ Files created:
 - skills/architect/skill/references/.gitkeep
 - skills/architect/skill/assets/.gitkeep
 - tests/skills-architect-structure.test.ts
+
+## 2026-01-18: Task 1.2.3 - Create examples/ and docs/ folders
+
+Completed the final task in Milestone 0 - Target directory layout (section 1.2):
+- Created `examples/` directory at repo root
+- Created `docs/` directory at repo root
+- Added `.gitkeep` files to track empty directories in git:
+  - `examples/.gitkeep`
+  - `docs/.gitkeep`
+- Created tests in `tests/examples-docs-structure.test.ts` to validate the directory structure
+- All 57 tests pass (6 new examples/docs structure tests + 51 existing tests)
+
+This completes Task 1.2 (Target directory layout). All required directories are now created:
+- sdk/src/
+- skills/architect/src/
+- skills/architect/skill/
+- skills/architect/skill/references/
+- skills/architect/skill/assets/
+- examples/
+- docs/
+
+Files created:
+- examples/.gitkeep
+- docs/.gitkeep
+- tests/examples-docs-structure.test.ts
