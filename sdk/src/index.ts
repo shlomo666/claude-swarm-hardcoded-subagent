@@ -29,3 +29,47 @@ export {
   workspaceExists,
   deleteWorkspace,
 } from "./state.js";
+
+// Convenience utilities (Task 2.4)
+export {
+  // Types
+  type QueryStreamResult,
+  type ParallelQueryOptions,
+  type ParallelQueryResult,
+  // Text block extraction
+  extractTextBlocks,
+  printAssistantText,
+  // Session ID capture
+  isSystemInitMessage,
+  isAssistantMessage,
+  captureSessionId,
+  // Stream processing
+  collectQueryResult,
+  printAndCaptureSession,
+  // Parallel execution
+  runParallel,
+} from "./utils.js";
+
+// Re-export query() and core types from Claude Agent SDK (Task 2.4)
+export { query } from "@anthropic-ai/claude-agent-sdk";
+export type {
+  // Core message types
+  SDKMessage,
+  SDKUserMessage,
+  SDKAssistantMessage,
+  SDKResultMessage,
+  SDKSystemMessage,
+  // Query types
+  Query,
+  Options,
+  // Permission types
+  PermissionResult,
+  PermissionMode,
+  // MCP types
+  McpServerConfig,
+  McpStdioServerConfig,
+  McpSSEServerConfig,
+  McpHttpServerConfig,
+  // Agent definition
+  AgentDefinition,
+} from "@anthropic-ai/claude-agent-sdk";

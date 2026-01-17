@@ -34,7 +34,7 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 - [x] 2.3 Implement minimal Agent wrapper API: Define public surface (`Agent.define(name, systemPrompt, options?)`, `Agent.resume(name)`, `.run(prompt, options?)`). Implement `Agent.define()` with name validation, state persistence, collision behavior decision, return Agent instance. Implement `Agent.resume()` loading state, asserting agent exists with usable systemPrompt, returning instance with resume if sessionId exists. Implement `Agent.run()` building `query()` invocation with systemPrompt, resume option, default model, stream handling (capture session_id, collect text blocks, handle result/errors), persist sessionId after success. Return collected assistant text.
 
-- [ ] 2.4 SDK convenience utilities: Add helper for "print assistant text blocks", helper for "capture session id" from query stream, helper for "run multiple queries in parallel" (`Promise.all` wrapper), re-export `query()` and needed types.
+- [x] 2.4 SDK convenience utilities: Add helper for "print assistant text blocks", helper for "capture session id" from query stream, helper for "run multiple queries in parallel" (`Promise.all` wrapper), re-export `query()` and needed types.
 
 - [ ] 2.5 Optional runner.ts: Decide if v0 includes `sdk/src/runner.ts`. If yes, implement `runScript()` helper that runs TS via `tsx`, normalizes errors/exit codes, is usable by skill `doctor` command.
 

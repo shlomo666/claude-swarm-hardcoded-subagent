@@ -290,3 +290,45 @@ Files created:
 
 Files modified:
 - sdk/src/index.ts
+
+## 2026-01-18: Task 2.4 - SDK convenience utilities
+
+Completed Task 2.4 in Milestone 1 - v0 SDK package:
+- Created `sdk/src/utils.ts` with convenience utilities for working with query streams:
+  - **Text block extraction**:
+    - `extractTextBlocks(message)` - Extracts text content from assistant messages
+    - `printAssistantText(message, separator?)` - Prints text blocks to console
+  - **Session ID capture**:
+    - `isSystemInitMessage(message)` - Type guard for system/init messages
+    - `isAssistantMessage(message)` - Type guard for assistant messages
+    - `captureSessionId(messages)` - Captures session ID from message stream
+  - **Stream processing**:
+    - `collectQueryResult(messages)` - Collects text and session ID in single pass
+    - `printAndCaptureSession(messages, options?)` - Prints text and returns session ID
+  - **Parallel execution**:
+    - `runParallel(operations, options?)` - Promise.all wrapper with error handling
+    - Supports `continueOnError` option for graceful failure handling
+  - **Types**: `QueryStreamResult`, `ParallelQueryOptions`, `ParallelQueryResult<T>`
+- Updated `sdk/src/index.ts` to:
+  - Export all convenience utilities
+  - Re-export `query()` from Claude Agent SDK
+  - Re-export core types: SDKMessage, SDKUserMessage, SDKAssistantMessage, SDKResultMessage, SDKSystemMessage, Query, Options, PermissionResult, PermissionMode, McpServerConfig, McpStdioServerConfig, McpSSEServerConfig, McpHttpServerConfig, AgentDefinition
+- Created `tests/utils.test.ts` with 33 tests covering:
+  - extractTextBlocks (4 tests): single/multiple text blocks, empty content, mixed content
+  - printAssistantText (4 tests): printing, separators, empty content
+  - isSystemInitMessage (3 tests): type guard for system/init messages
+  - isAssistantMessage (3 tests): type guard for assistant messages
+  - captureSessionId (3 tests): capturing from stream, missing ID, multiple init messages
+  - collectQueryResult (4 tests): text and session collection, multiple messages, edge cases
+  - printAndCaptureSession (3 tests): print and capture combined
+  - runParallel (7 tests): success, fail fast, continue on error, empty array, typed results
+  - type exports (2 tests): QueryStreamResult, ParallelQueryResult
+- All 209 tests pass (33 new + 176 existing)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- sdk/src/utils.ts
+- tests/utils.test.ts
+
+Files modified:
+- sdk/src/index.ts
