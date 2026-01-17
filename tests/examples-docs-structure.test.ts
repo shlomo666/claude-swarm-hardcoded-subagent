@@ -17,9 +17,9 @@ test("examples/ is a directory", () => {
   assert.ok(stats.isDirectory(), "examples/ should be a directory");
 });
 
-test("examples/.gitkeep exists to track empty directory", () => {
-  const gitkeepPath = join(EXAMPLES_DIR, ".gitkeep");
-  assert.ok(existsSync(gitkeepPath), "examples/.gitkeep should exist to track the directory in git");
+test("examples/README.md exists", () => {
+  const readmePath = join(EXAMPLES_DIR, "README.md");
+  assert.ok(existsSync(readmePath), "examples/README.md should exist");
 });
 
 // docs/ directory tests

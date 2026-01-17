@@ -139,3 +139,37 @@ Files created:
 - examples/.gitkeep
 - docs/.gitkeep
 - tests/examples-docs-structure.test.ts
+
+## 2026-01-18: Task 1.3 - Migrate existing POC assets
+
+Completed Task 1.3 in Milestone 0 - Repo scaffold:
+- Verified no `poc/` directory exists in this repository (nothing to migrate)
+- Decision: Since there are no POC assets to migrate, the task becomes a documentation task
+- Created `examples/README.md` documenting:
+  - Prerequisites (Node.js >= 18.0.0, pnpm)
+  - How to run examples (`pnpm install`, `npx tsx examples/<example>.ts`)
+  - Planned examples (01-hello.ts, 02-define-planner.ts, 03-resume-planner.ts)
+  - SDK usage via `@shlomo/architect` package
+  - State persistence location (`.architect/workspaces/default/session.json`)
+  - Reset story (delete `.architect/` directory)
+- Removed `examples/.gitkeep` since directory now has content
+- Updated `tests/examples-docs-structure.test.ts` to check for README.md instead of .gitkeep
+- Created `tests/poc-migration.test.ts` with 8 tests validating:
+  - No `poc/` directory exists
+  - `examples/README.md` exists with required content
+  - README has prerequisites, running instructions, planned examples
+  - README explains SDK usage and reset story
+  - `.gitkeep` no longer exists
+- All 65 tests pass
+
+This completes Milestone 0 (Task 1.1, 1.2, 1.3). The repo scaffold is now complete.
+
+Files created:
+- examples/README.md
+- tests/poc-migration.test.ts
+
+Files modified:
+- tests/examples-docs-structure.test.ts
+
+Files removed:
+- examples/.gitkeep
