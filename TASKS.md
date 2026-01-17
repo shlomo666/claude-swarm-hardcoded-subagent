@@ -36,13 +36,13 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 - [x] 2.4 SDK convenience utilities: Add helper for "print assistant text blocks", helper for "capture session id" from query stream, helper for "run multiple queries in parallel" (`Promise.all` wrapper), re-export `query()` and needed types.
 
-- [ ] 2.5 Optional runner.ts: Decide if v0 includes `sdk/src/runner.ts`. If yes, implement `runScript()` helper that runs TS via `tsx`, normalizes errors/exit codes, is usable by skill `doctor` command.
+- [x] 2.5 Optional runner.ts: Decide if v0 includes `sdk/src/runner.ts`. If yes, implement `runScript()` helper that runs TS via `tsx`, normalizes errors/exit codes, is usable by skill `doctor` command. **Decision: Skipped for v0 — it's explicitly optional, and the doctor command can validate prerequisites without running actual scripts. Examples run directly via `npx tsx`.**
 
 ---
 
 ## 3) Milestone 1 — Skill installer package (`skills/architect/`)
 
-- [ ] 3.1 Skill package scaffolding: Create `skills/architect/package.json` with `bin` entry (`architect-skill`), ensure packed files include `skill/**` payload, add minimal dependencies. Add `skills/architect/tsconfig.json` if needed. Implement CLI entrypoint `skills/architect/src/cli.ts` with subcommands: `install`, `uninstall`, `doctor` (optionally `reset`).
+- [x] 3.1 Skill package scaffolding: Create `skills/architect/package.json` with `bin` entry (`architect-skill`), ensure packed files include `skill/**` payload, add minimal dependencies. Add `skills/architect/tsconfig.json` if needed. Implement CLI entrypoint `skills/architect/src/cli.ts` with subcommands: `install`, `uninstall`, `doctor` (optionally `reset`).
 
 - [ ] 3.2 CLI argument contract: Define stable CLI usage strings (`install --target <path>`, `uninstall --target <path>`, `doctor --target <path>`). Define what `--target` means (base dir containing `skills/`), derive skill dir path and SDK/runtime dir path. Set default `--target` value for v0.
 

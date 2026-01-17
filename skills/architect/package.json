@@ -1,0 +1,28 @@
+{
+  "name": "@shlomo/architect-skill",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Architect Dynamic Swarm skill installer - install/uninstall/doctor commands for Claude Code skills",
+  "type": "module",
+  "main": "./dist/cli.js",
+  "bin": {
+    "architect-skill": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skill"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "echo \"No tests yet\" && exit 0",
+    "lint": "echo \"No linting configured\" && exit 0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@types/node": "^20.11.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

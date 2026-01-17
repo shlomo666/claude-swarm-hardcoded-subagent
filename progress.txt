@@ -332,3 +332,65 @@ Files created:
 
 Files modified:
 - sdk/src/index.ts
+
+## 2026-01-18: Task 2.5 - Optional runner.ts (Decision: Skip)
+
+Completed Task 2.5 decision in Milestone 1 - v0 SDK package:
+- **Decision: Skip runner.ts for v0**
+- Rationale:
+  - runner.ts is explicitly marked as "(optional)" in PLAN.md
+  - The primary use case (skill doctor command smoke tests) is also optional per Task 3.5
+  - v0 acceptance criteria doesn't require runner.ts - examples run directly via `npx tsx`
+  - Following "avoid over-engineering" principle - only implement what's necessary for v0
+- Examples will use `npx tsx examples/<script>.ts` directly
+- If needed later, runner.ts can be added in a post-v0 iteration
+
+No files created or modified (decision-only task).
+
+## 2026-01-18: Task 3.1 - Skill package scaffolding
+
+Completed Task 3.1 in Milestone 1 - Skill installer package:
+- Created `skills/architect/package.json` with:
+  - `name`: `@shlomo/architect-skill`
+  - `type`: `module` (ESM)
+  - `bin` entry: `architect-skill` → `./dist/cli.js`
+  - `files`: includes `dist` and `skill` directories for distribution
+  - Scripts: `typecheck`, `build`, `test`, `lint`
+  - TypeScript and @types/node dev dependencies
+  - Node engine constraint: `>=18.0.0`
+- Created `skills/architect/tsconfig.json`:
+  - Extends root `../../tsconfig.json`
+  - Sets `rootDir` to `src` and `outDir` to `dist`
+  - Includes only `src/**/*.ts`
+- Created `skills/architect/src/cli.ts` with:
+  - Shebang for direct execution (`#!/usr/bin/env node`)
+  - Subcommands: `install`, `uninstall`, `doctor`, `help`, `version`
+  - CLI argument parsing using `node:util` parseArgs
+  - `--target` / `-t` option for specifying install target (default: `./.claude`)
+  - `--help` / `-h` and `--version` / `-v` flags
+  - Case-insensitive command parsing
+  - Stub implementations for install/uninstall/doctor (pending Tasks 3.3-3.5)
+  - Exports `parseCliArgs`, `DEFAULT_TARGET`, `VERSION` for testing
+  - Conditional main() execution to prevent running during test imports
+- Removed `skills/architect/src/.gitkeep` (replaced by cli.ts)
+- Created `tests/skill-package.test.ts` with 38 tests covering:
+  - package.json structure (11 tests): name, type, bin, files, scripts, dependencies, engines
+  - tsconfig.json configuration (5 tests): extends, rootDir, outDir, include
+  - cli.ts structure (3 tests): existence, shebang, .gitkeep removal
+  - CLI argument parsing (16 tests): all commands, options, flags, edge cases
+  - Skill payload directories (3 tests): skill/, references/, assets/ exist
+- Updated `tests/skills-architect-structure.test.ts` to check for cli.ts instead of .gitkeep
+- All 247 tests pass (38 new + 209 existing)
+- TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- skills/architect/package.json
+- skills/architect/tsconfig.json
+- skills/architect/src/cli.ts
+- tests/skill-package.test.ts
+
+Files modified:
+- tests/skills-architect-structure.test.ts
+
+Files removed:
+- skills/architect/src/.gitkeep

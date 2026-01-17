@@ -38,9 +38,9 @@ test("skills/architect/src/ is a directory", () => {
   assert.ok(stats.isDirectory(), "skills/architect/src/ should be a directory");
 });
 
-test("skills/architect/src/.gitkeep exists to track empty directory", () => {
-  const gitkeepPath = join(ARCHITECT_SRC_DIR, ".gitkeep");
-  assert.ok(existsSync(gitkeepPath), "skills/architect/src/.gitkeep should exist to track the directory in git");
+test("skills/architect/src/cli.ts exists as CLI entry point", () => {
+  const cliPath = join(ARCHITECT_SRC_DIR, "cli.ts");
+  assert.ok(existsSync(cliPath), "skills/architect/src/cli.ts should exist as CLI entry point");
 });
 
 test("skills/architect/skill/ directory exists", () => {
