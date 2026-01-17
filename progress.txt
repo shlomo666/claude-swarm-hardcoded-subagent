@@ -1003,3 +1003,40 @@ Files created:
 
 Files modified:
 - TASKS.md (marked task 7.3 complete)
+
+## 2026-01-18: Task 8 - Verify v0 boundary
+
+Completed Task 8 (Stop here checklist) - v0 boundary verification:
+- **No Redis dependency introduced**:
+  - Verified no Redis packages in root, sdk, or skill package.json files
+  - Verified SDK source files do not import Redis
+- **No new tool registry/MCP wiring beyond SDK**:
+  - Verified SDK does not define custom tool registry
+  - Verified SDK does not define MCP server wiring
+  - MCP references are type re-exports only
+- **No additional orchestration abstraction layer beyond Agent wrapper**:
+  - SDK exports minimal API surface (Agent class only)
+  - SDK has minimal source files (4 files: index.ts, agent.ts, state.ts, utils.ts)
+  - Agent class has focused public methods (define, resume, run, getSessionId)
+  - No Channel, Workflow, Inspector, or other orchestration classes defined
+- **Roadmap captured only in docs/ROADMAP.md**:
+  - docs/ROADMAP.md exists with post-v0 content
+  - ROADMAP.md warns not to implement features in v0
+  - SKILL.md references roadmap items appropriately
+  - docs directory contains only ROADMAP.md
+
+Created `tests/acceptance-8-v0-boundary.test.ts` with 19 tests covering:
+- No Redis dependency (4 tests)
+- No tool registry/MCP wiring beyond SDK (3 tests)
+- No additional orchestration layer beyond Agent wrapper (3 tests)
+- Roadmap captured in docs/ROADMAP.md (5 tests)
+- v0 scope boundaries verified (4 tests)
+
+All 704 tests pass (19 new + 685 existing)
+TypeScript compiles successfully (`pnpm -r typecheck`)
+
+Files created:
+- tests/acceptance-8-v0-boundary.test.ts
+
+Files modified:
+- TASKS.md (marked task 8 complete)

@@ -94,4 +94,4 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 ## 8) "Stop here" checklist (explicit v0 boundary)
 
-- [ ] Verify v0 boundary: No Redis dependency introduced. No new tool registry/MCP wiring beyond SDK. No additional orchestration abstraction layer beyond minimal `Agent` wrapper. Roadmap captured only in `docs/ROADMAP.md`.
+- [x] Verify v0 boundary: No Redis dependency introduced. No new tool registry/MCP wiring beyond SDK. No additional orchestration abstraction layer beyond minimal `Agent` wrapper. Roadmap captured only in `docs/ROADMAP.md`.
