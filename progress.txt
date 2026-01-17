@@ -1,0 +1,9 @@
+## 2026-01-17: Task 1.1.1 - Add pnpm-workspace.yaml
+
+Completed the first task in Milestone 0 - Repo scaffold:
+- Created `pnpm-workspace.yaml` at repo root
+- Configured workspace globs for `sdk`, `skills/*`, and `examples` packages
+- Verified YAML syntax is valid and pnpm can parse the workspace config
+
+Files created:
+- pnpm-workspace.yaml

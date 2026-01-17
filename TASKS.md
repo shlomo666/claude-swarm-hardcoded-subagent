@@ -40,8 +40,8 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 ### 1.1 Workspace root
 
-- [ ] Add `pnpm-workspace.yaml` at repo root.
-  - [ ] Include workspace globs for `sdk`, `skills/*`, and any other packages you introduce.
+- [x] Add `pnpm-workspace.yaml` at repo root.
+  - [x] Include workspace globs for `sdk`, `skills/*`, and any other packages you introduce.
 - [ ] Add root `package.json` (workspace root).
   - [ ] Define workspace scripts:
     - [ ] `pnpm -r typecheck`
