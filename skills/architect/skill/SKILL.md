@@ -387,3 +387,119 @@ rm -rf ./.architect/workspaces/default
 ### Authentication errors
 
 Ensure your Claude API credentials are configured. The SDK uses the same authentication as `@anthropic-ai/claude-agent-sdk`.
+
+### Parallel execution timeout
+
+If parallel agents are timing out, increase the timeout option:
+
+```typescript
+const results = await runParallelAgents(tasks, {
+  timeout: 600000,  // 10 minutes (default is 5 minutes)
+});
+```
+
+### Parallel agent failures
+
+By default, if one agent fails, the entire batch fails. Use `continueOnError` to allow partial success:
+
+```typescript
+const results = await runParallelAgents(tasks, {
+  continueOnError: true,
+});
+
+// Check which agents succeeded
+results.results.forEach((r) => {
+  if (r.success) {
+    console.log(`${r.name}: ${r.response}`);
+  } else {
+    console.error(`${r.name} failed: ${r.error}`);
+  }
+});
+```
+
+### Race conditions with duplicate agent names
+
+If you see inconsistent state or missing responses in parallel execution, ensure all agent names are unique:
+
+```typescript
+// ✓ Correct - unique names
+const tasks = topics.map((topic, i) => ({
+  name: `explorer-${i}`,  // Unique per task
+  systemPrompt: "...",
+  prompt: topic,
+}));
+
+// ✗ Wrong - will cause race conditions
+const tasks = topics.map((topic) => ({
+  name: "explorer",  // Same name = state corruption
+  systemPrompt: "...",
+  prompt: topic,
+}));
+```
+
+### ResearchAgent returns empty or incomplete results
+
+If ResearchAgent produces poor results:
+
+1. **Increase maxExplorers** for broader coverage:
+   ```typescript
+   new ResearchAgent({ maxExplorers: 8 });
+   ```
+
+2. **Adjust depthVsBreadth** (0.0 = deep, 1.0 = broad):
+   ```typescript
+   new ResearchAgent({ depthVsBreadth: 0.3 });  // More focused
+   ```
+
+3. **Add context** to guide explorers:
+   ```typescript
+   new ResearchAgent({
+     context: "Focus on the src/auth/ directory. The codebase uses JWT tokens.",
+   });
+   ```
+
+### Worker script not found
+
+If you see "Worker script not found" errors when using `runParallelAgents`, ensure the SDK is properly built:
+
+```bash
+cd sdk && pnpm build
+```
+
+The worker script (`worker.js`) must exist in the SDK's `dist/` directory.
+
+### tsx: command not found
+
+Install tsx globally or use npx:
+
+```bash
+# Option 1: Install globally
+npm install -g tsx
+
+# Option 2: Use npx (recommended)
+npx tsx my-workflow.ts
+```
+
+### Model rate limiting
+
+If you hit API rate limits with parallel execution, reduce concurrency by splitting batches:
+
+```typescript
+// Instead of 10 agents at once
+const allTasks = [...];  // 10 tasks
+
+// Split into smaller batches
+const batch1 = allTasks.slice(0, 5);
+const batch2 = allTasks.slice(5, 10);
+
+const results1 = await runParallelAgents(batch1);
+const results2 = await runParallelAgents(batch2);
+```
+
+Or use a slower model which may have higher rate limits:
+
+```typescript
+const results = await runParallelAgents(tasks, {
+  model: "haiku",  // Typically higher rate limits than sonnet/opus
+});
+```

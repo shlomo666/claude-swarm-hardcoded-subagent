@@ -1645,3 +1645,40 @@ Added comprehensive "Resume Semantics and Constraints" section to SKILL.md docum
 - skills/architect/skill/SKILL.md
 - tests/skill-md.test.ts
 - /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
+
+## 2026-01-18: PRD Section 6 — Add troubleshooting for common issues to SKILL.md
+
+### Summary
+
+Expanded the troubleshooting section in SKILL.md with comprehensive coverage of common issues related to parallel execution, ResearchAgent, and general usage.
+
+### Changes Made
+
+1. **Expanded SKILL.md troubleshooting section** from 3 to 11 troubleshooting items:
+   - Agent not found error (existing)
+   - State file corruption (existing)
+   - Authentication errors (existing)
+   - **NEW**: Parallel execution timeout - shows how to increase timeout option
+   - **NEW**: Parallel agent failures - shows continueOnError option with result checking
+   - **NEW**: Race conditions with duplicate agent names - shows unique name pattern
+   - **NEW**: ResearchAgent returns empty or incomplete results - 3 solutions (maxExplorers, depthVsBreadth, context)
+   - **NEW**: Worker script not found - shows how to build SDK
+   - **NEW**: tsx: command not found - shows global install and npx usage
+   - **NEW**: Model rate limiting - shows batch splitting and model selection
+
+2. **Added 11 new tests** to tests/skill-md.test.ts covering:
+   - Troubleshooting section existence
+   - All 11 troubleshooting items with code examples
+
+### Test Results
+
+- **72 tests pass** in skill-md.test.ts (61 existing + 11 new)
+- TypeScript type checking passes (`pnpm -r typecheck`)
+- 11 pre-existing test failures (module resolution issues in other test files)
+
+### Files Modified
+
+- skills/architect/skill/SKILL.md
+- tests/skill-md.test.ts
+- /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
+

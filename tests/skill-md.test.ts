@@ -581,3 +581,129 @@ describe("SKILL.md resume semantics and constraints", () => {
     );
   });
 });
+
+describe("SKILL.md troubleshooting section", () => {
+  test("has troubleshooting section", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("## Troubleshooting"),
+      "SKILL.md should have a Troubleshooting section"
+    );
+  });
+
+  test("has agent not found error troubleshooting", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### Agent not found error"),
+      "SKILL.md should have agent not found troubleshooting"
+    );
+  });
+
+  test("has state file corruption troubleshooting", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### State file corruption"),
+      "SKILL.md should have state file corruption troubleshooting"
+    );
+  });
+
+  test("has authentication errors troubleshooting", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### Authentication errors"),
+      "SKILL.md should have authentication errors troubleshooting"
+    );
+  });
+
+  test("has parallel execution timeout troubleshooting", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### Parallel execution timeout"),
+      "SKILL.md should have parallel execution timeout troubleshooting"
+    );
+    assert.ok(
+      content.includes("timeout: 600000"),
+      "SKILL.md should show how to increase timeout"
+    );
+  });
+
+  test("has parallel agent failures troubleshooting", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### Parallel agent failures"),
+      "SKILL.md should have parallel agent failures troubleshooting"
+    );
+    assert.ok(
+      content.includes("continueOnError: true"),
+      "SKILL.md should show continueOnError option"
+    );
+  });
+
+  test("has race conditions troubleshooting", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### Race conditions with duplicate agent names"),
+      "SKILL.md should have race conditions troubleshooting"
+    );
+    assert.ok(
+      content.includes("explorer-${i}"),
+      "SKILL.md should show unique name pattern"
+    );
+  });
+
+  test("has ResearchAgent troubleshooting", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### ResearchAgent returns empty or incomplete results"),
+      "SKILL.md should have ResearchAgent troubleshooting"
+    );
+    assert.ok(
+      content.includes("Increase maxExplorers"),
+      "SKILL.md should suggest increasing maxExplorers"
+    );
+    assert.ok(
+      content.includes("Adjust depthVsBreadth"),
+      "SKILL.md should suggest adjusting depthVsBreadth"
+    );
+    assert.ok(
+      content.includes("Add context"),
+      "SKILL.md should suggest adding context"
+    );
+  });
+
+  test("has worker script not found troubleshooting", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### Worker script not found"),
+      "SKILL.md should have worker script not found troubleshooting"
+    );
+    assert.ok(
+      content.includes("pnpm build"),
+      "SKILL.md should show how to build SDK"
+    );
+  });
+
+  test("has tsx command not found troubleshooting", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### tsx: command not found"),
+      "SKILL.md should have tsx command not found troubleshooting"
+    );
+    assert.ok(
+      content.includes("npm install -g tsx"),
+      "SKILL.md should show how to install tsx"
+    );
+  });
+
+  test("has model rate limiting troubleshooting", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### Model rate limiting"),
+      "SKILL.md should have model rate limiting troubleshooting"
+    );
+    assert.ok(
+      content.includes("Split into smaller batches"),
+      "SKILL.md should suggest splitting batches"
+    );
+  });
+});
