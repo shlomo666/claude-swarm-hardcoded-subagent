@@ -82,6 +82,23 @@ export {
   type ExplorerResult,
 } from "./agents/index.js";
 
+// Agent session helpers (PRD Section 2.2)
+export {
+  // Types
+  type AgentInfo,
+  type ListAgentsOptions,
+  type GetOrCreateAgentOptions,
+  // Functions
+  getOrCreateAgent,
+  listAgents,
+  listAgentsAsync,
+  resetWorkspace,
+  agentExists,
+  agentExistsAsync,
+  getAgentInfo,
+  getAgentInfoAsync,
+} from "./session-helpers.js";
+
 // Re-export query() and core types from Claude Agent SDK (Task 2.4)
 export { query } from "@anthropic-ai/claude-agent-sdk";
 export type {

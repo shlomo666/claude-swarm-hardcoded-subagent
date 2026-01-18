@@ -1860,3 +1860,69 @@ touchAgentTimestampSync("agent");
 - skills/architect/skill/SKILL.md
 - /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
 
+## 2026-01-18: PRD Section 2.2 — Agent Session Helpers
+
+### Summary
+
+Implemented v1 agent session helper utilities that abstract common patterns for working with agent sessions and workspaces.
+
+### Changes Made
+
+1. **Created `sdk/src/session-helpers.ts`** with:
+   - `AgentInfo` interface: Summary info about an agent (name, systemPromptPreview, hasSession, sessionId, createdAt, lastUsedAt)
+   - `ListAgentsOptions` interface: Options for listing agents (workspaceKey)
+   - `GetOrCreateAgentOptions` interface: Extends AgentDefineOptions with updatePrompt option
+   - `getOrCreateAgent(name, systemPrompt, options?)`: Resume if exists, define if not ("safe resume with fallback" pattern)
+   - `listAgents(options?)` / `listAgentsAsync(options?)`: List all agents in a workspace, sorted by name
+   - `resetWorkspace(workspaceKey?)`: Alias for deleteWorkspace, provides semantic clarity
+   - `agentExists(name, workspaceKey?)` / `agentExistsAsync()`: Check if an agent exists
+   - `getAgentInfo(name, workspaceKey?)` / `getAgentInfoAsync()`: Get agent info without loading the agent
+
+2. **Updated `sdk/src/index.ts`**:
+   - Added exports for all session helper types and functions
+   - Added PRD Section 2.2 comment
+
+3. **Created `tests/session-helpers.test.ts`** with 87 tests covering:
+   - Module structure (9 tests)
+   - Type exports (11 tests)
+   - SDK index exports (13 tests)
+   - getOrCreateAgent function (10 tests)
+   - listAgents function (6 tests)
+   - listAgentsAsync function (2 tests)
+   - resetWorkspace function (5 tests)
+   - agentExists function (5 tests)
+   - agentExistsAsync function (2 tests)
+   - getAgentInfo function (4 tests)
+   - getAgentInfoAsync function (1 test)
+   - AgentInfo conversion (4 tests)
+   - Module documentation (4 tests)
+   - PRD Section 2.2 compliance (5 tests)
+   - Integration with existing code (6 tests)
+
+### Test Results
+
+- **87 tests pass** in session-helpers.test.ts
+- TypeScript type checking passes (`pnpm -r typecheck`)
+
+### v1 Decision
+
+Implemented for v1:
+- `getOrCreateAgent` (high value, commonly needed pattern)
+- `listAgents` / `listAgentsAsync` (useful for debugging/introspection)
+- `resetWorkspace` (semantic alias for deleteWorkspace)
+- `agentExists` / `agentExistsAsync` (useful check before operations)
+- `getAgentInfo` / `getAgentInfoAsync` (inspect without loading)
+
+Deferred to later:
+- `exportSession` / `importSession` (portability features, lower priority)
+
+### Files Created
+
+- sdk/src/session-helpers.ts
+- tests/session-helpers.test.ts
+
+### Files Modified
+
+- sdk/src/index.ts
+- /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
+
