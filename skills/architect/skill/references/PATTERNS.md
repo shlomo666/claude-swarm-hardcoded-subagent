@@ -63,49 +63,50 @@ const refinedPlan = await planner.run(`
 console.log("Refined plan:", refinedPlan);
 ```
 
-## Pattern 2: Parallel Queries
+## Pattern 2: Parallel Agents
 
-Run multiple independent agent queries simultaneously for improved throughput.
+Run multiple independent agents simultaneously for improved throughput using `runParallelAgents`.
 
 ```typescript
-import { Agent, runParallel } from "claude-swarm-code";
+import { runParallelAgents } from "claude-swarm-code";
 
-// Define specialized agents
-const reviewer = await Agent.define(
-  "reviewer",
-  "You review code for bugs, security issues, and best practices."
-);
-
-const documenter = await Agent.define(
-  "documenter",
-  "You write clear, concise documentation for code."
-);
-
-const tester = await Agent.define(
-  "tester",
-  "You write comprehensive test cases for functions."
-);
-
-// Run all three in parallel
 const codeSnippet = `
 function calculateTotal(items) {
   return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 }
 `;
 
-const { success, results, errors } = await runParallel([
-  reviewer.run(`Review this code:\n${codeSnippet}`),
-  documenter.run(`Document this function:\n${codeSnippet}`),
-  tester.run(`Write tests for this function:\n${codeSnippet}`),
+// Run multiple agents in parallel - each in its own process
+const results = await runParallelAgents([
+  {
+    name: "reviewer",
+    systemPrompt: "You review code for bugs, security issues, and best practices.",
+    prompt: `Review this code:\n${codeSnippet}`,
+  },
+  {
+    name: "documenter",
+    systemPrompt: "You write clear, concise documentation for code.",
+    prompt: `Document this function:\n${codeSnippet}`,
+  },
+  {
+    name: "tester",
+    systemPrompt: "You write comprehensive test cases for functions.",
+    prompt: `Write tests for this function:\n${codeSnippet}`,
+  },
 ]);
 
-if (success) {
-  const [review, docs, tests] = results;
-  console.log("Code Review:", review);
-  console.log("Documentation:", docs);
-  console.log("Tests:", tests);
+if (results.success) {
+  for (const r of results.results) {
+    console.log(`${r.name}:`, r.result);
+  }
+  console.log(`Total time: ${results.totalDuration}ms`);
+  console.log(`Sequential would take: ${results.sumOfDurations}ms`);
 } else {
-  console.error("Some queries failed:", errors);
+  for (const r of results.results) {
+    if (!r.success) {
+      console.error(`${r.name} failed:`, r.error);
+    }
+  }
 }
 ```
 
@@ -114,21 +115,74 @@ if (success) {
 For resilient workflows where partial results are acceptable:
 
 ```typescript
-const { success, results, errors } = await runParallel(
+const results = await runParallelAgents(
   [
-    agent1.run("Task 1"),
-    agent2.run("Task 2"),
-    agent3.run("Task 3"),
+    { name: "agent-1", systemPrompt: "...", prompt: "Task 1" },
+    { name: "agent-2", systemPrompt: "...", prompt: "Task 2" },
+    { name: "agent-3", systemPrompt: "...", prompt: "Task 3" },
   ],
   { continueOnError: true }
 );
 
-// Results contains successful responses
-// Errors contains any failures
-console.log(`Completed ${results.length}/3 tasks`);
-if (errors.length > 0) {
-  console.log(`Failed tasks: ${errors.length}`);
+// All agents run to completion even if some fail
+const successful = results.results.filter(r => r.success);
+const failed = results.results.filter(r => !r.success);
+
+console.log(`Completed ${successful.length}/3 tasks`);
+if (failed.length > 0) {
+  console.log(`Failed: ${failed.map(r => r.name).join(", ")}`);
 }
+```
+
+### Resume Parallel Agents
+
+Resume previously defined agents in parallel:
+
+```typescript
+// First, define agents (can be in a previous script)
+await Agent.define("analyst-1", "You analyze backend code.");
+await Agent.define("analyst-2", "You analyze frontend code.");
+
+// Later, resume them in parallel
+const results = await runParallelAgents(
+  [
+    { name: "analyst-1", systemPrompt: "", prompt: "Continue your analysis" },
+    { name: "analyst-2", systemPrompt: "", prompt: "Continue your analysis" },
+  ],
+  { resume: true }  // Resume existing agents instead of defining new
+);
+```
+
+### ⚠️ Important: Unique Names Required
+
+**Each parallel agent must have a unique name.** Running multiple instances of the same agent name in parallel will cause race conditions with state file writes.
+
+```typescript
+// ✅ Good - unique names
+await runParallelAgents([
+  { name: "explorer-backend", systemPrompt: "...", prompt: "..." },
+  { name: "explorer-frontend", systemPrompt: "...", prompt: "..." },
+  { name: "explorer-database", systemPrompt: "...", prompt: "..." },
+]);
+
+// ❌ Bad - duplicate names will cause race conditions
+await runParallelAgents([
+  { name: "explorer", systemPrompt: "...", prompt: "Query 1" },
+  { name: "explorer", systemPrompt: "...", prompt: "Query 2" },  // Same name!
+]);
+```
+
+If you need the same agent behavior for multiple queries, give each a unique name suffix:
+
+```typescript
+const queries = ["Query 1", "Query 2", "Query 3"];
+const tasks = queries.map((q, i) => ({
+  name: `explorer-${i}`,  // Unique name per query
+  systemPrompt: "You explore codebases.",
+  prompt: q,
+}));
+
+const results = await runParallelAgents(tasks);
 ```
 
 ## Pattern 3: Iterating on Scripts

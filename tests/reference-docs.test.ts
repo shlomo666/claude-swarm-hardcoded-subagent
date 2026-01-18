@@ -184,11 +184,44 @@ describe("PATTERNS.md", () => {
     );
   });
 
-  test("PATTERNS.md shows runParallel usage", () => {
+  test("PATTERNS.md shows runParallelAgents usage", () => {
     const content = readFileSync(PATTERNS_PATH, "utf-8");
     assert.ok(
-      content.includes("runParallel"),
-      "PATTERNS.md should show runParallel utility usage"
+      content.includes("runParallelAgents"),
+      "PATTERNS.md should show runParallelAgents utility usage"
+    );
+  });
+
+  test("PATTERNS.md documents unique names constraint for parallel execution", () => {
+    const content = readFileSync(PATTERNS_PATH, "utf-8");
+    assert.ok(
+      content.includes("Unique Names Required") || content.includes("unique name"),
+      "PATTERNS.md should document unique names constraint"
+    );
+  });
+
+  test("PATTERNS.md shows race condition warning for parallel agents", () => {
+    const content = readFileSync(PATTERNS_PATH, "utf-8");
+    assert.ok(
+      content.includes("race condition"),
+      "PATTERNS.md should warn about race conditions with duplicate names"
+    );
+  });
+
+  test("PATTERNS.md shows example of unique name suffix pattern", () => {
+    const content = readFileSync(PATTERNS_PATH, "utf-8");
+    // Look for the pattern like `explorer-${i}` or explorer-1, explorer-2
+    assert.ok(
+      content.includes("explorer-") || content.includes("${i}"),
+      "PATTERNS.md should show unique name suffix pattern"
+    );
+  });
+
+  test("PATTERNS.md documents resume option for parallel agents", () => {
+    const content = readFileSync(PATTERNS_PATH, "utf-8");
+    assert.ok(
+      content.includes("resume: true") || content.includes("Resume Parallel"),
+      "PATTERNS.md should document resume option for parallel agents"
     );
   });
 

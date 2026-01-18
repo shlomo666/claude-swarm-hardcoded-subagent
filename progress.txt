@@ -1341,3 +1341,54 @@ console.log(`Savings: ${results.sumOfDurations - results.totalDuration}ms`);
 - examples/05-parallel-swarm.ts
 - examples/README.md
 - tests/swarm-examples.test.ts
+
+## 2026-01-18: PRD Section 4 — Auto-Resume Semantics (4.1, 4.2, 4.3 documentation)
+
+### Summary
+
+Marked auto-resume features as complete and documented the unique names constraint for parallel execution.
+
+### Changes Made
+
+1. **Marked Section 4.1 (Worker Script Resume) as complete**:
+   - Worker already checks `AGENT_RESUME` env var
+   - When `true`, calls `Agent.resume(name)` instead of `Agent.define()`
+   - Error handling: throws clear error "Agent not found, use Agent.define() to create it first"
+
+2. **Marked Section 4.2 (Parallel Resume) as complete**:
+   - `RunParallelAgentsOptions.resume?: boolean` option already implemented
+   - When `resume: true`, worker calls `Agent.resume(name)`
+   - Mixed scenarios: Not supported in v0. Use separate `runParallelAgents()` calls.
+
+3. **Documented Section 4.3 (Workspace Isolation in Parallel)**:
+   - Added "⚠️ Important: Unique Names Required" section to PATTERNS.md
+   - Documents race condition warning for duplicate agent names
+   - Shows correct pattern: unique names per parallel agent
+   - Shows anti-pattern: duplicate names causing race conditions
+   - Shows workaround: unique name suffix pattern (`explorer-${i}`)
+   - Added "Resume Parallel Agents" subsection with `resume: true` example
+
+4. **Updated PATTERNS.md Pattern 2 to use `runParallelAgents`**:
+   - Changed from old `runParallel` API to new `runParallelAgents` API
+   - Updated code examples with correct interface (tasks array with name, systemPrompt, prompt)
+   - Added `results.totalDuration` and `results.sumOfDurations` metrics example
+   - Updated continueOnError example with new API shape
+
+5. **Added new tests to reference-docs.test.ts**:
+   - Test for `runParallelAgents` usage (replacing old `runParallel` test)
+   - Test for unique names constraint documentation
+   - Test for race condition warning
+   - Test for unique name suffix pattern
+   - Test for resume option documentation
+
+### Test Results
+
+- **39 tests pass** in reference-docs.test.ts (5 new tests added)
+- TypeScript type checking passes (`pnpm -r typecheck`)
+- Other test failures are pre-existing module resolution issues unrelated to this change
+
+### Files Modified
+
+- /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
+- skills/architect/skill/references/PATTERNS.md
+- tests/reference-docs.test.ts
