@@ -1551,3 +1551,46 @@ console.log(result.timeSaved);      // ms saved via parallelization
 
 - examples/README.md
 - /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
+
+## 2026-01-18: PRD Section 6 — Document agent patterns and parallel execution in SKILL.md
+
+### Summary
+
+Updated SKILL.md to document all agent patterns and parallel execution utilities.
+
+### Changes Made
+
+1. **Added "Parallel Execution" section** to SKILL.md:
+   - `runParallelAgents` import and usage example
+   - Task configuration with name, systemPrompt, prompt
+   - Timing metrics: totalDuration, sumOfDurations
+   - Options table: model, timeout, continueOnError, resume, onAgentComplete
+   - "Unique Names Required" subsection with correct/wrong examples
+   - Race condition warning for duplicate names
+
+2. **Added "Pre-built Agent Patterns" section** to SKILL.md:
+   - ResearchAgent subsection with import and instantiation examples
+   - Configuration options: maxExplorers, explorerModel, mergerModel, depthVsBreadth, context
+   - research() method usage and result properties (response, explorerCount, timeSaved)
+   - Explanation of ResearchAgent automatic behavior (5 steps)
+   - ResearchAgent Options table with all available options
+
+3. **Updated "Limitations (v0)" section**:
+   - Added mention of parallel execution via `runParallelAgents`
+   - Added mention of pre-built patterns like `ResearchAgent`
+
+4. **Added 26 new tests** to skill-md.test.ts covering:
+   - Parallel execution documentation (11 tests)
+   - Pre-built agent patterns documentation (13 tests)
+   - Limitations section updates (2 tests)
+
+### Test Results
+
+- **49 tests pass** in skill-md.test.ts (23 existing + 26 new)
+- TypeScript type checking passes (`pnpm -r typecheck`)
+
+### Files Modified
+
+- skills/architect/skill/SKILL.md
+- tests/skill-md.test.ts
+- /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)

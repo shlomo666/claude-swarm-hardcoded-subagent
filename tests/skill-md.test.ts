@@ -231,3 +231,223 @@ describe("SKILL.md references section", () => {
     );
   });
 });
+
+describe("SKILL.md parallel execution documentation", () => {
+  test("has parallel execution section", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("## Parallel Execution"),
+      "SKILL.md should have a Parallel Execution section"
+    );
+  });
+
+  test("documents runParallelAgents import", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes('import { runParallelAgents } from "claude-swarm-code"'),
+      "SKILL.md should show runParallelAgents import"
+    );
+  });
+
+  test("shows runParallelAgents usage example", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("await runParallelAgents("),
+      "SKILL.md should show runParallelAgents usage"
+    );
+  });
+
+  test("documents task configuration", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("name:") && content.includes("systemPrompt:") && content.includes("prompt:"),
+      "SKILL.md should document task configuration"
+    );
+  });
+
+  test("documents timing metrics", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("totalDuration") && content.includes("sumOfDurations"),
+      "SKILL.md should document timing metrics"
+    );
+  });
+
+  test("has options table", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("| `model`") &&
+      content.includes("| `timeout`") &&
+      content.includes("| `continueOnError`"),
+      "SKILL.md should have options table for runParallelAgents"
+    );
+  });
+
+  test("documents resume option", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("| `resume`") &&
+      content.includes("Resume existing agents"),
+      "SKILL.md should document resume option"
+    );
+  });
+
+  test("documents onAgentComplete callback", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("onAgentComplete"),
+      "SKILL.md should document onAgentComplete callback"
+    );
+  });
+
+  test("documents unique names requirement", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("Unique Names Required"),
+      "SKILL.md should document unique names requirement"
+    );
+  });
+
+  test("shows unique names example", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("explorer-1") && content.includes("explorer-2"),
+      "SKILL.md should show unique names example"
+    );
+  });
+
+  test("warns about race conditions", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("race condition"),
+      "SKILL.md should warn about race conditions with duplicate names"
+    );
+  });
+});
+
+describe("SKILL.md pre-built agent patterns documentation", () => {
+  test("has pre-built agent patterns section", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("## Pre-built Agent Patterns"),
+      "SKILL.md should have a Pre-built Agent Patterns section"
+    );
+  });
+
+  test("documents ResearchAgent", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### ResearchAgent"),
+      "SKILL.md should have a ResearchAgent subsection"
+    );
+  });
+
+  test("shows ResearchAgent import", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes('import { ResearchAgent } from "claude-swarm-code"'),
+      "SKILL.md should show ResearchAgent import"
+    );
+  });
+
+  test("shows ResearchAgent instantiation", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("new ResearchAgent({"),
+      "SKILL.md should show ResearchAgent instantiation"
+    );
+  });
+
+  test("documents maxExplorers option", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("maxExplorers"),
+      "SKILL.md should document maxExplorers option"
+    );
+  });
+
+  test("documents explorerModel option", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("explorerModel"),
+      "SKILL.md should document explorerModel option"
+    );
+  });
+
+  test("documents mergerModel option", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("mergerModel"),
+      "SKILL.md should document mergerModel option"
+    );
+  });
+
+  test("documents depthVsBreadth option", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("depthVsBreadth"),
+      "SKILL.md should document depthVsBreadth option"
+    );
+  });
+
+  test("documents context option", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("context:") || content.includes("| `context`"),
+      "SKILL.md should document context option"
+    );
+  });
+
+  test("shows research() method usage", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("researcher.research("),
+      "SKILL.md should show research() method usage"
+    );
+  });
+
+  test("documents result properties", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("result.response") &&
+      content.includes("result.explorerCount") &&
+      content.includes("result.timeSaved"),
+      "SKILL.md should document result properties"
+    );
+  });
+
+  test("explains ResearchAgent behavior", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("Analyzes prompt complexity") &&
+      content.includes("parallel"),
+      "SKILL.md should explain ResearchAgent behavior"
+    );
+  });
+
+  test("has ResearchAgent options table", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### ResearchAgent Options"),
+      "SKILL.md should have ResearchAgent Options table"
+    );
+  });
+});
+
+describe("SKILL.md limitations section updated", () => {
+  test("mentions parallel execution in limitations", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("Parallel execution via `runParallelAgents`"),
+      "SKILL.md limitations should mention parallel execution"
+    );
+  });
+
+  test("mentions pre-built patterns in limitations", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("Pre-built patterns like `ResearchAgent`"),
+      "SKILL.md limitations should mention pre-built patterns"
+    );
+  });
+});
