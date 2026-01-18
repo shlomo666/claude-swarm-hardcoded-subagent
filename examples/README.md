@@ -114,6 +114,44 @@ const results = await runParallelAgents([
 
 This pattern is useful when you have multiple independent analysis tasks.
 
+### 06-research-agent.ts
+
+Demonstrates the `ResearchAgent` pre-built agent pattern:
+- Automatically analyzes prompt complexity to determine how many explorers to spawn
+- Generates focused sub-topics for each explorer
+- Runs explorers in parallel
+- Synthesizes findings via a merger agent
+- Reports timing metrics including parallel efficiency
+
+```bash
+# Run with default research question
+npx tsx examples/06-research-agent.ts
+
+# Run with custom question
+npx tsx examples/06-research-agent.ts "How does authentication work in this codebase?"
+```
+
+The `ResearchAgent` provides a high-level API that handles all the orchestration internally:
+
+```typescript
+import { ResearchAgent } from "claude-swarm-code";
+
+const researcher = new ResearchAgent({
+  maxExplorers: 5,          // Maximum parallel explorers
+  explorerModel: "haiku",   // Fast model for exploration
+  mergerModel: "sonnet",    // Better model for synthesis
+  depthVsBreadth: 0.5,      // Balance between depth and breadth
+});
+
+const result = await researcher.research(
+  "How does authentication work in this codebase?"
+);
+
+console.log(result.response);           // Synthesized answer
+console.log(result.explorerCount);      // Number of explorers used
+console.log(result.timeSaved);          // Milliseconds saved via parallelization
+```
+
 ## Notes
 
 - Examples use the local `claude-swarm-code` SDK package via pnpm workspaces

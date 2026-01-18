@@ -1480,3 +1480,74 @@ console.log(result.timeSaved);          // ms saved via parallelization
 ### Files Modified
 
 - sdk/src/index.ts
+
+## 2026-01-18: PRD Section 5 — Add example for ResearchAgent usage
+
+### Summary
+
+Created `06-research-agent.ts` example demonstrating the ResearchAgent pre-built agent pattern.
+
+### Changes Made
+
+1. **Created `examples/06-research-agent.ts`**:
+   - Demonstrates ResearchAgent instantiation with configuration options
+   - Shows maxExplorers, explorerModel, mergerModel, depthVsBreadth options
+   - Uses onExplorerComplete callback for progress tracking
+   - Accepts research question from command line or uses default
+   - Displays explorer results, synthesized response, and timing metrics
+   - Shows parallel efficiency calculation
+
+2. **Updated `examples/README.md`**:
+   - Added documentation for `06-research-agent.ts`
+   - Shows usage commands (default and custom question)
+   - Includes code example demonstrating the ResearchAgent API
+   - Explains all configuration options
+   - Shows result properties (response, explorerCount, timeSaved)
+
+3. **Created `tests/research-agent-example.test.ts`** with 39 tests covering:
+   - Existence tests (2 tests)
+   - Header and documentation tests (4 tests)
+   - Import tests (2 tests)
+   - ResearchAgent instantiation tests (6 tests)
+   - Research execution tests (3 tests)
+   - Output and metrics tests (6 tests)
+   - Structure tests (3 tests)
+   - README.md documentation tests (13 tests)
+
+### Test Results
+
+- **39 tests pass** in research-agent-example.test.ts
+- **860 tests pass** overall (3 pre-existing failures unrelated to this change)
+- TypeScript type checking passes (`pnpm -r typecheck`)
+
+### API Demonstrated
+
+```typescript
+import { ResearchAgent } from "claude-swarm-code";
+
+const researcher = new ResearchAgent({
+  maxExplorers: 4,
+  explorerModel: "haiku",
+  mergerModel: "sonnet",
+  depthVsBreadth: 0.7,
+  onExplorerComplete: (name, _result) => {
+    console.log(`${name} completed`);
+  },
+});
+
+const result = await researcher.research("Your research question here");
+
+console.log(result.response);       // Synthesized answer
+console.log(result.explorerCount);  // Number of explorers spawned
+console.log(result.timeSaved);      // ms saved via parallelization
+```
+
+### Files Created
+
+- examples/06-research-agent.ts
+- tests/research-agent-example.test.ts
+
+### Files Modified
+
+- examples/README.md
+- /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
