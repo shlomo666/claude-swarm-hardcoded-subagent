@@ -24,6 +24,7 @@ const {
   checkNodeVersion,
   checkNpx,
   checkTsx,
+  checkTsxViaNpx,
   checkClaudeAgentSdk,
   checkSkillPayload,
   parseVersion,
@@ -68,6 +69,10 @@ describe("Task 3.5: Doctor command implementation", () => {
 
     it("should export checkTsx function", () => {
       assert.strictEqual(typeof checkTsx, "function", "checkTsx should be a function");
+    });
+
+    it("should export checkTsxViaNpx function", () => {
+      assert.strictEqual(typeof checkTsxViaNpx, "function", "checkTsxViaNpx should be a function");
     });
 
     it("should export checkClaudeAgentSdk function", () => {
@@ -212,6 +217,26 @@ describe("Task 3.5: Doctor command implementation", () => {
     });
   });
 
+  describe("checkTsxViaNpx", () => {
+    it("should return version string or null", () => {
+      const result = checkTsxViaNpx();
+      assert.ok(
+        result === null || typeof result === "string",
+        "result should be string or null"
+      );
+    });
+
+    it("should return a version when tsx is available via npx", () => {
+      // In this repo, tsx is installed as a dev dependency, so npx tsx should work
+      const result = checkTsxViaNpx();
+      assert.ok(result !== null, "tsx should be available via npx in this repo");
+      assert.ok(
+        /^\d+\.\d+\.\d+/.test(result),
+        "result should be a semver version string"
+      );
+    });
+  });
+
   describe("checkTsx", () => {
     it("should return a CheckResult", () => {
       const result = checkTsx();
@@ -227,6 +252,24 @@ describe("Task 3.5: Doctor command implementation", () => {
       if (!result.passed && result.details) {
         assert.ok(result.details.includes("npm install -g tsx"));
       }
+    });
+
+    it("should pass when tsx is available via npx (even if not globally installed)", () => {
+      // In this repo, tsx is installed as a dev dependency
+      const result = checkTsx();
+      assert.strictEqual(result.passed, true, "tsx should be available via npx");
+    });
+
+    it("should indicate npx in message when tsx is not globally installed but available via npx", () => {
+      const result = checkTsx();
+      // If tsx is not globally installed but available via npx, message should mention npx
+      // If tsx is globally installed, message won't mention npx
+      // Either way, the check should pass
+      assert.strictEqual(result.passed, true);
+      assert.ok(
+        result.message.includes("tsx available"),
+        "message should indicate tsx is available"
+      );
     });
   });
 

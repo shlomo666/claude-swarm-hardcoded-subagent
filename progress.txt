@@ -2280,3 +2280,51 @@ Fixed failing tests in `tests/acceptance-8-v0-boundary.test.ts`:
 ### Files Modified
 
 - tests/acceptance-8-v0-boundary.test.ts
+
+---
+
+## Fix: tsx Doctor Check Supports npx Fallback - 2026-01-18
+
+### Summary
+
+Fixed the `checkTsx()` function in the doctor command to support `tsx` availability via `npx`, not just global PATH installations.
+
+### Problem
+
+The `checkTsx()` function in `skills/architect/src/doctor.ts` only checked if `tsx` was available globally via `which tsx`. This caused the doctor command to fail in environments where `tsx` is installed as a local dev dependency (e.g., via `pnpm` workspace) but not installed globally.
+
+The test `tests/acceptance-7.2-skill-install.test.ts` was failing with:
+```
+✗ tsx not found in PATH
+```
+
+### Solution
+
+Modified `checkTsx()` to:
+1. First check if `tsx` is available globally via `which tsx`
+2. If not found globally, fall back to checking via `npx tsx --version`
+3. If either method succeeds, report tsx as available
+
+Added new helper function `checkTsxViaNpx()` that:
+- Executes `npx tsx --version` with a 10-second timeout
+- Returns the version string if successful, null otherwise
+
+### Files Modified
+
+- `skills/architect/src/doctor.ts` - Added `checkTsxViaNpx()` function, modified `checkTsx()` to use npx fallback
+- `tests/doctor.test.ts` - Added tests for `checkTsxViaNpx()` and updated `checkTsx` tests
+
+### Test Results
+
+- **63 tests pass** in doctor.test.ts (6 new tests added)
+- **857 node:test tests pass**
+- **408 vitest tests pass**
+- TypeScript type checking passes (`pnpm -r typecheck`)
+
+### New Tests Added
+
+1. `checkTsxViaNpx` - `should return version string or null`
+2. `checkTsxViaNpx` - `should return a version when tsx is available via npx`
+3. `checkTsx` - `should pass when tsx is available via npx (even if not globally installed)`
+4. `checkTsx` - `should indicate npx in message when tsx is not globally installed but available via npx`
+5. `doctor.ts module structure` - `should export checkTsxViaNpx function`

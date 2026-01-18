@@ -183,21 +183,56 @@ function checkNpx(): CheckResult {
 }
 
 /**
+ * Check tsx availability via npx
+ * Returns version if available, null otherwise
+ */
+function checkTsxViaNpx(): string | null {
+  try {
+    const output = execSync("npx tsx --version", {
+      stdio: "pipe",
+      encoding: "utf-8",
+      timeout: 10000, // 10s timeout for npx resolution
+    });
+    // Extract version from output
+    const match = output.match(/v?(\d+\.\d+\.\d+)/);
+    return match?.[1] ?? output.trim();
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Check tsx availability
+ * First checks global PATH, then falls back to checking via npx
  */
 function checkTsx(): CheckResult {
-  const exists = commandExists("tsx");
-  const version = exists ? getCommandVersion("tsx") : null;
+  // First check if tsx is available globally
+  const existsGlobally = commandExists("tsx");
+  if (existsGlobally) {
+    const version = getCommandVersion("tsx");
+    return {
+      name: "tsx",
+      passed: true,
+      message: `tsx available${version ? ` (${version})` : ""}`,
+    };
+  }
+
+  // Fall back to checking via npx (handles local installs via node_modules)
+  const npxVersion = checkTsxViaNpx();
+  if (npxVersion) {
+    return {
+      name: "tsx",
+      passed: true,
+      message: `tsx available via npx (${npxVersion})`,
+    };
+  }
 
   return {
     name: "tsx",
-    passed: exists,
-    message: exists
-      ? `tsx available${version ? ` (${version})` : ""}`
-      : "tsx not found in PATH",
-    details: exists
-      ? undefined
-      : "tsx is required to run TypeScript workflow scripts. Install with: npm install -g tsx",
+    passed: false,
+    message: "tsx not found in PATH or via npx",
+    details:
+      "tsx is required to run TypeScript workflow scripts. Install with: npm install -g tsx",
   };
 }
 
@@ -425,6 +460,7 @@ export {
   checkNodeVersion,
   checkNpx,
   checkTsx,
+  checkTsxViaNpx,
   checkClaudeAgentSdk,
   checkSkillPayload,
   parseVersion,
