@@ -1,12 +1,14 @@
 /**
- * Swarm Analysis Example
+ * Sequential Swarm Analysis
  *
- * Demonstrates a multi-agent pattern:
- * - Multiple "explorer" agents analyze different parts of the system
+ * Demonstrates a multi-agent pattern running SEQUENTIALLY:
+ * - Multiple "explorer" agents analyze different parts of the system one at a time
  * - A "merger" agent combines their findings into a cohesive explanation
  *
+ * Compare with 05-parallel-swarm.ts for a parallel version.
+ *
  * Usage:
- *   npx tsx examples/04-swarm-analysis.ts
+ *   npx tsx examples/04-sequential-swarm.ts
  */
 
 import { Agent } from "claude-swarm-code";
@@ -21,7 +23,7 @@ async function readSourceFile(path: string): Promise<string> {
 }
 
 async function main() {
-  console.log("🐝 Starting Swarm Analysis...\n");
+  console.log("🐝 Starting SEQUENTIAL Swarm Analysis...\n");
 
   // Gather source code
   const [agentCode, stateCode, example01, example02, example03] = await Promise.all([
@@ -116,7 +118,7 @@ ${examplesAnalysis}
   console.log();
 
   console.log("━".repeat(60));
-  console.log("📈 Timing:");
+  console.log("📈 Timing (SEQUENTIAL):");
   console.log("━".repeat(60));
   console.log(`  Explorers (3x haiku): ${explorerTime}ms`);
   console.log(`  Merger (sonnet):      ${mergerTime}ms`);

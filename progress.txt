@@ -1159,3 +1159,61 @@ The scoped package (`@shlomo/architect`) had a nested directory structure (`@shl
 - tests/doctor.test.ts
 - tests/cli-paths.test.ts
 - pnpm-lock.yaml
+
+## 2026-01-18: PRD Section 5 (Examples Cleanup) — First 3 tasks completed
+
+### Summary
+
+Cleaned up swarm example files by renaming for clarity and removing the temp-file-based parallel version.
+
+### Changes Made
+
+1. **Renamed 04-swarm-analysis.ts → 04-sequential-swarm.ts**:
+   - Updated file comment header to "Sequential Swarm Analysis"
+   - Added "SEQUENTIAL" to console output for clarity
+   - Added reference to parallel version for comparison
+   - Updated usage command in comments
+
+2. **Deleted 05-parallel-swarm.ts (temp file version)**:
+   - Removed the ugly temp-file-based parallel implementation
+   - The file used `writeFile` to create temp scripts and `rm` to clean up
+
+3. **Renamed 06-parallel-swarm-clean.ts → 05-parallel-swarm.ts**:
+   - Updated file comment header to "Parallel Swarm Analysis"
+   - Removed "(Clean Version)" from naming
+   - Added reference to sequential version for comparison
+   - Updated usage command in comments
+
+4. **Updated examples/README.md**:
+   - Added documentation for `04-sequential-swarm.ts` and `05-parallel-swarm.ts`
+   - Added "Sequential vs Parallel comparison" section
+   - Explained the worker script pattern for parallel execution
+   - Added usage commands for both examples
+
+5. **Created tests/swarm-examples.test.ts** with 42 tests covering:
+   - 04-sequential-swarm.ts existence and content (9 tests)
+   - 05-parallel-swarm.ts existence and content (10 tests)
+   - lib/agent-worker.ts existence and content (9 tests)
+   - Old example files should not exist (3 tests)
+   - README.md documentation (9 tests)
+
+### Test Results
+
+- **746 tests pass** (704 existing + 42 new)
+- TypeScript type checking passes
+- Linting passes
+
+### Files Modified
+
+- examples/04-sequential-swarm.ts (renamed from 04-swarm-analysis.ts)
+- examples/05-parallel-swarm.ts (renamed from 06-parallel-swarm-clean.ts)
+- examples/README.md
+
+### Files Deleted
+
+- examples/05-parallel-swarm.ts (old temp file version)
+- examples/06-parallel-swarm-clean.ts (renamed to 05-parallel-swarm.ts)
+
+### Files Created
+
+- tests/swarm-examples.test.ts

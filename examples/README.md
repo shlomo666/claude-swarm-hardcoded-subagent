@@ -68,6 +68,40 @@ npx tsx examples/02-define-planner.ts
 npx tsx examples/03-resume-planner.ts
 ```
 
+### 04-sequential-swarm.ts
+
+Demonstrates a multi-agent "swarm" pattern running **sequentially**:
+- Three "explorer" agents analyze different parts of the codebase one at a time
+- A "merger" agent synthesizes their findings
+
+```bash
+npx tsx examples/04-sequential-swarm.ts
+```
+
+### 05-parallel-swarm.ts
+
+Demonstrates the same swarm pattern running in **parallel** using child processes:
+- Three explorers run concurrently via a worker script (`lib/agent-worker.ts`)
+- Achieves significant time savings over sequential execution
+
+```bash
+npx tsx examples/05-parallel-swarm.ts
+```
+
+### Sequential vs Parallel comparison
+
+Run both examples to see the timing difference:
+
+```bash
+# Sequential: explorers run one after another
+npx tsx examples/04-sequential-swarm.ts
+
+# Parallel: explorers run concurrently
+npx tsx examples/05-parallel-swarm.ts
+```
+
+The parallel version spawns separate Node.js processes for each explorer agent, allowing them to run truly concurrently. This pattern is useful when you have multiple independent analysis tasks.
+
 ## Notes
 
 - Examples use the local `claude-swarm-code` SDK package via pnpm workspaces

@@ -1,8 +1,12 @@
 /**
  * Parallel Swarm Analysis
  *
- * Overcomes the SDK's single-query limitation by spawning separate
- * Node.js processes for each explorer agent - true parallelism.
+ * Demonstrates a multi-agent pattern running in PARALLEL:
+ * - Multiple "explorer" agents analyze different parts of the system concurrently
+ * - Uses a worker script spawned via child_process for true parallelism
+ * - A "merger" agent combines their findings into a cohesive explanation
+ *
+ * Compare with 04-sequential-swarm.ts for a sequential version.
  *
  * Usage:
  *   npx tsx examples/05-parallel-swarm.ts
@@ -10,40 +14,29 @@
 
 import { spawn } from "child_process";
 import { Agent } from "claude-swarm-code";
-import { readFile, writeFile, rm } from "fs/promises";
+import { readFile } from "fs/promises";
 import { join } from "path";
-import { tmpdir } from "os";
 
-// Helper to run an agent in a separate process
-async function runAgentInProcess(
+// Spawn an agent in a separate process using the worker script
+function runAgentInProcess(
   agentName: string,
   systemPrompt: string,
   userPrompt: string,
   model: string = "haiku"
 ): Promise<string> {
-  // Create a temporary script in the project dir so it can resolve workspace packages
-  const tempScript = join(process.cwd(), `.tmp-agent-${agentName}-${Date.now()}.mjs`);
-
-  const scriptContent = `
-import { Agent } from "claude-swarm-code";
-
-const agent = await Agent.define(
-  ${JSON.stringify(agentName)},
-  ${JSON.stringify(systemPrompt)},
-  { model: ${JSON.stringify(model)} }
-);
-
-const result = await agent.run(${JSON.stringify(userPrompt)});
-console.log(result);
-`;
-
-  await writeFile(tempScript, scriptContent);
-
   return new Promise((resolve, reject) => {
-    const child = spawn("npx", ["tsx", tempScript], {
+    const workerPath = join(import.meta.dirname, "lib", "agent-worker.ts");
+
+    const child = spawn("npx", ["tsx", workerPath], {
       cwd: process.cwd(),
       stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env },
+      env: {
+        ...process.env,
+        AGENT_NAME: agentName,
+        AGENT_SYSTEM_PROMPT: systemPrompt,
+        AGENT_USER_PROMPT: userPrompt,
+        AGENT_MODEL: model,
+      },
     });
 
     let stdout = "";
@@ -57,21 +50,15 @@ console.log(result);
       stderr += data.toString();
     });
 
-    child.on("close", async (code) => {
-      // Clean up temp file
-      await rm(tempScript, { force: true }).catch(() => {});
-
+    child.on("close", (code) => {
       if (code === 0) {
         resolve(stdout.trim());
       } else {
-        reject(new Error(`Agent ${agentName} failed: ${stderr || stdout}`));
+        reject(new Error(`Agent ${agentName} failed (code ${code}): ${stderr || stdout}`));
       }
     });
 
-    child.on("error", async (err) => {
-      await rm(tempScript, { force: true }).catch(() => {});
-      reject(err);
-    });
+    child.on("error", reject);
   });
 }
 
@@ -95,18 +82,18 @@ async function main() {
     readSourceFile("examples/03-resume-planner.ts"),
   ]);
 
-  console.log("🚀 Spawning 3 parallel explorer processes...\n");
+  console.log("🚀 Spawning 3 parallel explorer processes via worker script...\n");
   const startTime = Date.now();
 
   // Track individual timings
   const timings: { name: string; start: number; end: number; duration: number }[] = [];
 
-  // Run all explorers in TRULY PARALLEL separate processes
+  // Run all explorers in parallel
   const explorerPromises = [
     (async () => {
       const start = Date.now() - startTime;
       const result = await runAgentInProcess(
-        "parallel-explorer-api",
+        "clean-explorer-api",
         "You are a code analyst. Explain the core API surface concisely (max 100 words). Focus on: classes, methods, design decisions.",
         `Analyze:\n\n${agentCode}`,
         "haiku"
@@ -120,7 +107,7 @@ async function main() {
     (async () => {
       const start = Date.now() - startTime;
       const result = await runAgentInProcess(
-        "parallel-explorer-state",
+        "clean-explorer-state",
         "You are a code analyst. Explain state management concisely (max 100 words). Focus on: persistence, file structure, atomic writes.",
         `Analyze:\n\n${stateCode}`,
         "haiku"
@@ -134,7 +121,7 @@ async function main() {
     (async () => {
       const start = Date.now() - startTime;
       const result = await runAgentInProcess(
-        "parallel-explorer-examples",
+        "clean-explorer-examples",
         "You are a code analyst. Explain usage patterns concisely (max 100 words). Focus on: progression, notebook semantics, memory persistence.",
         `Analyze these examples:\n\n${example01}\n\n${example02}\n\n${example03}`,
         "haiku"
@@ -149,7 +136,7 @@ async function main() {
   const [coreApiAnalysis, stateAnalysis, examplesAnalysis] = await Promise.all(explorerPromises);
   const explorerTime = Date.now() - startTime;
 
-  // Calculate if there was actual overlap
+  // Calculate parallel savings
   const totalIndividualTime = timings.reduce((sum, t) => sum + t.duration, 0);
   const parallelSavings = totalIndividualTime - explorerTime;
 
@@ -172,12 +159,12 @@ async function main() {
   console.log(examplesAnalysis);
   console.log();
 
-  // Merger (can run in main process now that explorers are done)
+  // Merger agent
   console.log("🔀 Merger: Synthesizing findings...\n");
   const mergerStart = Date.now();
 
   const merger = await Agent.define(
-    "parallel-merger",
+    "clean-merger",
     "You are a technical writer. Synthesize analysis reports into a clear, unified explanation. Use sections: What It Does, Core Concepts, How It Works, Key Patterns."
   );
 
