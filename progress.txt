@@ -1762,3 +1762,101 @@ Completed the SDK README documentation tasks from PRD Section 6:
 - sdk/README.md
 - /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
 
+## 2026-01-18: PRD Section 4.4 — Session Expiry / Staleness
+
+### Summary
+
+Implemented session staleness detection utilities to help users identify potentially stale sessions that may have reduced recall from Claude.
+
+### Changes Made
+
+1. **Updated `sdk/src/state.ts`**:
+   - Added `lastUsedAt` and `createdAt` optional timestamp fields to `AgentState` interface
+   - Added `DEFAULT_STALENESS_THRESHOLD_MS` constant (24 hours)
+   - Added `StalenessCheckOptions` interface for custom thresholds
+   - Added `StalenessCheckResult` interface with isStale, ageMs, ageHuman, lastUsedAt, warning fields
+   - Added `formatDuration()` utility for human-readable age strings ("2 hours ago", "3 days ago")
+   - Added `checkSessionStaleness()` function to check a single agent's staleness
+   - Added `checkAllSessionStaleness()` function to check all agents in a workspace
+   - Added `touchAgentTimestamp()` and `touchAgentTimestampSync()` to manually update timestamps
+   - Updated `isValidState()` to validate new timestamp fields
+
+2. **Updated `sdk/src/agent.ts`**:
+   - Agent.define() now sets `createdAt` for new agents
+   - Agent.define() preserves `createdAt` when redefining existing agents
+   - `persistSessionId()` now also updates `lastUsedAt` timestamp on every query
+
+3. **Updated `sdk/src/index.ts`**:
+   - Added exports for all staleness utilities:
+     - `StalenessCheckOptions`, `StalenessCheckResult` types
+     - `DEFAULT_STALENESS_THRESHOLD_MS` constant
+     - `formatDuration`, `checkSessionStaleness`, `checkAllSessionStaleness`
+     - `touchAgentTimestamp`, `touchAgentTimestampSync`
+
+4. **Updated `skills/architect/skill/SKILL.md`**:
+   - Added "Session Staleness" subsection under "Session Continuity Depends on Claude API"
+   - Documented `checkSessionStaleness()` and `checkAllSessionStaleness()` usage
+   - Added `StalenessCheckResult` fields table
+   - Added custom threshold documentation
+   - Added "Session appears stale" troubleshooting section
+
+5. **Created `tests/staleness.test.ts`** with 50 tests covering:
+   - Module exports (9 tests)
+   - formatDuration function (5 tests)
+   - AgentState timestamp fields (6 tests)
+   - checkSessionStaleness function (7 tests)
+   - checkAllSessionStaleness function (3 tests)
+   - touchAgentTimestamp functions (3 tests)
+   - Agent class timestamp integration (3 tests)
+   - SDK index exports (6 tests)
+   - SKILL.md documentation (8 tests)
+
+### Test Results
+
+- **50 tests pass** in staleness.test.ts
+- **72 tests pass** in skill-md.test.ts (includes new staleness documentation tests)
+- TypeScript type checking passes (`pnpm -r typecheck`)
+
+### API Added
+
+```typescript
+import {
+  checkSessionStaleness,
+  checkAllSessionStaleness,
+  touchAgentTimestamp,
+  touchAgentTimestampSync,
+  formatDuration,
+  DEFAULT_STALENESS_THRESHOLD_MS,
+} from "claude-swarm-code";
+
+// Check single agent
+const result = checkSessionStaleness("planner");
+if (result.isStale) {
+  console.warn(result.warning);  // "Session is 2 days ago - Claude may have reduced recall..."
+}
+
+// Check all agents
+const allResults = checkAllSessionStaleness();
+const staleAgents = allResults.filter(r => r.isStale);
+
+// Custom threshold (1 hour)
+const result = checkSessionStaleness("agent", undefined, {
+  thresholdMs: 60 * 60 * 1000,
+});
+
+// Manually update timestamp
+touchAgentTimestampSync("agent");
+```
+
+### Files Created
+
+- tests/staleness.test.ts
+
+### Files Modified
+
+- sdk/src/state.ts
+- sdk/src/agent.ts
+- sdk/src/index.ts
+- skills/architect/skill/SKILL.md
+- /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
+

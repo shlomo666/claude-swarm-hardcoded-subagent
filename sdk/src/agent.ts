@@ -133,10 +133,13 @@ export class Agent {
     const sessionId = existingAgent?.sessionId;
 
     // Update or create agent state
+    const now = new Date().toISOString();
     const agentState: AgentState = {
       name,
       systemPrompt,
       sessionId,
+      createdAt: existingAgent?.createdAt ?? now,
+      lastUsedAt: existingAgent?.lastUsedAt,
     };
     state.agents[name] = agentState;
 
@@ -257,15 +260,16 @@ export class Agent {
   }
 
   /**
-   * Persists the session ID to the workspace state file.
+   * Persists the session ID and updates lastUsedAt timestamp.
    */
   private async persistSessionId(sessionId: string): Promise<void> {
     const state = await readState(this.workspaceKey);
 
-    // Update agent state with new session ID
+    // Update agent state with new session ID and timestamp
     const agentState = state.agents[this.name];
     if (agentState) {
       agentState.sessionId = sessionId;
+      agentState.lastUsedAt = new Date().toISOString();
       await writeState(state, this.workspaceKey);
     }
   }

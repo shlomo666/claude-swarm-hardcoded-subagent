@@ -152,6 +152,44 @@ const agent = await getOrDefineAgent("planner", "You plan tasks.");
 
 The sessionId enables Claude to recall prior conversation context, but this depends on Claude's API behavior. Very long or old sessions may have reduced recall accuracy.
 
+**Session Staleness**: Sessions that haven't been used for extended periods (>24 hours) may have degraded recall. Use the staleness check utilities to detect potentially stale sessions:
+
+```typescript
+import { checkSessionStaleness, checkAllSessionStaleness } from "claude-swarm-code";
+
+// Check a single agent
+const result = checkSessionStaleness("planner");
+if (result.isStale) {
+  console.warn(result.warning);
+  // Consider resetting: deleteWorkspace() or Agent.define() with fresh context
+}
+
+// Check all agents in workspace
+const allResults = checkAllSessionStaleness();
+const staleAgents = allResults.filter(r => r.isStale);
+if (staleAgents.length > 0) {
+  console.warn(`${staleAgents.length} stale sessions detected`);
+}
+```
+
+**Staleness Check Result**:
+| Field | Type | Description |
+|-------|------|-------------|
+| `name` | string | Agent name |
+| `isStale` | boolean | Whether session exceeds staleness threshold |
+| `ageMs` | number \| null | Age in milliseconds since last use |
+| `ageHuman` | string \| null | Human-readable age (e.g., "2 hours ago") |
+| `lastUsedAt` | string \| null | ISO timestamp of last use |
+| `warning` | string \| null | Warning message if stale |
+
+**Custom Threshold**: By default, sessions >24 hours are considered stale. Customize with:
+
+```typescript
+checkSessionStaleness("planner", undefined, {
+  thresholdMs: 12 * 60 * 60 * 1000,  // 12 hours
+});
+```
+
 #### 2. One Agent Instance Per Name Per Workspace
 
 Each agent name maps to exactly one persisted state within a workspace. To run the same agent logic with different contexts, use:
@@ -383,6 +421,35 @@ If you encounter state file errors, reset by deleting the workspace:
 ```bash
 rm -rf ./.architect/workspaces/default
 ```
+
+### Session appears stale or Claude doesn't remember context
+
+If Claude seems to have forgotten prior conversation context:
+
+1. **Check session staleness**:
+   ```typescript
+   import { checkSessionStaleness } from "claude-swarm-code";
+
+   const result = checkSessionStaleness("planner");
+   console.log(`Session age: ${result.ageHuman}`);
+   console.log(`Is stale: ${result.isStale}`);
+   ```
+
+2. **Reset and re-seed if stale** (sessions >24 hours may have degraded recall):
+   ```typescript
+   import { deleteWorkspace, Agent } from "claude-swarm-code";
+
+   deleteWorkspace();  // Reset state
+   const agent = await Agent.define("planner", "Your system prompt...");
+   await agent.run("Re-seed important context here...");
+   ```
+
+3. **Touch timestamp to mark as active** (for sessions you know are still valid):
+   ```typescript
+   import { touchAgentTimestampSync } from "claude-swarm-code";
+
+   touchAgentTimestampSync("planner");  // Updates lastUsedAt to now
+   ```
 
 ### Authentication errors
 

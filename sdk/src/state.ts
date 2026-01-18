@@ -26,6 +26,10 @@ export interface AgentState {
   systemPrompt: string;
   /** Claude Agent SDK session ID for resuming conversations */
   sessionId?: string;
+  /** ISO timestamp of when the session was last used */
+  lastUsedAt?: string;
+  /** ISO timestamp of when the agent was created */
+  createdAt?: string;
 }
 
 /**
@@ -158,6 +162,16 @@ export function isValidState(data: unknown): data is WorkspaceState {
 
     // sessionId is optional but must be string if present
     if (agentObj["sessionId"] !== undefined && typeof agentObj["sessionId"] !== "string") {
+      return false;
+    }
+
+    // lastUsedAt is optional but must be string if present
+    if (agentObj["lastUsedAt"] !== undefined && typeof agentObj["lastUsedAt"] !== "string") {
+      return false;
+    }
+
+    // createdAt is optional but must be string if present
+    if (agentObj["createdAt"] !== undefined && typeof agentObj["createdAt"] !== "string") {
       return false;
     }
   }
@@ -340,4 +354,195 @@ export function deleteWorkspace(workspaceKey?: string): boolean {
 
   rmSync(workspaceDir, { recursive: true, force: true });
   return true;
+}
+
+// -----------------------------------------------------------------------------
+// Session Staleness Utilities
+// -----------------------------------------------------------------------------
+
+/**
+ * Default staleness threshold in milliseconds (24 hours).
+ * Sessions older than this may have reduced recall from Claude.
+ */
+export const DEFAULT_STALENESS_THRESHOLD_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Options for staleness checking.
+ */
+export interface StalenessCheckOptions {
+  /**
+   * Staleness threshold in milliseconds.
+   * Sessions with lastUsedAt older than this are considered stale.
+   * Defaults to 24 hours.
+   */
+  thresholdMs?: number;
+}
+
+/**
+ * Result of a staleness check for an agent.
+ */
+export interface StalenessCheckResult {
+  /** Agent name */
+  name: string;
+  /** Whether the session is considered stale */
+  isStale: boolean;
+  /** Age of the session in milliseconds (time since last use) */
+  ageMs: number | null;
+  /** Human-readable age string (e.g., "2 hours ago", "3 days ago") */
+  ageHuman: string | null;
+  /** ISO timestamp of last use */
+  lastUsedAt: string | null;
+  /** Warning message if session is stale */
+  warning: string | null;
+}
+
+/**
+ * Formats a duration in milliseconds to a human-readable string.
+ *
+ * @param ms - Duration in milliseconds
+ * @returns Human-readable duration (e.g., "2 hours ago", "3 days ago")
+ */
+export function formatDuration(ms: number): string {
+  const seconds = Math.floor(ms / 1000);
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  const days = Math.floor(hours / 24);
+
+  if (days > 0) {
+    return `${days} day${days === 1 ? "" : "s"} ago`;
+  }
+  if (hours > 0) {
+    return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+  }
+  if (minutes > 0) {
+    return `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
+  }
+  return "just now";
+}
+
+/**
+ * Checks if an agent's session is potentially stale.
+ *
+ * Sessions that haven't been used for a while may have reduced recall
+ * from Claude. This function helps detect potentially stale sessions
+ * so users can decide whether to reset and start fresh.
+ *
+ * Note: Session staleness doesn't mean the session is invalid - Claude
+ * may still resume it successfully. However, very old sessions may have
+ * degraded recall of earlier conversation history due to context limitations.
+ *
+ * @param agentName - Name of the agent to check
+ * @param workspaceKey - Workspace key (optional, uses env var or default)
+ * @param options - Staleness check options
+ * @returns Staleness check result with age info and warning
+ */
+export function checkSessionStaleness(
+  agentName: string,
+  workspaceKey?: string,
+  options?: StalenessCheckOptions
+): StalenessCheckResult {
+  const thresholdMs = options?.thresholdMs ?? DEFAULT_STALENESS_THRESHOLD_MS;
+  const state = readStateSync(workspaceKey);
+  const agent = state.agents[agentName];
+
+  // Agent doesn't exist
+  if (!agent) {
+    return {
+      name: agentName,
+      isStale: false,
+      ageMs: null,
+      ageHuman: null,
+      lastUsedAt: null,
+      warning: null,
+    };
+  }
+
+  // No lastUsedAt timestamp (legacy state or never used)
+  if (!agent.lastUsedAt) {
+    return {
+      name: agentName,
+      isStale: false,
+      ageMs: null,
+      ageHuman: null,
+      lastUsedAt: null,
+      warning: agent.sessionId
+        ? "Session has no timestamp - staleness cannot be determined"
+        : null,
+    };
+  }
+
+  const lastUsedDate = new Date(agent.lastUsedAt);
+  const now = new Date();
+  const ageMs = now.getTime() - lastUsedDate.getTime();
+  const isStale = ageMs > thresholdMs;
+
+  return {
+    name: agentName,
+    isStale,
+    ageMs,
+    ageHuman: formatDuration(ageMs),
+    lastUsedAt: agent.lastUsedAt,
+    warning: isStale
+      ? `Session is ${formatDuration(ageMs)} - Claude may have reduced recall of earlier messages`
+      : null,
+  };
+}
+
+/**
+ * Checks staleness of all agents in a workspace.
+ *
+ * @param workspaceKey - Workspace key (optional, uses env var or default)
+ * @param options - Staleness check options
+ * @returns Array of staleness check results for all agents
+ */
+export function checkAllSessionStaleness(
+  workspaceKey?: string,
+  options?: StalenessCheckOptions
+): StalenessCheckResult[] {
+  const state = readStateSync(workspaceKey);
+  const results: StalenessCheckResult[] = [];
+
+  for (const agentName of Object.keys(state.agents)) {
+    results.push(checkSessionStaleness(agentName, workspaceKey, options));
+  }
+
+  return results;
+}
+
+/**
+ * Updates the lastUsedAt timestamp for an agent.
+ *
+ * @param agentName - Name of the agent
+ * @param workspaceKey - Workspace key (optional, uses env var or default)
+ */
+export async function touchAgentTimestamp(
+  agentName: string,
+  workspaceKey?: string
+): Promise<void> {
+  const state = await readState(workspaceKey);
+  const agent = state.agents[agentName];
+
+  if (agent) {
+    agent.lastUsedAt = new Date().toISOString();
+    await writeState(state, workspaceKey);
+  }
+}
+
+/**
+ * Synchronous version of touchAgentTimestamp.
+ *
+ * @param agentName - Name of the agent
+ * @param workspaceKey - Workspace key (optional, uses env var or default)
+ */
+export function touchAgentTimestampSync(
+  agentName: string,
+  workspaceKey?: string
+): void {
+  const state = readStateSync(workspaceKey);
+  const agent = state.agents[agentName];
+
+  if (agent) {
+    agent.lastUsedAt = new Date().toISOString();
+    writeStateSync(state, workspaceKey);
+  }
 }

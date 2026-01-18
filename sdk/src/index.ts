@@ -14,6 +14,8 @@ export {
   // Types
   type AgentState,
   type WorkspaceState,
+  type StalenessCheckOptions,
+  type StalenessCheckResult,
   // Path resolution
   sanitizeWorkspaceKey,
   getWorkspaceDir,
@@ -28,6 +30,13 @@ export {
   // Reset helpers
   workspaceExists,
   deleteWorkspace,
+  // Session staleness utilities (PRD Section 4.4)
+  DEFAULT_STALENESS_THRESHOLD_MS,
+  formatDuration,
+  checkSessionStaleness,
+  checkAllSessionStaleness,
+  touchAgentTimestamp,
+  touchAgentTimestampSync,
 } from "./state.js";
 
 // Convenience utilities (Task 2.4)
