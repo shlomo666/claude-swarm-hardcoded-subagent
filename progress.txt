@@ -1682,3 +1682,83 @@ Expanded the troubleshooting section in SKILL.md with comprehensive coverage of 
 - tests/skill-md.test.ts
 - /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
 
+## 2026-01-18: PRD Section 6 — SDK README Full Documentation
+
+### Summary
+
+Completed the SDK README documentation tasks from PRD Section 6:
+- Full API reference
+- Default tools documentation
+- Tool restriction examples
+- Migration guide from @shlomo/architect
+
+### Changes Made
+
+1. **Expanded `sdk/README.md`** from 76 lines to 510 lines with comprehensive documentation:
+   - **Full API Reference** section covering:
+     - Agent Class: `Agent.define()`, `Agent.resume()`, `agent.run()`, `agent.getSessionId()`
+     - All parameter tables with types, defaults, and descriptions
+     - AgentDefineOptions and AgentRunOptions interfaces
+     - Code examples for each method
+   - **Parallel Execution** section:
+     - `runParallelAgents()` function with full parameter documentation
+     - ParallelAgentTask, RunParallelAgentsOptions, RunParallelAgentsResult interfaces
+     - ParallelAgentResult interface
+     - Code examples showing usage
+   - **ResearchAgent** section:
+     - Constructor options (ResearchAgentOptions)
+     - `researcher.research()` method
+     - ResearchResult and ExplorerResult interfaces
+     - Code examples
+   - **State Management Utilities** section:
+     - `readState()`, `writeState()`, `deleteWorkspace()`, `workspaceExists()`
+     - Code examples for each
+   - **Stream Utilities** section:
+     - `extractTextBlocks()`, `captureSessionId()`, `collectQueryResult()`
+   - **Default Tools** section:
+     - Categorized table of all Claude Code tools
+     - Categories: File, Execution, Web, Agent, User, Config, MCP
+   - **Tool Restriction Examples** section:
+     - `tools` whitelist example
+     - `disallowedTools` blacklist example
+     - `allowedTools` auto-approve example
+     - Tool Configuration Options table
+   - **Migration Guide from @shlomo/architect** section:
+     - Step 1: Update Import Statements (with diff)
+     - Step 2: Update Package Dependencies (with diff)
+     - Step 3: Update SDK Path in Skills (with diff)
+     - Step 4: Re-install the Skill (commands)
+     - Step 5: API Compatibility (table showing no changes)
+     - Step 6: State File Compatibility
+   - **Type Exports** section listing all re-exported Claude Agent SDK types
+
+2. **Created `tests/sdk-readme.test.ts`** with 62 tests covering:
+   - File existence (2 tests)
+   - Agent Class API documentation (10 tests)
+   - Parallel Execution API documentation (6 tests)
+   - ResearchAgent API documentation (5 tests)
+   - State Management API documentation (5 tests)
+   - Stream Utilities API documentation (4 tests)
+   - Default Tools documentation (8 tests)
+   - Tool Restriction Examples documentation (6 tests)
+   - Migration Guide documentation (7 tests)
+   - Environment Variables documentation (2 tests)
+   - State File Location documentation (2 tests)
+   - Reset Story documentation (2 tests)
+   - Type Exports documentation (2 tests)
+   - Dependencies documentation (1 test)
+
+### Test Results
+
+- **62 tests pass** in sdk-readme.test.ts
+- TypeScript type checking passes (`pnpm -r typecheck`)
+
+### Files Created
+
+- tests/sdk-readme.test.ts
+
+### Files Modified
+
+- sdk/README.md
+- /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
+
