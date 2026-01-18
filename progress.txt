@@ -2137,3 +2137,105 @@ class MyAgent extends AgentPattern<MyResult, MyOptions> {
 - sdk/src/agents/index.ts
 - sdk/src/index.ts
 - /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
+
+## 2026-01-18: PRD Section 7 - Expose tool configuration through Agent wrapper API
+
+Implemented tool configuration support in the Agent wrapper API, allowing users to control which tools their agents can use.
+
+### Changes
+
+1. **Added new types to `sdk/src/agent.ts`**:
+   - `ToolPreset` interface: `{ type: "preset", preset: "claude_code" }`
+   - `ToolConfiguration` interface with:
+     - `tools?: string[] | ToolPreset` - Whitelist specific tools or use preset
+     - `disallowedTools?: string[]` - Blacklist specific tools
+     - `allowedTools?: string[]` - Auto-approve tools without permission prompt
+
+2. **Extended `AgentDefineOptions`** to include `ToolConfiguration`:
+   - Agents can be created with tool restrictions
+   - Example: `Agent.define("reader", "...", { tools: ["Read", "Grep"] })`
+
+3. **Extended `AgentRunOptions`** to include `ToolConfiguration`:
+   - Run-time tool overrides that take precedence over agent defaults
+   - Example: `agent.run("...", { disallowedTools: ["Bash"] })`
+
+4. **Updated `Agent` class**:
+   - Added private fields: `tools`, `disallowedTools`, `allowedTools`
+   - Updated constructor to accept `ToolConfiguration`
+   - Updated `define()` and `resume()` to extract tool configuration from options
+   - Updated `run()` to resolve tool configuration (run options override agent defaults)
+   - Pass tool configuration to the underlying `query()` function
+
+5. **Updated `sdk/src/index.ts`**:
+   - Exported `ToolPreset` type
+   - Exported `ToolConfiguration` type
+   - Added PRD Section 7 comment
+
+6. **Created `tests/tool-configuration.test.ts`** with 38 tests covering:
+   - Type exports from index.ts
+   - ToolPreset interface
+   - ToolConfiguration interface (string array, empty array, preset, all options)
+   - Agent.define with tool configuration
+   - Agent.resume with tool configuration
+   - AgentDefineOptions extends ToolConfiguration
+   - AgentRunOptions extends ToolConfiguration
+   - Documentation examples (read-only agent, safe agent, auto-approve, etc.)
+
+### API Examples
+
+```typescript
+import { Agent } from "claude-swarm-code";
+
+// Read-only agent with specific tools
+const reader = await Agent.define("reader", "You read files.", {
+  tools: ["Read", "Grep", "Glob"],
+});
+
+// Safe agent that can't run shell commands
+const safe = await Agent.define("safe", "You help with code.", {
+  disallowedTools: ["Bash"],
+});
+
+// Auto-approve agent for faster execution
+const fast = await Agent.define("fast-reader", "You quickly read files.", {
+  allowedTools: ["Read", "Grep", "Glob"],
+});
+
+// Combined configuration
+const secure = await Agent.define("secure", "You are secure.", {
+  tools: ["Read", "Edit", "Grep", "Glob"],
+  disallowedTools: ["Bash"],
+  allowedTools: ["Read", "Grep"],
+});
+
+// Default tools preset
+const full = await Agent.define("full", "You have all tools.", {
+  tools: { type: "preset", preset: "claude_code" },
+});
+
+// MCP-only agent with no built-in tools
+const mcp = await Agent.define("mcp-agent", "You only use MCP tools.", {
+  tools: [],
+});
+
+// Override at run time
+const result = await reader.run("Find errors", {
+  disallowedTools: ["Edit"],  // Override for this run
+});
+```
+
+### Test Results
+
+- **38 tests pass** in tool-configuration.test.ts
+- **43 tests pass** in agent.test.ts (no regressions)
+- TypeScript type checking passes (`pnpm -r typecheck`)
+
+### Files Created
+
+- tests/tool-configuration.test.ts
+
+### Files Modified
+
+- sdk/src/agent.ts
+- sdk/src/index.ts
+- /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)

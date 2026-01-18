@@ -7,7 +7,14 @@
  */
 
 // Agent wrapper API (Task 2.3)
-export { Agent, type AgentDefineOptions, type AgentRunOptions } from "./agent.js";
+export {
+  Agent,
+  type AgentDefineOptions,
+  type AgentRunOptions,
+  // Tool configuration types (PRD Section 7)
+  type ToolPreset,
+  type ToolConfiguration,
+} from "./agent.js";
 
 // State file schema and IO utilities (Task 2.2)
 export {

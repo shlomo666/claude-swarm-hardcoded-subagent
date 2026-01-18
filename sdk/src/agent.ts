@@ -20,9 +20,65 @@ import {
 // -----------------------------------------------------------------------------
 
 /**
+ * Tool configuration preset using Claude Code's default tools.
+ */
+export interface ToolPreset {
+  type: "preset";
+  preset: "claude_code";
+}
+
+/**
+ * Tool configuration for controlling which tools an agent can use.
+ */
+export interface ToolConfiguration {
+  /**
+   * Specify the base set of available built-in tools.
+   * - `string[]` - Array of specific tool names (e.g., `['Bash', 'Read', 'Edit']`)
+   * - `[]` (empty array) - Disable all built-in tools
+   * - `{ type: 'preset'; preset: 'claude_code' }` - Use all default Claude Code tools (default)
+   *
+   * @example Whitelist specific tools
+   * ```typescript
+   * tools: ['Read', 'Grep', 'Glob']
+   * ```
+   *
+   * @example Use all default tools
+   * ```typescript
+   * tools: { type: 'preset', preset: 'claude_code' }
+   * ```
+   */
+  tools?: string[] | ToolPreset;
+
+  /**
+   * List of tool names that are disallowed. These tools will be removed
+   * from the model's context and cannot be used, even if they would
+   * otherwise be allowed.
+   *
+   * @example Blacklist specific tools
+   * ```typescript
+   * disallowedTools: ['Bash', 'Write']
+   * ```
+   */
+  disallowedTools?: string[];
+
+  /**
+   * List of tool names that are auto-allowed without prompting for permission.
+   * These tools will execute automatically without asking the user for approval.
+   *
+   * Note: This does not control which tools are available - use `tools` for that.
+   *
+   * @example Auto-approve read-only tools
+   * ```typescript
+   * allowedTools: ['Read', 'Grep', 'Glob']
+   * ```
+   */
+  allowedTools?: string[];
+}
+
+/**
  * Options for defining an agent.
  */
-export interface AgentDefineOptions {
+export interface AgentDefineOptions extends ToolConfiguration {
   /**
    * Workspace key for state persistence.
    * Defaults to ARCHITECT_WORKSPACE_KEY env var or "default".
@@ -39,7 +95,7 @@ export interface AgentDefineOptions {
 /**
  * Options for running an agent query.
  */
-export interface AgentRunOptions {
+export interface AgentRunOptions extends ToolConfiguration {
   /**
    * Model to use for this query.
    * Overrides the agent's default model.
@@ -84,6 +140,15 @@ export class Agent {
   /** Session ID for resuming conversations (set after first run) */
   private sessionId?: string;
 
+  /** Tool whitelist configuration */
+  private readonly tools?: string[] | ToolPreset;
+
+  /** Tool blacklist */
+  private readonly disallowedTools?: string[];
+
+  /** Auto-approved tools (no permission prompt) */
+  private readonly allowedTools?: string[];
+
   /**
    * Private constructor - use Agent.define() or Agent.resume() instead.
    */
@@ -92,13 +157,17 @@ export class Agent {
     systemPrompt: string,
     model: string,
     workspaceKey?: string,
-    sessionId?: string
+    sessionId?: string,
+    toolConfig?: ToolConfiguration
   ) {
     this.name = name;
     this.systemPrompt = systemPrompt;
     this.model = model;
     this.workspaceKey = workspaceKey;
     this.sessionId = sessionId;
+    this.tools = toolConfig?.tools;
+    this.disallowedTools = toolConfig?.disallowedTools;
+    this.allowedTools = toolConfig?.allowedTools;
   }
 
   /**
@@ -146,7 +215,14 @@ export class Agent {
     // Persist state
     await writeState(state, workspaceKey);
 
-    return new Agent(name, systemPrompt, model, workspaceKey, sessionId);
+    // Extract tool configuration
+    const toolConfig: ToolConfiguration = {
+      tools: options?.tools,
+      disallowedTools: options?.disallowedTools,
+      allowedTools: options?.allowedTools,
+    };
+
+    return new Agent(name, systemPrompt, model, workspaceKey, sessionId, toolConfig);
   }
 
   /**
@@ -178,12 +254,20 @@ export class Agent {
       );
     }
 
+    // Extract tool configuration
+    const toolConfig: ToolConfiguration = {
+      tools: options?.tools,
+      disallowedTools: options?.disallowedTools,
+      allowedTools: options?.allowedTools,
+    };
+
     return new Agent(
       name,
       agentState.systemPrompt,
       model,
       workspaceKey,
-      agentState.sessionId
+      agentState.sessionId,
+      toolConfig
     );
   }
 
@@ -200,11 +284,19 @@ export class Agent {
   async run(prompt: string, options?: AgentRunOptions): Promise<string> {
     const model = options?.model ?? this.model;
 
-    // Build query options
+    // Resolve tool configuration (run options override agent defaults)
+    const tools = options?.tools ?? this.tools;
+    const disallowedTools = options?.disallowedTools ?? this.disallowedTools;
+    const allowedTools = options?.allowedTools ?? this.allowedTools;
+
+    // Build query options with proper type
     const queryOptions: {
       model: string;
       systemPrompt: string;
       resume?: string;
+      tools?: string[] | ToolPreset;
+      disallowedTools?: string[];
+      allowedTools?: string[];
     } = {
       model,
       systemPrompt: this.systemPrompt,
@@ -213,6 +305,17 @@ export class Agent {
     // Resume session if we have one
     if (this.sessionId) {
       queryOptions.resume = this.sessionId;
+    }
+
+    // Add tool configuration if specified
+    if (tools !== undefined) {
+      queryOptions.tools = tools;
+    }
+    if (disallowedTools !== undefined) {
+      queryOptions.disallowedTools = disallowedTools;
+    }
+    if (allowedTools !== undefined) {
+      queryOptions.allowedTools = allowedTools;
     }
 
     // Run query and collect response
