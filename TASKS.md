@@ -6,13 +6,13 @@ Use this alongside `PLAN.md`. This file is the executable, ordered task list for
 
 ## 0) One-time decisions (blockers)
 
-- [ ] Confirm v0 scope and canonical naming: decline non-goals (no Redis, no custom tool framework beyond SDK, no extra abstraction layers). Confirm project name string for docs/CLI output (e.g., `architect`), SDK package name (`@shlomo/architect`), skill package name, and CLI bin name. Confirm ESM vs CJS for packages/bins and TypeScript build strategy (`tsc` to `dist/` vs shipping TS + `tsx`).
+- [x] Confirm v0 scope and canonical naming: decline non-goals (no Redis, no custom tool framework beyond SDK, no extra abstraction layers). Confirm project name string for docs/CLI output (e.g., `architect`), SDK package name (`@shlomo/architect`), skill package name, and CLI bin name. Confirm ESM vs CJS for packages/bins and TypeScript build strategy (`tsc` to `dist/` vs shipping TS + `tsx`). **Decision (confirmed by implementation): No Redis, no custom tools. SDK package: `@shlomo/architect`, skill package: `@shlomo/architect-skill`, CLI bin: `architect-skill`. ESM (`type: module`) with `tsc` to `dist/`.**
 
-- [ ] Confirm npx invocation and skill installation conventions: ensure `npx <github-repo-or-local-path> install ...` works per `PLAN.md`. Decide if repo root exposes the bin or users target a subpackage. Confirm default install target base dir (`./.claude`), final skill path shape (`<target>/skills/architect/`), and whether to support alternate hosts now or defer.
+- [x] Confirm npx invocation and skill installation conventions: ensure `npx <github-repo-or-local-path> install ...` works per `PLAN.md`. Decide if repo root exposes the bin or users target a subpackage. Confirm default install target base dir (`./.claude`), final skill path shape (`<target>/skills/architect/`), and whether to support alternate hosts now or defer. **Decision (confirmed by implementation): Skill subpackage (`skills/architect/`) exposes bin. Default target: `./.claude`. Path: `<target>/skills/architect/`. Alternate hosts deferred.**
 
-- [ ] Confirm SDK availability strategy after skill install (no npm publish): decide where SDK code lives under target, how workflow scripts resolve `import { Agent } from "@shlomo/architect"` (via `<target>/node_modules/@shlomo/architect` or stable relative import).
+- [x] Confirm SDK availability strategy after skill install (no npm publish): decide where SDK code lives under target, how workflow scripts resolve `import { Agent } from "@shlomo/architect"` (via `<target>/node_modules/@shlomo/architect` or stable relative import). **Decision (confirmed by implementation): SDK copied to `<target>/skills/architect/node_modules/@shlomo/architect`. Imports resolve via node_modules path.**
 
-- [ ] Confirm state persistence conventions: default state dir `./.architect/workspaces/<workspaceKey>/session.json`, `ARCHITECT_WORKSPACE_KEY` env var (default `"default"`), `ARCHITECT_SESSION_FILE` override. Decide what to do with existing `poc/` (keep as reference or migrate and delete).
+- [x] Confirm state persistence conventions: default state dir `./.architect/workspaces/<workspaceKey>/session.json`, `ARCHITECT_WORKSPACE_KEY` env var (default `"default"`), `ARCHITECT_SESSION_FILE` override. Decide what to do with existing `poc/` (keep as reference or migrate and delete). **Decision (confirmed by implementation): State at `.architect/workspaces/<key>/session.json`. Env vars supported. No `poc/` directory exists in repo (nothing to migrate).**
 
 ---
 

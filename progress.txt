@@ -1040,3 +1040,35 @@ Files created:
 
 Files modified:
 - TASKS.md (marked task 8 complete)
+
+## 2026-01-18: Section 0 - One-time decisions (retroactively confirmed)
+
+Marked Section 0 tasks as complete with documented decisions:
+
+1. **v0 scope and canonical naming**:
+   - No Redis, no custom tool framework beyond SDK
+   - SDK package: `@shlomo/architect`
+   - Skill package: `@shlomo/architect-skill`
+   - CLI bin: `architect-skill`
+   - ESM (`type: module`) with `tsc` to `dist/`
+
+2. **npx invocation and skill installation conventions**:
+   - Skill subpackage (`skills/architect/`) exposes bin
+   - Default target: `./.claude`
+   - Path shape: `<target>/skills/architect/`
+   - Alternate hosts deferred to post-v0
+
+3. **SDK availability strategy**:
+   - SDK copied to `<target>/skills/architect/node_modules/@shlomo/architect`
+   - Imports resolve via node_modules path
+
+4. **State persistence conventions**:
+   - State at `.architect/workspaces/<key>/session.json`
+   - `ARCHITECT_WORKSPACE_KEY` env var (default: "default")
+   - `ARCHITECT_SESSION_FILE` override supported
+   - No `poc/` directory exists in repo (nothing to migrate)
+
+These decisions were made implicitly during implementation and are now documented.
+
+Files modified:
+- TASKS.md (marked Section 0 tasks complete with decision notes)
