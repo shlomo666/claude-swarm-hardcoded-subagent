@@ -1217,3 +1217,68 @@ Cleaned up swarm example files by renaming for clarity and removing the temp-fil
 ### Files Created
 
 - tests/swarm-examples.test.ts
+
+## 2026-01-18: PRD Section 2.1 — Parallel Execution Utility
+
+### Summary
+
+Implemented the `runParallelAgents` library utility that abstracts the worker script pattern, allowing users to run multiple agent queries in parallel without managing child processes manually.
+
+### Changes Made
+
+1. **Created `sdk/src/parallel.ts`** with:
+   - `ParallelAgentTask` interface: Configuration for a parallel agent task (name, systemPrompt, prompt, model)
+   - `ParallelAgentResult` interface: Result from a single parallel agent execution
+   - `RunParallelAgentsOptions` interface: Options including cwd, timeout (default 5 min), continueOnError, resume mode, onAgentComplete callback
+   - `RunParallelAgentsResult` interface: Aggregated results with success, results array, totalDuration, sumOfDurations
+   - `getWorkerScriptPath()`: Resolves bundled worker script path from node_modules
+   - `runAgentProcess()`: Runs a single agent in a child process
+   - `runParallelAgents()`: Main entry point for parallel agent execution
+
+2. **Created `sdk/src/worker.ts`**:
+   - Standalone script spawned as child process for parallel execution
+   - Reads configuration from environment variables: AGENT_NAME, AGENT_SYSTEM_PROMPT, AGENT_USER_PROMPT, AGENT_MODEL, AGENT_RESUME
+   - Supports both define-new and resume-existing modes
+
+3. **Updated `sdk/src/index.ts`**:
+   - Added exports for all parallel utility types and functions
+   - Imports from `./parallel.js` module
+
+4. **Created `tests/parallel.test.ts`** with 71 tests covering:
+   - Module structure (9 tests)
+   - ParallelAgentTask interface (4 tests)
+   - ParallelAgentResult interface (5 tests)
+   - RunParallelAgentsOptions interface (5 tests)
+   - RunParallelAgentsResult interface (4 tests)
+   - worker.ts script (10 tests)
+   - getWorkerScriptPath function (2 tests)
+   - runAgentProcess function (12 tests)
+   - runParallelAgents function (7 tests)
+   - SDK index exports (8 tests)
+   - API contract matches PRD Section 2.1 (5 tests)
+
+### API Design Decisions
+
+- **Model**: Defaults to "haiku" for cost-efficiency
+- **Timeout**: Defaults to 300000ms (5 minutes)
+- **Error handling**: `continueOnError` option (default: false for fail-fast)
+- **Resume mode**: `resume: true` option to resume existing agents instead of defining new ones
+- **Worker script bundling**: Resolved via `fileURLToPath(import.meta.url)` relative to module location
+- **Timing metrics**: Returns both `totalDuration` (wall-clock) and `sumOfDurations` (for calculating parallel savings)
+
+### Test Results
+
+- **817 tests total** (746 existing + 71 new)
+- 815 pass, 2 pre-existing failures (unrelated to this change - tsx not in PATH on test machine)
+- TypeScript type checking passes
+- Linting passes (no linter configured)
+
+### Files Created
+
+- sdk/src/parallel.ts
+- sdk/src/worker.ts
+- tests/parallel.test.ts
+
+### Files Modified
+
+- sdk/src/index.ts

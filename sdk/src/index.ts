@@ -46,9 +46,22 @@ export {
   // Stream processing
   collectQueryResult,
   printAndCaptureSession,
-  // Parallel execution
+  // Parallel execution (Promise.all wrapper)
   runParallel,
 } from "./utils.js";
+
+// Parallel agent execution (PRD Section 2.1)
+export {
+  // Types
+  type ParallelAgentTask,
+  type ParallelAgentResult,
+  type RunParallelAgentsOptions,
+  type RunParallelAgentsResult,
+  // Functions
+  runParallelAgents,
+  runAgentProcess,
+  getWorkerScriptPath,
+} from "./parallel.js";
 
 // Re-export query() and core types from Claude Agent SDK (Task 2.4)
 export { query } from "@anthropic-ai/claude-agent-sdk";
