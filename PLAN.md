@@ -124,7 +124,7 @@ Keep this intentionally small:
 Script 1 (define once):
 
 ```ts
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 const planner = Agent.define(
   "planner",
@@ -137,7 +137,7 @@ await planner.run("Analyze this codebase.");
 Script 2 (later, same workspace; resume by name only):
 
 ```ts
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 await Agent.resume("planner").run("Now write a detailed implementation plan.");
 ```

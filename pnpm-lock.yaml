@@ -8,7 +8,7 @@ importers:
 
   .:
     dependencies:
-      '@shlomo/architect':
+      claude-swarm-code:
         specifier: workspace:*
         version: link:sdk
     devDependencies:

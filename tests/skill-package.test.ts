@@ -31,8 +31,8 @@ describe("Task 3.1: Skill package scaffolding", () => {
       );
     });
 
-    it("should have name @shlomo/architect-skill", () => {
-      assert.strictEqual(packageJson["name"], "@shlomo/architect-skill");
+    it("should have name claude-swarm-code-skill", () => {
+      assert.strictEqual(packageJson["name"], "claude-swarm-code-skill");
     });
 
     it("should have type: module for ESM", () => {

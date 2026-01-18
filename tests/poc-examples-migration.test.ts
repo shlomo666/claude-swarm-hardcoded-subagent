@@ -70,7 +70,7 @@ describe("Task 5.3: POC Examples Migration", () => {
     test("examples/README.md should document SDK usage", () => {
       const readmePath = join(ROOT_DIR, "examples", "README.md");
       const content = readFileSync(readmePath, "utf-8");
-      assert.ok(content.includes("@shlomo/architect"), "README should reference SDK package");
+      assert.ok(content.includes("claude-swarm-code"), "README should reference SDK package");
     });
 
     test("examples/README.md should document how to run examples", () => {

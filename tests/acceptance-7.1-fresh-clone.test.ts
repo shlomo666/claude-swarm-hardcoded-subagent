@@ -35,7 +35,7 @@ describe("Task 7.1: Fresh clone dev workflow verification", () => {
 
     it("should have sdk linked in node_modules", () => {
       assert.strictEqual(
-        existsSync(resolve(ROOT_DIR, "node_modules/@shlomo/architect")),
+        existsSync(resolve(ROOT_DIR, "node_modules/claude-swarm-code")),
         true
       );
     });
@@ -148,13 +148,13 @@ describe("Task 7.1: Fresh clone dev workflow verification", () => {
       assert.ok("tsx" in packageJson.devDependencies);
     });
 
-    it("should have @shlomo/architect as workspace dependency", () => {
+    it("should have claude-swarm-code as workspace dependency", () => {
       const packageJson = JSON.parse(
         readFileSync(resolve(ROOT_DIR, "package.json"), "utf-8")
       );
-      assert.ok("@shlomo/architect" in packageJson.dependencies);
+      assert.ok("claude-swarm-code" in packageJson.dependencies);
       assert.strictEqual(
-        packageJson.dependencies["@shlomo/architect"],
+        packageJson.dependencies["claude-swarm-code"],
         "workspace:*"
       );
     });
@@ -164,7 +164,7 @@ describe("Task 7.1: Fresh clone dev workflow verification", () => {
         resolve(ROOT_DIR, "examples/01-hello.ts"),
         "utf-8"
       );
-      assert.ok(content.includes('import { Agent } from "@shlomo/architect"'));
+      assert.ok(content.includes('import { Agent } from "claude-swarm-code"'));
     });
 
     it("should have example that uses Agent.define()", () => {
@@ -215,18 +215,18 @@ describe("Task 7.1: Fresh clone dev workflow verification", () => {
       // Verify SDK is linked in node_modules and has correct exports
       const sdkPackageJson = JSON.parse(
         readFileSync(
-          resolve(ROOT_DIR, "node_modules/@shlomo/architect/package.json"),
+          resolve(ROOT_DIR, "node_modules/claude-swarm-code/package.json"),
           "utf-8"
         )
       );
-      assert.strictEqual(sdkPackageJson.name, "@shlomo/architect");
+      assert.strictEqual(sdkPackageJson.name, "claude-swarm-code");
       assert.ok(sdkPackageJson.exports);
       assert.ok(sdkPackageJson.exports["."].import);
 
       // Verify the main export file exists
       const mainExportPath = resolve(
         ROOT_DIR,
-        "node_modules/@shlomo/architect",
+        "node_modules/claude-swarm-code",
         sdkPackageJson.exports["."].import
       );
       assert.strictEqual(existsSync(mainExportPath), true);

@@ -13,8 +13,7 @@
  *           ├── assets/            # Templates and examples
  *           │   └── workflow-template.ts
  *           └── node_modules/      # SDK and runtime dependencies
- *               └── @shlomo/
- *                   └── architect/
+ *               └── claude-swarm-code/
  */
 
 import { resolve, join, isAbsolute } from "node:path";
@@ -33,7 +32,7 @@ export const SKILL_NAME = "architect";
 /**
  * SDK package name used for imports
  */
-export const SDK_PACKAGE_NAME = "@shlomo/architect";
+export const SDK_PACKAGE_NAME = "claude-swarm-code";
 
 /**
  * Skill directory name within target/skills/
@@ -78,15 +77,15 @@ export function getSkillDirPath(target: string, cwd?: string): string {
  * Get the SDK/runtime installation directory path within the skill
  *
  * The SDK is installed under the skill directory so that workflow scripts
- * can import from "@shlomo/architect" using standard Node.js resolution.
+ * can import from "claude-swarm-code" using standard Node.js resolution.
  *
  * @param target - Base target directory (e.g., "./.claude")
  * @param cwd - Current working directory (defaults to process.cwd())
- * @returns Absolute path to SDK directory (e.g., "/path/to/.claude/skills/architect/node_modules/@shlomo/architect")
+ * @returns Absolute path to SDK directory (e.g., "/path/to/.claude/skills/architect/node_modules/claude-swarm-code")
  */
 export function getSdkDirPath(target: string, cwd?: string): string {
   const skillDir = getSkillDirPath(target, cwd);
-  return join(skillDir, "node_modules", "@shlomo", "architect");
+  return join(skillDir, "node_modules", "claude-swarm-code");
 }
 
 /**

@@ -10,7 +10,7 @@ The most fundamental pattern - define an agent in one script, resume it in anoth
 
 ```typescript
 // 01-define-agents.ts
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 // Define a planner agent with domain knowledge
 const planner = await Agent.define(
@@ -34,7 +34,7 @@ console.log("Planner initialized:", result);
 
 ```typescript
 // 02-plan-feature.ts
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 // Resume the planner - it remembers the project context
 const planner = await Agent.resume("planner");
@@ -51,7 +51,7 @@ console.log("Implementation plan:", plan);
 
 ```typescript
 // 03-refine-plan.ts
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 const planner = await Agent.resume("planner");
 
@@ -68,7 +68,7 @@ console.log("Refined plan:", refinedPlan);
 Run multiple independent agent queries simultaneously for improved throughput.
 
 ```typescript
-import { Agent, runParallel } from "@shlomo/architect";
+import { Agent, runParallel } from "claude-swarm-code";
 
 // Define specialized agents
 const reviewer = await Agent.define(
@@ -179,7 +179,7 @@ rm -rf ./.architect/workspaces/default && npx tsx my-workflow.ts
 Chain multiple agents together where each agent's output feeds the next.
 
 ```typescript
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 // Define specialized agents
 const analyst = await Agent.define(
@@ -224,7 +224,7 @@ Use different workspaces to maintain separate agent contexts for different tasks
 // feature-auth.ts - Work on authentication feature
 process.env.ARCHITECT_WORKSPACE_KEY = "feature-auth";
 
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 const planner = await Agent.define("planner", "You plan authentication features.");
 // State saved to: .architect/workspaces/feature-auth/session.json
@@ -234,7 +234,7 @@ const planner = await Agent.define("planner", "You plan authentication features.
 // feature-api.ts - Work on API feature (separate context)
 process.env.ARCHITECT_WORKSPACE_KEY = "feature-api";
 
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 const planner = await Agent.define("planner", "You plan API endpoints.");
 // State saved to: .architect/workspaces/feature-api/session.json
@@ -253,7 +253,7 @@ ARCHITECT_WORKSPACE_KEY=feature-x npx tsx plan-feature.ts
 Build reusable prompt templates for consistent agent interactions.
 
 ```typescript
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 // Prompt template function
 function codeReviewPrompt(code: string, focus: string[]): string {
@@ -289,7 +289,7 @@ const feedback = await reviewer.run(
 Create agents with complementary specializations that work together.
 
 ```typescript
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 // Security-focused agent
 const securityReviewer = await Agent.define(

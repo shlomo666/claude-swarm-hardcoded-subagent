@@ -70,6 +70,6 @@ npx tsx examples/03-resume-planner.ts
 
 ## Notes
 
-- Examples use the local `@shlomo/architect` SDK package via pnpm workspaces
+- Examples use the local `claude-swarm-code` SDK package via pnpm workspaces
 - Agent state persists in `.architect/workspaces/default/session.json`
 - To reset agent state, delete the `.architect/` directory

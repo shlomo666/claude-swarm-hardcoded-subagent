@@ -1,5 +1,5 @@
 /**
- * @shlomo/architect - Architect Dynamic Swarm SDK
+ * claude-swarm-code - Claude Swarm Code SDK
  *
  * Jupyter-style persistence for Claude Agent SDK workflows.
  *

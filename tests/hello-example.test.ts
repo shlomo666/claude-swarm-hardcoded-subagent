@@ -33,16 +33,16 @@ test("01-hello.ts is not empty", () => {
 // SDK import tests
 // =============================================================================
 
-test("01-hello.ts imports Agent from @shlomo/architect", () => {
+test("01-hello.ts imports Agent from claude-swarm-code", () => {
   assert.ok(
-    helloContent.includes('import { Agent } from "@shlomo/architect"'),
-    "01-hello.ts should import Agent from @shlomo/architect"
+    helloContent.includes('import { Agent } from "claude-swarm-code"'),
+    "01-hello.ts should import Agent from claude-swarm-code"
   );
 });
 
 test("01-hello.ts does not have ESM extension in import", () => {
   assert.ok(
-    !helloContent.includes('from "@shlomo/architect.js"'),
+    !helloContent.includes('from "claude-swarm-code.js"'),
     "01-hello.ts should import without extension"
   );
 });

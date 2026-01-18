@@ -13,19 +13,19 @@ Get up and running with the Architect dynamic swarm skill in minutes.
 Install the skill using npx:
 
 ```bash
-npx @shlomo/architect-skill install --target ./.claude
+npx claude-swarm-code-skill install --target ./.claude
 ```
 
 This installs:
 - `skills/architect/SKILL.md` - Main skill documentation
 - `skills/architect/references/` - Reference documentation (this file)
 - `skills/architect/assets/` - Workflow templates
-- `skills/architect/node_modules/@shlomo/architect/` - SDK for workflow scripts
+- `skills/architect/node_modules/claude-swarm-code/` - SDK for workflow scripts
 
 Verify the installation:
 
 ```bash
-npx @shlomo/architect-skill doctor --target ./.claude
+npx claude-swarm-code-skill doctor --target ./.claude
 ```
 
 ## Running Your First Workflow
@@ -41,7 +41,7 @@ cp ./.claude/skills/architect/assets/workflow-template.ts my-workflow.ts
 Open `my-workflow.ts` and customize the agent's system prompt and the task:
 
 ```typescript
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 const agent = await Agent.define(
   "my-agent",
@@ -180,7 +180,7 @@ rm -rf ./.architect/workspaces/default
 Remove the skill:
 
 ```bash
-npx @shlomo/architect-skill uninstall --target ./.claude
+npx claude-swarm-code-skill uninstall --target ./.claude
 ```
 
 This removes the skill files but preserves your `.architect/` state directory. To remove state as well:

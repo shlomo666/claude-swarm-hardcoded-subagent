@@ -286,9 +286,9 @@ describe("Task 3.5: Doctor command implementation", () => {
       writeFileSync(join(skillDir, "assets", "workflow-template.ts"), "// test");
 
       // Create SDK structure
-      const sdkDir = join(skillDir, "node_modules", "@shlomo", "architect");
+      const sdkDir = join(skillDir, "node_modules", "claude-swarm-code");
       mkdirSync(sdkDir, { recursive: true });
-      writeFileSync(join(sdkDir, "package.json"), '{"name":"@shlomo/architect"}');
+      writeFileSync(join(sdkDir, "package.json"), '{"name":"claude-swarm-code"}');
 
       const results = await checkSkillPayload(tempDir);
 
@@ -312,9 +312,9 @@ describe("Task 3.5: Doctor command implementation", () => {
       writeFileSync(join(skillDir, "assets", "workflow-template.ts"), "// test");
 
       // Create SDK structure
-      const sdkDir = join(skillDir, "node_modules", "@shlomo", "architect");
+      const sdkDir = join(skillDir, "node_modules", "claude-swarm-code");
       mkdirSync(sdkDir, { recursive: true });
-      writeFileSync(join(sdkDir, "package.json"), '{"name":"@shlomo/architect"}');
+      writeFileSync(join(sdkDir, "package.json"), '{"name":"claude-swarm-code"}');
 
       const results = await checkSkillPayload(tempDir);
       const allPassed = results.every((r) => r.passed);
@@ -452,9 +452,9 @@ describe("Task 3.5: Doctor command implementation", () => {
       writeFileSync(join(skillDir, "assets", "workflow-template.ts"), "// test");
 
       // Create SDK structure
-      const sdkDir = join(skillDir, "node_modules", "@shlomo", "architect");
+      const sdkDir = join(skillDir, "node_modules", "claude-swarm-code");
       mkdirSync(sdkDir, { recursive: true });
-      writeFileSync(join(sdkDir, "package.json"), '{"name":"@shlomo/architect"}');
+      writeFileSync(join(sdkDir, "package.json"), '{"name":"claude-swarm-code"}');
 
       const result = await doctor(tempDir, {
         log: (msg) => logs.push(msg),

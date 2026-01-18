@@ -11,7 +11,7 @@
  *   .architect/workspaces/default/session.json
  */
 
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 // Resume the planner agent defined in 02-define-planner.ts
 // This uses the persisted session ID for context continuity

@@ -223,7 +223,7 @@ describe("Task 7.2: Skill install via npx verification", () => {
       );
       const content = readFileSync(templatePath, "utf-8");
       assert.ok(
-        content.includes('import { Agent } from "@shlomo/architect"'),
+        content.includes('import { Agent } from "claude-swarm-code"'),
         "template should import Agent from SDK"
       );
       assert.ok(
@@ -233,10 +233,10 @@ describe("Task 7.2: Skill install via npx verification", () => {
       assert.ok(content.includes(".run("), "template should use .run()");
     });
 
-    it("should have SDK installed at ./.claude/skills/architect/node_modules/@shlomo/architect", () => {
+    it("should have SDK installed at ./.claude/skills/architect/node_modules/claude-swarm-code", () => {
       const sdkPath = resolve(
         TEST_TARGET,
-        "skills/architect/node_modules/@shlomo/architect"
+        "skills/architect/node_modules/claude-swarm-code"
       );
       assert.strictEqual(existsSync(sdkPath), true, "SDK directory should exist");
     });
@@ -244,7 +244,7 @@ describe("Task 7.2: Skill install via npx verification", () => {
     it("should have SDK package.json", () => {
       const packageJsonPath = resolve(
         TEST_TARGET,
-        "skills/architect/node_modules/@shlomo/architect/package.json"
+        "skills/architect/node_modules/claude-swarm-code/package.json"
       );
       assert.strictEqual(
         existsSync(packageJsonPath),
@@ -254,7 +254,7 @@ describe("Task 7.2: Skill install via npx verification", () => {
       const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf-8"));
       assert.strictEqual(
         packageJson.name,
-        "@shlomo/architect",
+        "claude-swarm-code",
         "SDK package name should be correct"
       );
     });
@@ -262,7 +262,7 @@ describe("Task 7.2: Skill install via npx verification", () => {
     it("should have SDK dist files", () => {
       const distPath = resolve(
         TEST_TARGET,
-        "skills/architect/node_modules/@shlomo/architect/dist"
+        "skills/architect/node_modules/claude-swarm-code/dist"
       );
       assert.strictEqual(existsSync(distPath), true, "SDK dist should exist");
       assert.strictEqual(
@@ -280,7 +280,7 @@ describe("Task 7.2: Skill install via npx verification", () => {
     it("should have SDK README.md", () => {
       const readmePath = resolve(
         TEST_TARGET,
-        "skills/architect/node_modules/@shlomo/architect/README.md"
+        "skills/architect/node_modules/claude-swarm-code/README.md"
       );
       assert.strictEqual(existsSync(readmePath), true, "SDK README should exist");
     });
@@ -412,7 +412,7 @@ describe("Task 7.2: Skill install via npx verification", () => {
       );
 
       assert.ok(
-        result.stdout.includes("@shlomo/architect") &&
+        result.stdout.includes("claude-swarm-code") &&
           result.stdout.includes("installed"),
         "doctor should verify SDK is installed"
       );

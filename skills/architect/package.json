@@ -1,8 +1,8 @@
 {
-  "name": "@shlomo/architect-skill",
+  "name": "claude-swarm-code-skill",
   "version": "0.0.1",
   "private": true,
-  "description": "Architect Dynamic Swarm skill installer - install/uninstall/doctor commands for Claude Code skills",
+  "description": "Claude Swarm Code skill installer - install/uninstall/doctor commands for Claude Code skills",
   "type": "module",
   "main": "./dist/cli.js",
   "bin": {

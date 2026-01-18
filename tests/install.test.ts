@@ -224,7 +224,7 @@ describe("Task 3.3: Install command implementation", () => {
       );
     });
 
-    it("should install SDK to node_modules/@shlomo/architect", async () => {
+    it("should install SDK to node_modules/claude-swarm-code", async () => {
       const sdkDir = getSourceSdkDir();
       const sdkDistExists = await fileExists(join(sdkDir, "dist", "index.js"));
       if (!sdkDistExists) {
@@ -238,8 +238,7 @@ describe("Task 3.3: Install command implementation", () => {
         "skills",
         "architect",
         "node_modules",
-        "@shlomo",
-        "architect"
+        "claude-swarm-code"
       );
       assert.ok(
         await directoryExists(installedSdkDir),
@@ -261,8 +260,7 @@ describe("Task 3.3: Install command implementation", () => {
         "skills",
         "architect",
         "node_modules",
-        "@shlomo",
-        "architect",
+        "claude-swarm-code",
         "dist"
       );
       assert.ok(await directoryExists(installedDistDir), "SDK dist should exist");
@@ -286,8 +284,7 @@ describe("Task 3.3: Install command implementation", () => {
         "skills",
         "architect",
         "node_modules",
-        "@shlomo",
-        "architect",
+        "claude-swarm-code",
         "package.json"
       );
       assert.ok(

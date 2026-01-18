@@ -6,7 +6,7 @@
  *     ├── SKILL.md
  *     ├── references/
  *     ├── assets/
- *     └── node_modules/@shlomo/architect/
+ *     └── node_modules/claude-swarm-code/
  */
 
 import { mkdir, cp, readdir, stat, writeFile, readFile } from "node:fs/promises";
@@ -209,7 +209,7 @@ export async function install(
       }
     }
 
-    // Copy SDK to node_modules/@shlomo/architect
+    // Copy SDK to node_modules/claude-swarm-code
     log(`  Installing SDK...`);
     const sdkDestDir = paths.sdkDir;
     await mkdir(dirname(sdkDestDir), { recursive: true });

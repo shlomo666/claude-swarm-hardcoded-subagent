@@ -1072,3 +1072,90 @@ These decisions were made implicitly during implementation and are now documente
 
 Files modified:
 - TASKS.md (marked Section 0 tasks complete with decision notes)
+
+---
+
+## PRD Section 1: Package Rename — COMPLETED
+
+**Date**: 2026-01-18
+
+### Summary
+
+Renamed the SDK package from `@shlomo/architect` to `claude-swarm-code` (unscoped package).
+
+### Changes Made
+
+1. **SDK package.json**:
+   - Updated `name` from `@shlomo/architect` to `claude-swarm-code`
+
+2. **Skill package.json**:
+   - Updated `name` from `@shlomo/architect-skill` to `claude-swarm-code-skill`
+
+3. **Root package.json**:
+   - Updated workspace dependency from `@shlomo/architect` to `claude-swarm-code`
+
+4. **Path constants (skills/architect/src/paths.ts)**:
+   - Updated `SDK_PACKAGE_NAME` from `@shlomo/architect` to `claude-swarm-code`
+   - Updated `getSdkDirPath()` to return flat path `node_modules/claude-swarm-code` instead of nested `node_modules/@shlomo/architect`
+
+5. **All example files** (examples/01-hello.ts through examples/06-parallel-swarm-clean.ts, examples/lib/agent-worker.ts):
+   - Updated imports from `import { Agent } from "@shlomo/architect"` to `import { Agent } from "claude-swarm-code"`
+
+6. **All documentation files**:
+   - sdk/README.md
+   - examples/README.md
+   - SKILL.md
+   - QUICKSTART.md
+   - PATTERNS.md
+   - workflow-template.ts
+   - PLAN.md
+
+7. **All test files**:
+   - Updated SDK path joins from `join(..., "@shlomo", "architect")` to `join(..., "claude-swarm-code")`
+   - Updated mock installations to use new SDK path structure
+
+8. **pnpm-lock.yaml**:
+   - Regenerated with `pnpm install` to reflect new package names
+
+### Test Results
+
+- **704 tests pass** (all tests passing)
+- TypeScript type checking passes
+- Linting passes
+
+### Key Path Change
+
+| Before | After |
+|--------|-------|
+| `<target>/skills/architect/node_modules/@shlomo/architect/` | `<target>/skills/architect/node_modules/claude-swarm-code/` |
+
+The scoped package (`@shlomo/architect`) had a nested directory structure (`@shlomo/architect`), while the unscoped package (`claude-swarm-code`) uses a flat structure.
+
+### Files Modified
+
+- sdk/package.json
+- skills/architect/package.json
+- package.json (root)
+- skills/architect/src/paths.ts
+- skills/architect/src/cli.ts
+- skills/architect/src/install.ts
+- sdk/src/index.ts
+- examples/01-hello.ts
+- examples/02-define-planner.ts
+- examples/03-resume-planner.ts
+- examples/04-swarm-analysis.ts
+- examples/05-parallel-swarm.ts
+- examples/06-parallel-swarm-clean.ts
+- examples/lib/agent-worker.ts
+- examples/README.md
+- sdk/README.md
+- skills/architect/skill/SKILL.md
+- skills/architect/skill/references/QUICKSTART.md
+- skills/architect/skill/references/PATTERNS.md
+- skills/architect/skill/assets/workflow-template.ts
+- PLAN.md
+- tests/install.test.ts
+- tests/uninstall.test.ts
+- tests/doctor.test.ts
+- tests/cli-paths.test.ts
+- pnpm-lock.yaml

@@ -1,6 +1,6 @@
-# @shlomo/architect
+# claude-swarm-code
 
-Architect Dynamic Swarm SDK - Jupyter-style persistence for Claude Agent SDK workflows.
+Claude Swarm Code SDK - Jupyter-style persistence for Claude Agent SDK workflows.
 
 ## Overview
 
@@ -17,7 +17,7 @@ This package is not published to npm. It's consumed via pnpm workspaces during d
 Defines a new agent with the given name and system prompt. The definition is persisted to the state file.
 
 ```ts
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 const planner = Agent.define(
   "planner",
@@ -32,7 +32,7 @@ await planner.run("Analyze this codebase.");
 Resumes an existing agent by name. Automatically uses the persisted session ID for context continuity.
 
 ```ts
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 await Agent.resume("planner").run("Now write a detailed implementation plan.");
 ```

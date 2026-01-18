@@ -41,10 +41,10 @@ test("02-define-planner.ts is not empty", () => {
 // 02-define-planner.ts SDK import tests
 // =============================================================================
 
-test("02-define-planner.ts imports Agent from @shlomo/architect", () => {
+test("02-define-planner.ts imports Agent from claude-swarm-code", () => {
   assert.ok(
-    definePlannerContent.includes('import { Agent } from "@shlomo/architect"'),
-    "02-define-planner.ts should import Agent from @shlomo/architect"
+    definePlannerContent.includes('import { Agent } from "claude-swarm-code"'),
+    "02-define-planner.ts should import Agent from claude-swarm-code"
   );
 });
 
@@ -166,10 +166,10 @@ test("03-resume-planner.ts is not empty", () => {
 // 03-resume-planner.ts SDK import tests
 // =============================================================================
 
-test("03-resume-planner.ts imports Agent from @shlomo/architect", () => {
+test("03-resume-planner.ts imports Agent from claude-swarm-code", () => {
   assert.ok(
-    resumePlannerContent.includes('import { Agent } from "@shlomo/architect"'),
-    "03-resume-planner.ts should import Agent from @shlomo/architect"
+    resumePlannerContent.includes('import { Agent } from "claude-swarm-code"'),
+    "03-resume-planner.ts should import Agent from claude-swarm-code"
   );
 });
 

@@ -1,8 +1,8 @@
 {
-  "name": "@shlomo/architect",
+  "name": "claude-swarm-code",
   "version": "0.0.1",
   "private": true,
-  "description": "Architect Dynamic Swarm SDK - Jupyter-style persistence for Claude Agent SDK workflows",
+  "description": "Claude Swarm Code SDK - Jupyter-style persistence for Claude Agent SDK workflows",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

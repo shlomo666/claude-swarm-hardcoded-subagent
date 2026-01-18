@@ -38,8 +38,8 @@ describe("Task 3.2: CLI argument contract", () => {
       assert.strictEqual(SKILL_NAME, "architect");
     });
 
-    it("should have SDK_PACKAGE_NAME as @shlomo/architect", () => {
-      assert.strictEqual(SDK_PACKAGE_NAME, "@shlomo/architect");
+    it("should have SDK_PACKAGE_NAME as claude-swarm-code", () => {
+      assert.strictEqual(SDK_PACKAGE_NAME, "claude-swarm-code");
     });
 
     it("should have SKILL_DIR_NAME as architect", () => {
@@ -154,8 +154,7 @@ describe("Task 3.2: CLI argument contract", () => {
           "skills",
           "architect",
           "node_modules",
-          "@shlomo",
-          "architect"
+          "claude-swarm-code"
         )
       );
     });
@@ -169,11 +168,11 @@ describe("Task 3.2: CLI argument contract", () => {
       );
     });
 
-    it("should use @shlomo/architect package path", () => {
+    it("should use claude-swarm-code package path", () => {
       const result = getSdkDirPath("./target", cwd);
       assert.ok(
-        result.endsWith(join("@shlomo", "architect")),
-        "should end with @shlomo/architect"
+        result.endsWith("claude-swarm-code"),
+        "should end with claude-swarm-code"
       );
     });
 

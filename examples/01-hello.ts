@@ -9,7 +9,7 @@
  *   npx tsx examples/01-hello.ts  # Uses default prompt
  */
 
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 // Get prompt from command line args or use default
 const prompt = process.argv[2] || "Hello! Please introduce yourself briefly.";

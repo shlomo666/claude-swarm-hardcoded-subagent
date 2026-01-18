@@ -21,7 +21,7 @@
  *             ├── SKILL.md
  *             ├── references/
  *             ├── assets/
- *             └── node_modules/@shlomo/architect/
+ *             └── node_modules/claude-swarm-code/
  */
 
 import { parseArgs } from "node:util";
@@ -79,7 +79,7 @@ Target Directory:
       ├── SKILL.md           # Main skill definition
       ├── references/        # Reference documentation
       ├── assets/            # Templates (workflow-template.ts)
-      └── node_modules/      # SDK (@shlomo/architect)
+      └── node_modules/      # SDK (claude-swarm-code)
 
 Examples:
   architect-skill install

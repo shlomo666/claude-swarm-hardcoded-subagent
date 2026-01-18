@@ -44,7 +44,7 @@ function createMockInstallation(baseDir: string): void {
   const skillDir = join(baseDir, "skills", "architect");
   const referencesDir = join(skillDir, "references");
   const assetsDir = join(skillDir, "assets");
-  const sdkDir = join(skillDir, "node_modules", "@shlomo", "architect");
+  const sdkDir = join(skillDir, "node_modules", "claude-swarm-code");
   const sdkDistDir = join(sdkDir, "dist");
 
   // Create directory structure
@@ -56,7 +56,7 @@ function createMockInstallation(baseDir: string): void {
   writeFileSync(join(skillDir, "SKILL.md"), "# Architect Skill\n");
   writeFileSync(join(referencesDir, "QUICKSTART.md"), "# Quickstart\n");
   writeFileSync(join(assetsDir, "workflow-template.ts"), "// Template\n");
-  writeFileSync(join(sdkDir, "package.json"), '{"name": "@shlomo/architect"}\n');
+  writeFileSync(join(sdkDir, "package.json"), '{"name": "claude-swarm-code"}\n');
   writeFileSync(join(sdkDistDir, "index.js"), "// SDK\n");
 }
 
@@ -179,7 +179,7 @@ describe("Task 3.4: Uninstall command implementation", () => {
 
     it("should remove SDK directory within skill directory", async () => {
       createMockInstallation(tempDir);
-      const sdkDir = join(tempDir, "skills", "architect", "node_modules", "@shlomo", "architect");
+      const sdkDir = join(tempDir, "skills", "architect", "node_modules", "claude-swarm-code");
 
       // Verify it exists before uninstall
       assert.ok(await directoryExists(sdkDir), "SDK directory should exist before uninstall");

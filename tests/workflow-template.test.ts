@@ -27,10 +27,10 @@ test(".gitkeep no longer exists in assets directory", () => {
 });
 
 // SDK import tests
-test("template imports Agent from @shlomo/architect", () => {
+test("template imports Agent from claude-swarm-code", () => {
   assert.ok(
-    templateContent.includes('import { Agent } from "@shlomo/architect"'),
-    "template should import Agent from @shlomo/architect"
+    templateContent.includes('import { Agent } from "claude-swarm-code"'),
+    "template should import Agent from claude-swarm-code"
   );
 });
 
@@ -181,7 +181,7 @@ test("template is valid TypeScript (no syntax errors)", async () => {
 test("template does not have ESM extension in import", () => {
   // SDK import should not require .js extension (package exports handle it)
   assert.ok(
-    !templateContent.includes('from "@shlomo/architect.js"'),
+    !templateContent.includes('from "claude-swarm-code.js"'),
     "template should import without extension (package exports resolve it)"
   );
 });

@@ -11,7 +11,7 @@
  *   .architect/workspaces/default/session.json
  */
 
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 // Define a planner agent with a focused system prompt
 const planner = await Agent.define(

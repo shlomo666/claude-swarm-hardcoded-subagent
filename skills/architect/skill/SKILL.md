@@ -17,7 +17,7 @@ Use the template at `assets/workflow-template.ts` as a starting point for new wo
 Import the SDK in your workflow scripts:
 
 ```typescript
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 ```
 
 ### Agent.define(name, systemPrompt, options?)
@@ -80,7 +80,7 @@ rm -rf ./.architect
 
 ```typescript
 // 01-define-planner.ts
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 const planner = await Agent.define(
   "planner",
@@ -102,7 +102,7 @@ npx tsx 01-define-planner.ts
 
 ```typescript
 // 02-resume-planner.ts
-import { Agent } from "@shlomo/architect";
+import { Agent } from "claude-swarm-code";
 
 const planner = await Agent.resume("planner");
 

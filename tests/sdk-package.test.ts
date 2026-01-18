@@ -14,7 +14,7 @@ test("sdk/package.json exists", () => {
 test("sdk/package.json has correct name", () => {
   const packageJsonPath = join(SDK_DIR, "package.json");
   const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf-8"));
-  assert.strictEqual(packageJson.name, "@shlomo/architect", "Package name should be @shlomo/architect");
+  assert.strictEqual(packageJson.name, "claude-swarm-code", "Package name should be claude-swarm-code");
 });
 
 test("sdk/package.json has @anthropic-ai/claude-agent-sdk dependency", () => {

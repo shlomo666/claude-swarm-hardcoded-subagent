@@ -211,7 +211,7 @@ describe("PATTERNS.md", () => {
   test("PATTERNS.md shows Agent import", () => {
     const content = readFileSync(PATTERNS_PATH, "utf-8");
     assert.ok(
-      content.includes('import { Agent }') || content.includes("from \"@shlomo/architect\""),
+      content.includes('import { Agent }') || content.includes("from \"claude-swarm-code\""),
       "PATTERNS.md should show how to import Agent"
     );
   });

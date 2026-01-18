@@ -208,7 +208,7 @@ describe("SKILL.md SDK documentation", () => {
   test("shows SDK import statement", () => {
     const content = readFileSync(SKILL_MD_PATH, "utf-8");
     assert.ok(
-      content.includes('import { Agent } from "@shlomo/architect"'),
+      content.includes('import { Agent } from "claude-swarm-code"'),
       "SKILL.md should show the SDK import statement"
     );
   });

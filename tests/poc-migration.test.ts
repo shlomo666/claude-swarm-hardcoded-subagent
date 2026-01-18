@@ -46,7 +46,7 @@ test("examples/README.md lists planned examples", () => {
 test("examples/README.md explains SDK usage", () => {
   const readmePath = join(EXAMPLES_DIR, "README.md");
   const content = readFileSync(readmePath, "utf-8");
-  assert.ok(content.includes("@shlomo/architect"), "README should mention the SDK package");
+  assert.ok(content.includes("claude-swarm-code"), "README should mention the SDK package");
   assert.ok(content.includes(".architect/"), "README should mention the state directory");
 });
 
