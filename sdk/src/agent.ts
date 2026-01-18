@@ -1,0 +1,311 @@
+/**
+ * Minimal Agent wrapper API for Architect Dynamic Swarm.
+ *
+ * Provides a simple interface for defining and resuming agents with
+ * "Jupyter Notebook semantics" - agents persist across script runs.
+ *
+ * @module
+ */
+
+import { query } from "@anthropic-ai/claude-agent-sdk";
+import {
+  type AgentState,
+  type WorkspaceState,
+  readState,
+  writeState,
+} from "./state.js";
+
+// -----------------------------------------------------------------------------
+// Types
+// -----------------------------------------------------------------------------
+
+/**
+ * Options for defining an agent.
+ */
+export interface AgentDefineOptions {
+  /**
+   * Workspace key for state persistence.
+   * Defaults to ARCHITECT_WORKSPACE_KEY env var or "default".
+   */
+  workspaceKey?: string;
+
+  /**
+   * Model to use for this agent.
+   * Defaults to "claude-sonnet-4-5".
+   */
+  model?: string;
+}
+
+/**
+ * Options for running an agent query.
+ */
+export interface AgentRunOptions {
+  /**
+   * Model to use for this query.
+   * Overrides the agent's default model.
+   */
+  model?: string;
+}
+
+// -----------------------------------------------------------------------------
+// Agent Class
+// -----------------------------------------------------------------------------
+
+/**
+ * Agent wrapper providing "Jupyter Notebook semantics" for Claude Agent SDK.
+ *
+ * Agents are defined once and can be resumed across script runs.
+ * Each agent's session is persisted to the workspace state file.
+ *
+ * @example
+ * ```typescript
+ * // Script 1: Define and run agent
+ * const planner = await Agent.define("planner", "You are a planning assistant.");
+ * const result = await planner.run("Create a plan for building a web app.");
+ *
+ * // Script 2: Resume agent with prior context
+ * const planner = await Agent.resume("planner");
+ * const result = await planner.run("What was the first step in the plan?");
+ * ```
+ */
+export class Agent {
+  /** Agent name (unique within workspace) */
+  readonly name: string;
+
+  /** System prompt for this agent */
+  readonly systemPrompt: string;
+
+  /** Model to use for queries */
+  readonly model: string;
+
+  /** Workspace key for state persistence */
+  private readonly workspaceKey?: string;
+
+  /** Session ID for resuming conversations (set after first run) */
+  private sessionId?: string;
+
+  /**
+   * Private constructor - use Agent.define() or Agent.resume() instead.
+   */
+  private constructor(
+    name: string,
+    systemPrompt: string,
+    model: string,
+    workspaceKey?: string,
+    sessionId?: string
+  ) {
+    this.name = name;
+    this.systemPrompt = systemPrompt;
+    this.model = model;
+    this.workspaceKey = workspaceKey;
+    this.sessionId = sessionId;
+  }
+
+  /**
+   * Defines a new agent with the given name and system prompt.
+   *
+   * If an agent with the same name already exists in the workspace,
+   * the system prompt is updated and the session is preserved (allowing
+   * prompt iteration while maintaining conversation history).
+   *
+   * @param name - Unique agent name within the workspace
+   * @param systemPrompt - System prompt defining agent behavior
+   * @param options - Optional configuration
+   * @returns Agent instance ready to run queries
+   * @throws Error if name is invalid (empty or contains invalid characters)
+   */
+  static async define(
+    name: string,
+    systemPrompt: string,
+    options?: AgentDefineOptions
+  ): Promise<Agent> {
+    // Validate name
+    validateAgentName(name);
+
+    const workspaceKey = options?.workspaceKey;
+    const model = options?.model ?? "claude-sonnet-4-5";
+
+    // Read current state
+    const state = await readState(workspaceKey);
+
+    // Get existing session ID if agent exists
+    const existingAgent = state.agents[name];
+    const sessionId = existingAgent?.sessionId;
+
+    // Update or create agent state
+    const agentState: AgentState = {
+      name,
+      systemPrompt,
+      sessionId,
+    };
+    state.agents[name] = agentState;
+
+    // Persist state
+    await writeState(state, workspaceKey);
+
+    return new Agent(name, systemPrompt, model, workspaceKey, sessionId);
+  }
+
+  /**
+   * Resumes an existing agent by name.
+   *
+   * Loads the agent's system prompt and session ID from the workspace state.
+   * If the agent has a session ID, queries will resume the prior conversation.
+   *
+   * @param name - Name of the agent to resume
+   * @param options - Optional configuration
+   * @returns Agent instance ready to run queries
+   * @throws Error if agent doesn't exist in the workspace
+   */
+  static async resume(
+    name: string,
+    options?: AgentDefineOptions
+  ): Promise<Agent> {
+    const workspaceKey = options?.workspaceKey;
+    const model = options?.model ?? "claude-sonnet-4-5";
+
+    // Read current state
+    const state = await readState(workspaceKey);
+
+    // Get existing agent
+    const agentState = state.agents[name];
+    if (!agentState) {
+      throw new Error(
+        `Agent "${name}" not found in workspace. Use Agent.define() to create it first.`
+      );
+    }
+
+    return new Agent(
+      name,
+      agentState.systemPrompt,
+      model,
+      workspaceKey,
+      agentState.sessionId
+    );
+  }
+
+  /**
+   * Runs a query with this agent.
+   *
+   * If this is the first query for this agent, a new session is created.
+   * Subsequent queries resume the existing session, preserving conversation history.
+   *
+   * @param prompt - User prompt to send to the agent
+   * @param options - Optional query configuration
+   * @returns Collected assistant text response
+   */
+  async run(prompt: string, options?: AgentRunOptions): Promise<string> {
+    const model = options?.model ?? this.model;
+
+    // Build query options
+    const queryOptions: {
+      model: string;
+      systemPrompt: string;
+      resume?: string;
+    } = {
+      model,
+      systemPrompt: this.systemPrompt,
+    };
+
+    // Resume session if we have one
+    if (this.sessionId) {
+      queryOptions.resume = this.sessionId;
+    }
+
+    // Run query and collect response
+    const response = query({
+      prompt,
+      options: queryOptions,
+    });
+
+    const textBlocks: string[] = [];
+    let newSessionId: string | undefined;
+
+    for await (const message of response) {
+      if (message.type === "system" && message.subtype === "init") {
+        newSessionId = message.session_id;
+      } else if (message.type === "assistant") {
+        // Collect text content from assistant message
+        // SDKAssistantMessage has message.content which is the API message content
+        const content = message.message.content;
+        if (Array.isArray(content)) {
+          for (const block of content) {
+            if (block.type === "text") {
+              textBlocks.push(block.text);
+            }
+          }
+        }
+      }
+    }
+
+    // Persist session ID if we got a new one
+    if (newSessionId && newSessionId !== this.sessionId) {
+      this.sessionId = newSessionId;
+      await this.persistSessionId(newSessionId);
+    }
+
+    return textBlocks.join("");
+  }
+
+  /**
+   * Gets the current session ID for this agent.
+   *
+   * @returns Session ID or undefined if no session exists
+   */
+  getSessionId(): string | undefined {
+    return this.sessionId;
+  }
+
+  /**
+   * Persists the session ID to the workspace state file.
+   */
+  private async persistSessionId(sessionId: string): Promise<void> {
+    const state = await readState(this.workspaceKey);
+
+    // Update agent state with new session ID
+    const agentState = state.agents[this.name];
+    if (agentState) {
+      agentState.sessionId = sessionId;
+      await writeState(state, this.workspaceKey);
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Validation Helpers
+// -----------------------------------------------------------------------------
+
+/**
+ * Valid characters for agent names.
+ * Allows alphanumeric, dash, underscore.
+ */
+const VALID_NAME_PATTERN = /^[a-zA-Z][a-zA-Z0-9_-]*$/;
+
+/**
+ * Maximum length for agent names.
+ */
+const MAX_NAME_LENGTH = 64;
+
+/**
+ * Validates an agent name.
+ *
+ * @param name - Agent name to validate
+ * @throws Error if name is invalid
+ */
+function validateAgentName(name: string): void {
+  if (!name || name.trim() === "") {
+    throw new Error("Agent name cannot be empty");
+  }
+
+  if (name.length > MAX_NAME_LENGTH) {
+    throw new Error(
+      `Agent name cannot exceed ${MAX_NAME_LENGTH} characters (got ${name.length})`
+    );
+  }
+
+  if (!VALID_NAME_PATTERN.test(name)) {
+    throw new Error(
+      `Agent name "${name}" is invalid. Names must start with a letter and contain only alphanumeric characters, dashes, and underscores.`
+    );
+  }
+}

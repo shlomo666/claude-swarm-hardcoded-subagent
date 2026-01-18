@@ -25,7 +25,7 @@ test("sdk/src/ is a directory", () => {
   assert.ok(stats.isDirectory(), "sdk/src/ should be a directory");
 });
 
-test("sdk/src/.gitkeep exists to track empty directory", () => {
-  const gitkeepPath = join(SDK_SRC_DIR, ".gitkeep");
-  assert.ok(existsSync(gitkeepPath), "sdk/src/.gitkeep should exist to track the directory in git");
+test("sdk/src/ has source files (index.ts)", () => {
+  const indexPath = join(SDK_SRC_DIR, "index.ts");
+  assert.ok(existsSync(indexPath), "sdk/src/index.ts should exist");
 });

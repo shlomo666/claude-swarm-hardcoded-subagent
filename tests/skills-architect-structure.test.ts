@@ -38,9 +38,9 @@ test("skills/architect/src/ is a directory", () => {
   assert.ok(stats.isDirectory(), "skills/architect/src/ should be a directory");
 });
 
-test("skills/architect/src/.gitkeep exists to track empty directory", () => {
-  const gitkeepPath = join(ARCHITECT_SRC_DIR, ".gitkeep");
-  assert.ok(existsSync(gitkeepPath), "skills/architect/src/.gitkeep should exist to track the directory in git");
+test("skills/architect/src/cli.ts exists as CLI entry point", () => {
+  const cliPath = join(ARCHITECT_SRC_DIR, "cli.ts");
+  assert.ok(existsSync(cliPath), "skills/architect/src/cli.ts should exist as CLI entry point");
 });
 
 test("skills/architect/skill/ directory exists", () => {
@@ -52,9 +52,9 @@ test("skills/architect/skill/ is a directory", () => {
   assert.ok(stats.isDirectory(), "skills/architect/skill/ should be a directory");
 });
 
-test("skills/architect/skill/.gitkeep exists to track directory", () => {
-  const gitkeepPath = join(SKILL_DIR, ".gitkeep");
-  assert.ok(existsSync(gitkeepPath), "skills/architect/skill/.gitkeep should exist to track the directory in git");
+test("skills/architect/skill/SKILL.md exists", () => {
+  const skillMdPath = join(SKILL_DIR, "SKILL.md");
+  assert.ok(existsSync(skillMdPath), "skills/architect/skill/SKILL.md should exist");
 });
 
 test("skills/architect/skill/references/ directory exists", () => {
@@ -66,9 +66,14 @@ test("skills/architect/skill/references/ is a directory", () => {
   assert.ok(stats.isDirectory(), "skills/architect/skill/references/ should be a directory");
 });
 
-test("skills/architect/skill/references/.gitkeep exists to track empty directory", () => {
-  const gitkeepPath = join(REFERENCES_DIR, ".gitkeep");
-  assert.ok(existsSync(gitkeepPath), "skills/architect/skill/references/.gitkeep should exist to track the directory in git");
+test("skills/architect/skill/references/QUICKSTART.md exists", () => {
+  const quickstartPath = join(REFERENCES_DIR, "QUICKSTART.md");
+  assert.ok(existsSync(quickstartPath), "skills/architect/skill/references/QUICKSTART.md should exist");
+});
+
+test("skills/architect/skill/references/PATTERNS.md exists", () => {
+  const patternsPath = join(REFERENCES_DIR, "PATTERNS.md");
+  assert.ok(existsSync(patternsPath), "skills/architect/skill/references/PATTERNS.md should exist");
 });
 
 test("skills/architect/skill/assets/ directory exists", () => {
@@ -80,7 +85,7 @@ test("skills/architect/skill/assets/ is a directory", () => {
   assert.ok(stats.isDirectory(), "skills/architect/skill/assets/ should be a directory");
 });
 
-test("skills/architect/skill/assets/.gitkeep exists to track empty directory", () => {
-  const gitkeepPath = join(ASSETS_DIR, ".gitkeep");
-  assert.ok(existsSync(gitkeepPath), "skills/architect/skill/assets/.gitkeep should exist to track the directory in git");
+test("skills/architect/skill/assets/workflow-template.ts exists", () => {
+  const templatePath = join(ASSETS_DIR, "workflow-template.ts");
+  assert.ok(existsSync(templatePath), "skills/architect/skill/assets/workflow-template.ts should exist as canonical template");
 });
