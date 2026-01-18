@@ -1926,3 +1926,96 @@ Deferred to later:
 - sdk/src/index.ts
 - /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
 
+## 2026-01-18: PRD Section 3.2 — CodeReviewAgent Implementation
+
+### Summary
+
+Implemented the CodeReviewAgent, a meta-agent that orchestrates multiple parallel reviewers for code review tasks. This is the second pre-built agent pattern in the SDK (after ResearchAgent).
+
+### Changes Made
+
+1. **Created `sdk/src/agents/code-review.ts`** with:
+   - `CodeReviewAgent` class with configurable options
+   - `CodeReviewAgentOptions` interface with all specified options:
+     - `reviewerModel` (default: "haiku")
+     - `mergerModel` (default: "sonnet")
+     - `securityReviewer`, `styleReviewer`, `logicReviewer` (`ReviewerConfig`)
+     - `mergerSystemPrompt` (customizable)
+     - `workspaceKey` for state persistence
+     - `context` for injecting style guides/policies
+     - `timeout` and `onReviewerComplete` callback
+     - `outputFormat` ("detailed", "summary", "actionable")
+     - `severityThreshold` ("all", "medium", "high")
+   - `CodeReviewResult` and `ReviewerResult` interfaces
+   - `IssueSummary` interface for counting issues by category
+   - `ReviewerType` type ("security" | "style" | "logic")
+   - `ReviewerConfig` interface for per-reviewer customization
+   - Default prompts for all three reviewers and merger:
+     - Security reviewer: Focuses on vulnerabilities, OWASP, injections
+     - Style reviewer: Focuses on naming, DRY, formatting, code organization
+     - Logic reviewer: Focuses on bugs, edge cases, race conditions
+     - Merger: Synthesizes into actionable feedback with overall assessment
+
+2. **Updated `sdk/src/agents/index.ts`**:
+   - Added exports for CodeReviewAgent and all related types
+
+3. **Updated `sdk/src/index.ts`**:
+   - Added exports for CodeReviewAgent and related types
+   - Added PRD Section 3.2 comment
+
+4. **Created `tests/code-review-agent.test.ts`** with 138 tests covering:
+   - Module structure (agents directory, files, exports)
+   - ReviewerType, ReviewerConfig interfaces
+   - CodeReviewAgentOptions interface (all options)
+   - CodeReviewResult and ReviewerResult interfaces
+   - IssueSummary interface
+   - CodeReviewAgent class (constructor, review method, runReviewers, mergeResults)
+   - Default prompts for all reviewers
+   - Context injection support
+   - Output format and severity threshold options
+   - Issue counting logic
+   - Imports and dependencies
+   - Documentation (JSDoc, examples)
+   - PRD Section 3.2 compliance
+
+### API Design
+
+```typescript
+import { CodeReviewAgent } from "claude-swarm-code";
+
+const reviewer = new CodeReviewAgent({
+  reviewerModel: "haiku",
+  mergerModel: "sonnet",
+  outputFormat: "actionable",
+  severityThreshold: "medium",
+  context: "Our codebase uses TypeScript strict mode...",
+});
+
+const result = await reviewer.review(
+  `function validateInput(input) {
+    return eval(input);
+  }`,
+  "Added input validation function"
+);
+
+console.log(result.response);           // Synthesized review
+console.log(result.issueSummary.total); // Total issues found
+console.log(result.timeSaved);          // ms saved via parallelization
+```
+
+### Test Results
+
+- **138 tests pass** in code-review-agent.test.ts
+- TypeScript type checking passes (`pnpm -r typecheck`)
+
+### Files Created
+
+- sdk/src/agents/code-review.ts
+- tests/code-review-agent.test.ts
+
+### Files Modified
+
+- sdk/src/agents/index.ts
+- sdk/src/index.ts
+- /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
+

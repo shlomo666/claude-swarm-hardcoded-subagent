@@ -12,3 +12,13 @@ export {
   type ResearchResult,
   type ExplorerResult,
 } from "./research.js";
+
+export {
+  CodeReviewAgent,
+  type CodeReviewAgentOptions,
+  type CodeReviewResult,
+  type ReviewerResult,
+  type ReviewerConfig,
+  type ReviewerType,
+  type IssueSummary,
+} from "./code-review.js";

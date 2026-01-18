@@ -80,6 +80,14 @@ export {
   type ResearchAgentOptions,
   type ResearchResult,
   type ExplorerResult,
+  // Code Review Agent (PRD Section 3.2)
+  CodeReviewAgent,
+  type CodeReviewAgentOptions,
+  type CodeReviewResult,
+  type ReviewerResult,
+  type ReviewerConfig,
+  type ReviewerType,
+  type IssueSummary,
 } from "./agents/index.js";
 
 // Agent session helpers (PRD Section 2.2)
