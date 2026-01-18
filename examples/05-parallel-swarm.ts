@@ -3,7 +3,7 @@
  *
  * Demonstrates a multi-agent pattern running in PARALLEL:
  * - Multiple "explorer" agents analyze different parts of the system concurrently
- * - Uses a worker script spawned via child_process for true parallelism
+ * - Uses the runParallelAgents library utility for true parallelism
  * - A "merger" agent combines their findings into a cohesive explanation
  *
  * Compare with 04-sequential-swarm.ts for a sequential version.
@@ -12,55 +12,8 @@
  *   npx tsx examples/05-parallel-swarm.ts
  */
 
-import { spawn } from "child_process";
-import { Agent } from "claude-swarm-code";
+import { Agent, runParallelAgents } from "claude-swarm-code";
 import { readFile } from "fs/promises";
-import { join } from "path";
-
-// Spawn an agent in a separate process using the worker script
-function runAgentInProcess(
-  agentName: string,
-  systemPrompt: string,
-  userPrompt: string,
-  model: string = "haiku"
-): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const workerPath = join(import.meta.dirname, "lib", "agent-worker.ts");
-
-    const child = spawn("npx", ["tsx", workerPath], {
-      cwd: process.cwd(),
-      stdio: ["ignore", "pipe", "pipe"],
-      env: {
-        ...process.env,
-        AGENT_NAME: agentName,
-        AGENT_SYSTEM_PROMPT: systemPrompt,
-        AGENT_USER_PROMPT: userPrompt,
-        AGENT_MODEL: model,
-      },
-    });
-
-    let stdout = "";
-    let stderr = "";
-
-    child.stdout.on("data", (data) => {
-      stdout += data.toString();
-    });
-
-    child.stderr.on("data", (data) => {
-      stderr += data.toString();
-    });
-
-    child.on("close", (code) => {
-      if (code === 0) {
-        resolve(stdout.trim());
-      } else {
-        reject(new Error(`Agent ${agentName} failed (code ${code}): ${stderr || stdout}`));
-      }
-    });
-
-    child.on("error", reject);
-  });
-}
 
 async function readSourceFile(path: string): Promise<string> {
   try {
@@ -82,63 +35,44 @@ async function main() {
     readSourceFile("examples/03-resume-planner.ts"),
   ]);
 
-  console.log("🚀 Spawning 3 parallel explorer processes via worker script...\n");
+  console.log("🚀 Running 3 parallel explorer agents via runParallelAgents...\n");
   const startTime = Date.now();
 
-  // Track individual timings
-  const timings: { name: string; start: number; end: number; duration: number }[] = [];
+  // Run all explorers in parallel using the library utility
+  const results = await runParallelAgents(
+    [
+      {
+        name: "clean-explorer-api",
+        systemPrompt: "You are a code analyst. Explain the core API surface concisely (max 100 words). Focus on: classes, methods, design decisions.",
+        prompt: `Analyze:\n\n${agentCode}`,
+        model: "haiku",
+      },
+      {
+        name: "clean-explorer-state",
+        systemPrompt: "You are a code analyst. Explain state management concisely (max 100 words). Focus on: persistence, file structure, atomic writes.",
+        prompt: `Analyze:\n\n${stateCode}`,
+        model: "haiku",
+      },
+      {
+        name: "clean-explorer-examples",
+        systemPrompt: "You are a code analyst. Explain usage patterns concisely (max 100 words). Focus on: progression, notebook semantics, memory persistence.",
+        prompt: `Analyze these examples:\n\n${example01}\n\n${example02}\n\n${example03}`,
+        model: "haiku",
+      },
+    ],
+    {
+      onAgentComplete: (result) => {
+        console.log(`   ✓ ${result.name} finished in ${result.duration}ms`);
+      },
+    }
+  );
 
-  // Run all explorers in parallel
-  const explorerPromises = [
-    (async () => {
-      const start = Date.now() - startTime;
-      const result = await runAgentInProcess(
-        "clean-explorer-api",
-        "You are a code analyst. Explain the core API surface concisely (max 100 words). Focus on: classes, methods, design decisions.",
-        `Analyze:\n\n${agentCode}`,
-        "haiku"
-      );
-      const end = Date.now() - startTime;
-      timings.push({ name: "Explorer 1 (Core API)", start, end, duration: end - start });
-      console.log(`   ✓ Explorer 1 (Core API) finished at ${end}ms (took ${end - start}ms)`);
-      return result;
-    })(),
+  const explorerTime = results.totalDuration;
 
-    (async () => {
-      const start = Date.now() - startTime;
-      const result = await runAgentInProcess(
-        "clean-explorer-state",
-        "You are a code analyst. Explain state management concisely (max 100 words). Focus on: persistence, file structure, atomic writes.",
-        `Analyze:\n\n${stateCode}`,
-        "haiku"
-      );
-      const end = Date.now() - startTime;
-      timings.push({ name: "Explorer 2 (State)", start, end, duration: end - start });
-      console.log(`   ✓ Explorer 2 (State) finished at ${end}ms (took ${end - start}ms)`);
-      return result;
-    })(),
-
-    (async () => {
-      const start = Date.now() - startTime;
-      const result = await runAgentInProcess(
-        "clean-explorer-examples",
-        "You are a code analyst. Explain usage patterns concisely (max 100 words). Focus on: progression, notebook semantics, memory persistence.",
-        `Analyze these examples:\n\n${example01}\n\n${example02}\n\n${example03}`,
-        "haiku"
-      );
-      const end = Date.now() - startTime;
-      timings.push({ name: "Explorer 3 (Examples)", start, end, duration: end - start });
-      console.log(`   ✓ Explorer 3 (Examples) finished at ${end}ms (took ${end - start}ms)`);
-      return result;
-    })(),
-  ];
-
-  const [coreApiAnalysis, stateAnalysis, examplesAnalysis] = await Promise.all(explorerPromises);
-  const explorerTime = Date.now() - startTime;
-
-  // Calculate parallel savings
-  const totalIndividualTime = timings.reduce((sum, t) => sum + t.duration, 0);
-  const parallelSavings = totalIndividualTime - explorerTime;
+  // Extract results by name
+  const coreApiAnalysis = results.results.find(r => r.name === "clean-explorer-api")?.result || "";
+  const stateAnalysis = results.results.find(r => r.name === "clean-explorer-state")?.result || "";
+  const examplesAnalysis = results.results.find(r => r.name === "clean-explorer-examples")?.result || "";
 
   console.log();
   console.log("━".repeat(60));
@@ -193,13 +127,14 @@ ${examplesAnalysis}
   console.log("📈 Timing (PARALLEL):");
   console.log("━".repeat(60));
   console.log("  Individual explorer durations:");
-  for (const t of timings) {
-    console.log(`    ${t.name}: ${t.duration}ms (${t.start}ms → ${t.end}ms)`);
+  for (const r of results.results) {
+    console.log(`    ${r.name}: ${r.duration}ms`);
   }
   console.log();
-  console.log(`  Sum of individual times:    ${totalIndividualTime}ms`);
-  console.log(`  Actual wall-clock time:     ${explorerTime}ms`);
-  console.log(`  Parallel savings:           ${parallelSavings}ms (${Math.round(parallelSavings / totalIndividualTime * 100)}% overlap)`);
+  console.log(`  Sum of individual times:    ${results.sumOfDurations}ms`);
+  console.log(`  Actual wall-clock time:     ${results.totalDuration}ms`);
+  const parallelSavings = results.sumOfDurations - results.totalDuration;
+  console.log(`  Parallel savings:           ${parallelSavings}ms (${Math.round(parallelSavings / results.sumOfDurations * 100)}% overlap)`);
   console.log();
   console.log(`  Merger (sonnet):            ${mergerTime}ms`);
   console.log(`  Total:                      ${explorerTime + mergerTime}ms`);

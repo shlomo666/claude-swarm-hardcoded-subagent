@@ -80,9 +80,10 @@ npx tsx examples/04-sequential-swarm.ts
 
 ### 05-parallel-swarm.ts
 
-Demonstrates the same swarm pattern running in **parallel** using child processes:
-- Three explorers run concurrently via a worker script (`lib/agent-worker.ts`)
+Demonstrates the same swarm pattern running in **parallel** using the `runParallelAgents` library utility:
+- Three explorers run concurrently via the SDK's built-in parallel execution
 - Achieves significant time savings over sequential execution
+- Uses `onAgentComplete` callback for progress tracking
 
 ```bash
 npx tsx examples/05-parallel-swarm.ts
@@ -100,7 +101,18 @@ npx tsx examples/04-sequential-swarm.ts
 npx tsx examples/05-parallel-swarm.ts
 ```
 
-The parallel version spawns separate Node.js processes for each explorer agent, allowing them to run truly concurrently. This pattern is useful when you have multiple independent analysis tasks.
+The parallel version uses the `runParallelAgents()` utility from the SDK, which spawns separate Node.js processes for each explorer agent internally. The API is simple:
+
+```typescript
+import { runParallelAgents } from "claude-swarm-code";
+
+const results = await runParallelAgents([
+  { name: "agent-1", systemPrompt: "...", prompt: "..." },
+  { name: "agent-2", systemPrompt: "...", prompt: "..." },
+]);
+```
+
+This pattern is useful when you have multiple independent analysis tasks.
 
 ## Notes
 

@@ -1282,3 +1282,62 @@ Implemented the `runParallelAgents` library utility that abstracts the worker sc
 ### Files Modified
 
 - sdk/src/index.ts
+
+## 2026-01-18: PRD Section 5 — Update example to use library utilities
+
+### Summary
+
+Updated `05-parallel-swarm.ts` to use the new `runParallelAgents` library utility instead of manually spawning child processes via `child_process.spawn`.
+
+### Changes Made
+
+1. **Updated `examples/05-parallel-swarm.ts`**:
+   - Removed manual `spawn` from `child_process` import
+   - Removed custom `runAgentInProcess` function (70 lines of boilerplate)
+   - Now imports `runParallelAgents` from `claude-swarm-code` SDK
+   - Uses `onAgentComplete` callback for progress tracking
+   - Uses `results.sumOfDurations` and `results.totalDuration` for timing stats
+   - Code is now much cleaner and demonstrates the library API
+
+2. **Updated `examples/README.md`**:
+   - Updated description for `05-parallel-swarm.ts` to mention `runParallelAgents`
+   - Added code example showing the simple library API
+   - Removed references to manual worker script pattern
+
+3. **Updated `tests/swarm-examples.test.ts`**:
+   - Updated tests to verify new `runParallelAgents` usage instead of `spawn`
+   - Added tests for `onAgentComplete`, `results.sumOfDurations`, `results.totalDuration`
+   - Updated README tests to check for `runParallelAgents` documentation
+
+### Test Results
+
+- **819 tests pass** (all tests passing)
+- TypeScript type checking passes (`pnpm -r typecheck`)
+
+### API Demonstrated
+
+```typescript
+import { runParallelAgents } from "claude-swarm-code";
+
+const results = await runParallelAgents(
+  [
+    { name: "agent-1", systemPrompt: "...", prompt: "..." },
+    { name: "agent-2", systemPrompt: "...", prompt: "..." },
+  ],
+  {
+    onAgentComplete: (result) => {
+      console.log(`${result.name} finished in ${result.duration}ms`);
+    },
+  }
+);
+
+console.log(`Total: ${results.totalDuration}ms`);
+console.log(`Sum: ${results.sumOfDurations}ms`);
+console.log(`Savings: ${results.sumOfDurations - results.totalDuration}ms`);
+```
+
+### Files Modified
+
+- examples/05-parallel-swarm.ts
+- examples/README.md
+- tests/swarm-examples.test.ts

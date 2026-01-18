@@ -161,24 +161,24 @@ test("05-parallel-swarm.ts has correct usage command", () => {
   );
 });
 
-test("05-parallel-swarm.ts imports Agent from claude-swarm-code", () => {
+test("05-parallel-swarm.ts imports Agent and runParallelAgents from claude-swarm-code", () => {
   assert.ok(
-    parallelContent.includes('import { Agent } from "claude-swarm-code"'),
-    "05-parallel-swarm.ts should import Agent from claude-swarm-code"
+    parallelContent.includes('import { Agent, runParallelAgents } from "claude-swarm-code"'),
+    "05-parallel-swarm.ts should import Agent and runParallelAgents from claude-swarm-code"
   );
 });
 
-test("05-parallel-swarm.ts uses child_process spawn", () => {
+test("05-parallel-swarm.ts uses runParallelAgents library utility", () => {
   assert.ok(
-    parallelContent.includes('import { spawn } from "child_process"'),
-    "05-parallel-swarm.ts should import spawn from child_process"
+    parallelContent.includes("runParallelAgents("),
+    "05-parallel-swarm.ts should use runParallelAgents library utility"
   );
 });
 
-test("05-parallel-swarm.ts uses the worker script", () => {
+test("05-parallel-swarm.ts uses onAgentComplete callback", () => {
   assert.ok(
-    parallelContent.includes("agent-worker.ts"),
-    "05-parallel-swarm.ts should use the agent-worker.ts script"
+    parallelContent.includes("onAgentComplete"),
+    "05-parallel-swarm.ts should use onAgentComplete callback for progress tracking"
   );
 });
 
@@ -186,6 +186,20 @@ test("05-parallel-swarm.ts tracks timing for parallel comparison", () => {
   assert.ok(
     parallelContent.includes("parallelSavings"),
     "05-parallel-swarm.ts should track parallel savings timing"
+  );
+});
+
+test("05-parallel-swarm.ts uses results.sumOfDurations", () => {
+  assert.ok(
+    parallelContent.includes("results.sumOfDurations"),
+    "05-parallel-swarm.ts should use results.sumOfDurations from runParallelAgents"
+  );
+});
+
+test("05-parallel-swarm.ts uses results.totalDuration", () => {
+  assert.ok(
+    parallelContent.includes("results.totalDuration"),
+    "05-parallel-swarm.ts should use results.totalDuration from runParallelAgents"
   );
 });
 
@@ -262,16 +276,21 @@ test("04-swarm-analysis.ts (old name) should not exist", () => {
   );
 });
 
-test("05-parallel-swarm.ts should use worker script, not temp files", () => {
+test("05-parallel-swarm.ts should use runParallelAgents, not manual patterns", () => {
   // Old 05-parallel-swarm.ts used writeFile to create temp scripts
   assert.ok(
     !parallelContent.includes("writeFile(tempScript"),
     "05-parallel-swarm.ts should not use temp file pattern"
   );
-  // New version uses worker script
+  // Should not manually import spawn
   assert.ok(
-    parallelContent.includes("agent-worker.ts"),
-    "05-parallel-swarm.ts should use worker script pattern"
+    !parallelContent.includes('import { spawn } from "child_process"'),
+    "05-parallel-swarm.ts should not manually import spawn (uses runParallelAgents instead)"
+  );
+  // New version uses runParallelAgents library utility
+  assert.ok(
+    parallelContent.includes("runParallelAgents"),
+    "05-parallel-swarm.ts should use runParallelAgents library utility"
   );
 });
 
@@ -315,10 +334,10 @@ test("README.md explains parallel execution", () => {
   );
 });
 
-test("README.md mentions the worker script for parallel", () => {
+test("README.md mentions runParallelAgents for parallel execution", () => {
   assert.ok(
-    readmeContent.toLowerCase().includes("worker script"),
-    "README.md should mention the worker script"
+    readmeContent.includes("runParallelAgents"),
+    "README.md should mention runParallelAgents for parallel execution"
   );
 });
 
