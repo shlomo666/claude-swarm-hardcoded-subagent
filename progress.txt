@@ -1594,3 +1594,54 @@ Updated SKILL.md to document all agent patterns and parallel execution utilities
 - skills/architect/skill/SKILL.md
 - tests/skill-md.test.ts
 - /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
+
+## 2026-01-18: PRD Section 6 — Document resume semantics and constraints
+
+### Summary
+
+Added comprehensive "Resume Semantics and Constraints" section to SKILL.md documenting when and how to use `Agent.define()` vs `Agent.resume()`.
+
+### Changes Made
+
+1. **Added "Resume Semantics and Constraints" section** to SKILL.md:
+   - "When to Use Each Method" subsection with comparison table for define vs resume
+   - "How Resume Works" subsection explaining:
+     - State file reading
+     - Agent lookup by name
+     - SessionId loading for conversation continuity
+     - Code example showing Script 1/Script 2 pattern
+   - "Redefining Existing Agents" subsection explaining sessionId preservation
+   - "Resume Error Handling" subsection with:
+     - Error thrown when agent doesn't exist
+     - "Safe Resume with Fallback" pattern (`getOrDefineAgent` helper)
+   - "Constraints and Limitations" subsection covering:
+     - Session continuity depends on Claude API (potential reduced recall)
+     - One agent instance per name per workspace
+     - Parallel execution requires unique names (race condition warning)
+     - Resume mode for parallel agents (`resume: true` option)
+     - Batch failure behavior documentation
+
+2. **Added 12 new tests** to tests/skill-md.test.ts covering:
+   - Resume semantics section existence
+   - When to use each method table
+   - How resume works explanation
+   - Redefining existing agents documentation
+   - Resume error handling
+   - Safe resume with fallback pattern
+   - Constraints and limitations
+   - Session continuity constraint
+   - One agent per name constraint
+   - Parallel unique names constraint
+   - Resume mode for parallel agents
+   - Batch failure behavior
+
+### Test Results
+
+- **61 tests pass** in skill-md.test.ts (49 existing + 12 new)
+- TypeScript type checking passes (`pnpm -r typecheck`)
+
+### Files Modified
+
+- skills/architect/skill/SKILL.md
+- tests/skill-md.test.ts
+- /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)

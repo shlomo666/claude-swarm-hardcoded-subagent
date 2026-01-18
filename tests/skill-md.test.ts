@@ -451,3 +451,133 @@ describe("SKILL.md limitations section updated", () => {
     );
   });
 });
+
+describe("SKILL.md resume semantics and constraints", () => {
+  test("has resume semantics section", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("## Resume Semantics and Constraints"),
+      "SKILL.md should have a Resume Semantics and Constraints section"
+    );
+  });
+
+  test("has when to use each method table", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### When to Use Each Method"),
+      "SKILL.md should have a When to Use Each Method subsection"
+    );
+    assert.ok(
+      content.includes("| Method | Use When | Behavior |"),
+      "SKILL.md should have a method comparison table"
+    );
+  });
+
+  test("explains how resume works", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### How Resume Works"),
+      "SKILL.md should have a How Resume Works subsection"
+    );
+    assert.ok(
+      content.includes("reads the state file"),
+      "SKILL.md should explain that resume reads state file"
+    );
+    assert.ok(
+      content.includes("sessionId"),
+      "SKILL.md should mention sessionId in resume explanation"
+    );
+  });
+
+  test("explains redefining existing agents", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### Redefining Existing Agents"),
+      "SKILL.md should have a Redefining Existing Agents subsection"
+    );
+    assert.ok(
+      content.includes("preserves the sessionId"),
+      "SKILL.md should explain that redefining preserves sessionId"
+    );
+  });
+
+  test("documents resume error handling", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### Resume Error Handling"),
+      "SKILL.md should have a Resume Error Handling subsection"
+    );
+    assert.ok(
+      content.includes("throws an error"),
+      "SKILL.md should explain that resume throws on nonexistent agent"
+    );
+  });
+
+  test("shows safe resume with fallback pattern", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("Safe Resume with Fallback"),
+      "SKILL.md should show Safe Resume with Fallback pattern"
+    );
+    assert.ok(
+      content.includes("getOrDefineAgent"),
+      "SKILL.md should show getOrDefineAgent helper function"
+    );
+  });
+
+  test("documents constraints and limitations", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("### Constraints and Limitations"),
+      "SKILL.md should have a Constraints and Limitations subsection"
+    );
+  });
+
+  test("explains session continuity constraint", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("Session Continuity Depends on Claude API"),
+      "SKILL.md should explain session continuity constraint"
+    );
+    assert.ok(
+      content.includes("reduced recall accuracy"),
+      "SKILL.md should mention potential reduced recall"
+    );
+  });
+
+  test("explains one agent per name constraint", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("One Agent Instance Per Name Per Workspace"),
+      "SKILL.md should explain one agent per name constraint"
+    );
+  });
+
+  test("documents parallel unique names constraint in resume section", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("#### 3. Parallel Execution Requires Unique Names"),
+      "SKILL.md should document parallel unique names constraint"
+    );
+  });
+
+  test("documents resume mode for parallel agents", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("#### 4. Resume Mode for Parallel Agents"),
+      "SKILL.md should document resume mode for parallel agents"
+    );
+    assert.ok(
+      content.includes("resume: true"),
+      "SKILL.md should show resume: true example"
+    );
+  });
+
+  test("notes batch failure behavior", () => {
+    const content = readFileSync(SKILL_MD_PATH, "utf-8");
+    assert.ok(
+      content.includes("All agents in a batch must exist"),
+      "SKILL.md should note batch failure behavior for resume mode"
+    );
+  });
+});

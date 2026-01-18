@@ -74,6 +74,130 @@ Or delete all state:
 rm -rf ./.architect
 ```
 
+## Resume Semantics and Constraints
+
+Understanding when and how to use `Agent.define()` vs `Agent.resume()` is critical for building robust workflows.
+
+### When to Use Each Method
+
+| Method | Use When | Behavior |
+|--------|----------|----------|
+| `Agent.define(name, prompt)` | Creating a new agent OR updating an existing agent's system prompt | Creates/updates agent definition, preserves existing sessionId if agent exists |
+| `Agent.resume(name)` | Continuing a conversation with an existing agent | Loads agent state, throws error if agent doesn't exist |
+
+### How Resume Works
+
+When you call `Agent.resume("planner")`:
+
+1. The SDK reads the state file (`.architect/workspaces/default/session.json`)
+2. It looks up the agent by name in the `agents` record
+3. It loads the persisted `sessionId` for conversation continuity
+4. Subsequent `.run()` calls include the sessionId, allowing Claude to access prior conversation history
+
+```typescript
+// Script 1: Define and interact
+const planner = await Agent.define("planner", "You plan tasks.");
+await planner.run("Remember: we use TypeScript.");  // Creates sessionId
+
+// Script 2: Resume with full context
+const planner = await Agent.resume("planner");
+await planner.run("What language do we use?");  // Claude remembers "TypeScript"
+```
+
+### Redefining Existing Agents
+
+Calling `Agent.define()` with an existing agent name preserves the sessionId:
+
+```typescript
+// First definition
+const v1 = await Agent.define("helper", "You help with tasks.");
+await v1.run("Remember my name is Alice.");
+
+// Later, update the system prompt
+const v2 = await Agent.define("helper", "You help with tasks. Be concise.");
+await v2.run("What's my name?");  // Claude still remembers "Alice"
+```
+
+This allows iterating on system prompts without losing conversation history.
+
+### Resume Error Handling
+
+`Agent.resume()` throws an error if the agent doesn't exist:
+
+```typescript
+try {
+  const agent = await Agent.resume("nonexistent");
+} catch (error) {
+  // Error: Agent "nonexistent" not found in workspace "default"
+}
+```
+
+**Pattern: Safe Resume with Fallback**
+
+```typescript
+async function getOrDefineAgent(name: string, systemPrompt: string) {
+  try {
+    return await Agent.resume(name);
+  } catch {
+    return await Agent.define(name, systemPrompt);
+  }
+}
+
+const agent = await getOrDefineAgent("planner", "You plan tasks.");
+```
+
+### Constraints and Limitations
+
+#### 1. Session Continuity Depends on Claude API
+
+The sessionId enables Claude to recall prior conversation context, but this depends on Claude's API behavior. Very long or old sessions may have reduced recall accuracy.
+
+#### 2. One Agent Instance Per Name Per Workspace
+
+Each agent name maps to exactly one persisted state within a workspace. To run the same agent logic with different contexts, use:
+
+- Different agent names: `planner-feature-a`, `planner-feature-b`
+- Different workspaces: `ARCHITECT_WORKSPACE_KEY=feature-a`
+
+#### 3. Parallel Execution Requires Unique Names
+
+When using `runParallelAgents`, each agent must have a unique name to avoid race conditions when writing to the state file:
+
+```typescript
+// ✓ Safe - unique names
+await runParallelAgents([
+  { name: "explorer-1", systemPrompt: "...", prompt: "..." },
+  { name: "explorer-2", systemPrompt: "...", prompt: "..." },
+]);
+
+// ✗ Unsafe - duplicate names cause state corruption
+await runParallelAgents([
+  { name: "explorer", systemPrompt: "...", prompt: "Query 1" },
+  { name: "explorer", systemPrompt: "...", prompt: "Query 2" },
+]);
+```
+
+#### 4. Resume Mode for Parallel Agents
+
+To resume existing agents in parallel, use the `resume: true` option:
+
+```typescript
+// Define agents first (can be in a previous script)
+await Agent.define("analyst-backend", "You analyze backend code.");
+await Agent.define("analyst-frontend", "You analyze frontend code.");
+
+// Later, resume in parallel
+const results = await runParallelAgents(
+  [
+    { name: "analyst-backend", systemPrompt: "", prompt: "Continue analysis" },
+    { name: "analyst-frontend", systemPrompt: "", prompt: "Continue analysis" },
+  ],
+  { resume: true }
+);
+```
+
+**Note**: When `resume: true`, agents that don't exist will cause errors. All agents in a batch must exist, or the batch will fail.
+
 ## Example: Define Then Resume
 
 ### Script 1: Define and seed an agent
