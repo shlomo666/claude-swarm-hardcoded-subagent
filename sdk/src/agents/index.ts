@@ -4,6 +4,17 @@
  * @module
  */
 
+// Agent Pattern Base Class (PRD Section 3.4)
+export {
+  AgentPattern,
+  type AgentPatternResult,
+  type AgentPatternOptions,
+  type WorkerResult,
+  type WorkerTask,
+  type RunWorkersOptions,
+  type RunWorkersResult,
+} from "./base.js";
+
 export {
   ResearchAgent,
   analyzePrompt,

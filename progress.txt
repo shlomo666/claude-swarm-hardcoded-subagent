@@ -2019,3 +2019,121 @@ console.log(result.timeSaved);          // ms saved via parallelization
 - sdk/src/index.ts
 - /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
 
+
+## 2026-01-18: PRD Section 3.4 — AgentPattern Base Class Implementation
+
+### Summary
+
+Implemented the AgentPattern abstract base class, providing a foundation for building custom agent patterns. This enables developers to create reusable agent orchestration patterns by extending a common base with shared utilities for parallel execution, result merging, and timing metrics.
+
+### Changes Made
+
+1. **Created `sdk/src/agents/base.ts`** with:
+   - `AgentPattern<TResult, TOptions>` generic abstract class
+   - Base interfaces:
+     - `AgentPatternResult` - Base result with response, totalDuration, timeSaved
+     - `AgentPatternOptions` - Base options with workspaceKey, timeout
+   - Worker interfaces:
+     - `WorkerResult` - Result from a single worker (name, result, success, duration, error)
+     - `WorkerTask` - Task definition (name, systemPrompt, prompt, model)
+     - `RunWorkersOptions` - Options for parallel execution (timeout, continueOnError, onWorkerComplete)
+     - `RunWorkersResult` - Aggregated results (results[], totalDuration, timeSaved, successCount, failureCount)
+   - Protected utility methods:
+     - `runWorkers()` - Parallel worker execution using runParallelAgents
+     - `merge()` - Result synthesis using a merger agent
+     - `runSingleAgent()` - Single agent execution for simple tasks
+     - `calculateTimingMetrics()` - Timing calculation helper
+   - Protected getters: `timeout`, `workspaceKey`
+   - Static `DEFAULT_TIMEOUT = 300000` (5 minutes)
+
+2. **Updated `sdk/src/agents/index.ts`**:
+   - Added exports for AgentPattern and all related types
+   - Added PRD Section 3.4 comment
+
+3. **Updated `sdk/src/index.ts`**:
+   - Added exports for AgentPattern and all related types
+   - Added PRD Section 3.4 comment
+
+4. **Created `tests/agent-pattern-base.test.ts`** with 114 tests covering:
+   - Module structure (agents directory, files, exports)
+   - AgentPatternResult interface fields
+   - AgentPatternOptions interface fields
+   - WorkerResult interface fields
+   - WorkerTask interface fields
+   - RunWorkersOptions interface fields
+   - RunWorkersResult interface fields
+   - AgentPattern class structure (abstract, generics, constructor)
+   - Abstract execute method
+   - Protected runWorkers method
+   - Protected merge method
+   - Protected runSingleAgent method
+   - Protected calculateTimingMetrics method
+   - Getter methods (timeout, workspaceKey)
+   - Imports and dependencies
+   - Documentation (JSDoc, examples)
+   - PRD Section 3.4 compliance
+   - Design patterns (composition, template method)
+
+### API Design
+
+```typescript
+import { AgentPattern, AgentPatternResult, AgentPatternOptions } from "claude-swarm-code";
+
+// Define custom result and options extending base interfaces
+interface MyResult extends AgentPatternResult {
+  findings: string[];
+}
+
+interface MyOptions extends AgentPatternOptions {
+  maxWorkers?: number;
+}
+
+// Create custom agent pattern by extending AgentPattern
+class MyAgent extends AgentPattern<MyResult, MyOptions> {
+  constructor(options?: MyOptions) {
+    super(options);
+  }
+
+  async execute(input: string): Promise<MyResult> {
+    // 1. Create worker tasks
+    const tasks = [
+      { name: "worker-1", systemPrompt: "...", prompt: input },
+      { name: "worker-2", systemPrompt: "...", prompt: input },
+    ];
+
+    // 2. Run workers in parallel using inherited method
+    const workersResult = await this.runWorkers(tasks);
+
+    // 3. Merge results using inherited method
+    const response = await this.merge(
+      "Synthesize these findings:",
+      workersResult.results,
+      "You are a synthesis expert...",
+      "sonnet"
+    );
+
+    return {
+      response,
+      findings: workersResult.results.map(r => r.result),
+      totalDuration: workersResult.totalDuration,
+      timeSaved: workersResult.timeSaved,
+    };
+  }
+}
+```
+
+### Test Results
+
+- **114 tests pass** in agent-pattern-base.test.ts
+- TypeScript type checking passes (`pnpm -r typecheck`)
+
+### Files Created
+
+- sdk/src/agents/base.ts
+- tests/agent-pattern-base.test.ts
+
+### Files Modified
+
+- sdk/src/agents/index.ts
+- sdk/src/index.ts
+- /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)

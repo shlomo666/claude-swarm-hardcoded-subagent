@@ -74,6 +74,15 @@ export {
 
 // Pre-built agent patterns (PRD Section 3)
 export {
+  // Agent Pattern Base Class (PRD Section 3.4)
+  AgentPattern,
+  type AgentPatternResult,
+  type AgentPatternOptions,
+  type WorkerResult,
+  type WorkerTask,
+  type RunWorkersOptions,
+  type RunWorkersResult,
+  // Research Agent (PRD Section 3.1)
   ResearchAgent,
   analyzePrompt,
   generateTopics,
