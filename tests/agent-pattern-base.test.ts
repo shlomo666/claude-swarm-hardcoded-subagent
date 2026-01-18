@@ -2,7 +2,8 @@
  * Tests for AgentPattern - Abstract base class for building custom agent patterns.
  */
 
-import { describe, it, expect } from "vitest";
+import { describe, it } from "node:test";
+import assert from "node:assert";
 import { readFileSync, existsSync } from "fs";
 import { join } from "path";
 
@@ -16,15 +17,15 @@ const SDK_INDEX = join(SDK_SRC, "index.ts");
 describe("AgentPattern Module Structure", () => {
   describe("sdk/src/agents/ directory", () => {
     it("should have agents directory", () => {
-      expect(existsSync(AGENTS_DIR)).toBe(true);
+      assert.strictEqual(existsSync(AGENTS_DIR), true);
     });
 
     it("should have base.ts file", () => {
-      expect(existsSync(BASE_FILE)).toBe(true);
+      assert.strictEqual(existsSync(BASE_FILE), true);
     });
 
     it("should have index.ts file", () => {
-      expect(existsSync(AGENTS_INDEX)).toBe(true);
+      assert.strictEqual(existsSync(AGENTS_INDEX), true);
     });
   });
 
@@ -32,31 +33,31 @@ describe("AgentPattern Module Structure", () => {
     const content = readFileSync(BASE_FILE, "utf-8");
 
     it("should export AgentPattern abstract class", () => {
-      expect(content).toContain("export abstract class AgentPattern");
+      assert.ok(content.includes("export abstract class AgentPattern"));
     });
 
     it("should export AgentPatternResult interface", () => {
-      expect(content).toContain("export interface AgentPatternResult");
+      assert.ok(content.includes("export interface AgentPatternResult"));
     });
 
     it("should export AgentPatternOptions interface", () => {
-      expect(content).toContain("export interface AgentPatternOptions");
+      assert.ok(content.includes("export interface AgentPatternOptions"));
     });
 
     it("should export WorkerResult interface", () => {
-      expect(content).toContain("export interface WorkerResult");
+      assert.ok(content.includes("export interface WorkerResult"));
     });
 
     it("should export WorkerTask interface", () => {
-      expect(content).toContain("export interface WorkerTask");
+      assert.ok(content.includes("export interface WorkerTask"));
     });
 
     it("should export RunWorkersOptions interface", () => {
-      expect(content).toContain("export interface RunWorkersOptions");
+      assert.ok(content.includes("export interface RunWorkersOptions"));
     });
 
     it("should export RunWorkersResult interface", () => {
-      expect(content).toContain("export interface RunWorkersResult");
+      assert.ok(content.includes("export interface RunWorkersResult"));
     });
   });
 
@@ -64,35 +65,35 @@ describe("AgentPattern Module Structure", () => {
     const content = readFileSync(AGENTS_INDEX, "utf-8");
 
     it("should re-export AgentPattern", () => {
-      expect(content).toContain("AgentPattern");
+      assert.ok(content.includes("AgentPattern"));
     });
 
     it("should re-export AgentPatternResult", () => {
-      expect(content).toContain("AgentPatternResult");
+      assert.ok(content.includes("AgentPatternResult"));
     });
 
     it("should re-export AgentPatternOptions", () => {
-      expect(content).toContain("AgentPatternOptions");
+      assert.ok(content.includes("AgentPatternOptions"));
     });
 
     it("should re-export WorkerResult", () => {
-      expect(content).toContain("WorkerResult");
+      assert.ok(content.includes("WorkerResult"));
     });
 
     it("should re-export WorkerTask", () => {
-      expect(content).toContain("WorkerTask");
+      assert.ok(content.includes("WorkerTask"));
     });
 
     it("should re-export RunWorkersOptions", () => {
-      expect(content).toContain("RunWorkersOptions");
+      assert.ok(content.includes("RunWorkersOptions"));
     });
 
     it("should re-export RunWorkersResult", () => {
-      expect(content).toContain("RunWorkersResult");
+      assert.ok(content.includes("RunWorkersResult"));
     });
 
     it("should have PRD Section 3.4 comment", () => {
-      expect(content).toContain("PRD Section 3.4");
+      assert.ok(content.includes("PRD Section 3.4"));
     });
   });
 
@@ -100,39 +101,39 @@ describe("AgentPattern Module Structure", () => {
     const content = readFileSync(SDK_INDEX, "utf-8");
 
     it("should export from agents module", () => {
-      expect(content).toContain('from "./agents/index.js"');
+      assert.ok(content.includes('from "./agents/index.js"'));
     });
 
     it("should export AgentPattern", () => {
-      expect(content).toContain("AgentPattern");
+      assert.ok(content.includes("AgentPattern"));
     });
 
     it("should export AgentPatternResult type", () => {
-      expect(content).toContain("type AgentPatternResult");
+      assert.ok(content.includes("type AgentPatternResult"));
     });
 
     it("should export AgentPatternOptions type", () => {
-      expect(content).toContain("type AgentPatternOptions");
+      assert.ok(content.includes("type AgentPatternOptions"));
     });
 
     it("should export WorkerResult type", () => {
-      expect(content).toContain("type WorkerResult");
+      assert.ok(content.includes("type WorkerResult"));
     });
 
     it("should export WorkerTask type", () => {
-      expect(content).toContain("type WorkerTask");
+      assert.ok(content.includes("type WorkerTask"));
     });
 
     it("should export RunWorkersOptions type", () => {
-      expect(content).toContain("type RunWorkersOptions");
+      assert.ok(content.includes("type RunWorkersOptions"));
     });
 
     it("should export RunWorkersResult type", () => {
-      expect(content).toContain("type RunWorkersResult");
+      assert.ok(content.includes("type RunWorkersResult"));
     });
 
     it("should have PRD Section 3.4 comment", () => {
-      expect(content).toContain("PRD Section 3.4");
+      assert.ok(content.includes("PRD Section 3.4"));
     });
   });
 });
@@ -141,19 +142,19 @@ describe("AgentPatternResult interface", () => {
   const content = readFileSync(BASE_FILE, "utf-8");
 
   it("should have response field", () => {
-    expect(content).toMatch(/response:\s*string/);
+    assert.ok(/response:\s*string/.test(content));
   });
 
   it("should have totalDuration field", () => {
-    expect(content).toMatch(/totalDuration:\s*number/);
+    assert.ok(/totalDuration:\s*number/.test(content));
   });
 
   it("should have timeSaved field", () => {
-    expect(content).toMatch(/timeSaved:\s*number/);
+    assert.ok(/timeSaved:\s*number/.test(content));
   });
 
   it("should document as base result interface", () => {
-    expect(content).toContain("Base result interface for all agent patterns");
+    assert.ok(content.includes("Base result interface for all agent patterns"));
   });
 });
 
@@ -161,19 +162,19 @@ describe("AgentPatternOptions interface", () => {
   const content = readFileSync(BASE_FILE, "utf-8");
 
   it("should have workspaceKey option", () => {
-    expect(content).toMatch(/workspaceKey\?:\s*string/);
+    assert.ok(/workspaceKey\?:\s*string/.test(content));
   });
 
   it("should have timeout option", () => {
-    expect(content).toMatch(/timeout\?:\s*number/);
+    assert.ok(/timeout\?:\s*number/.test(content));
   });
 
   it("should document default timeout as 5 minutes", () => {
-    expect(content).toContain("Defaults to 300000 (5 minutes)");
+    assert.ok(content.includes("Defaults to 300000 (5 minutes)"));
   });
 
   it("should document as base options interface", () => {
-    expect(content).toContain("Base options interface for all agent patterns");
+    assert.ok(content.includes("Base options interface for all agent patterns"));
   });
 });
 
@@ -181,24 +182,24 @@ describe("WorkerResult interface", () => {
   const content = readFileSync(BASE_FILE, "utf-8");
 
   it("should have name field", () => {
-    expect(content).toContain("WorkerResult");
-    expect(content).toMatch(/name:\s*string/);
+    assert.ok(content.includes("WorkerResult"));
+    assert.ok(/name:\s*string/.test(content));
   });
 
   it("should have result field", () => {
-    expect(content).toMatch(/result:\s*string/);
+    assert.ok(/result:\s*string/.test(content));
   });
 
   it("should have success field", () => {
-    expect(content).toMatch(/success:\s*boolean/);
+    assert.ok(/success:\s*boolean/.test(content));
   });
 
   it("should have duration field", () => {
-    expect(content).toMatch(/duration:\s*number/);
+    assert.ok(/duration:\s*number/.test(content));
   });
 
   it("should have optional error field", () => {
-    expect(content).toMatch(/error\?:\s*string/);
+    assert.ok(/error\?:\s*string/.test(content));
   });
 });
 
@@ -206,25 +207,25 @@ describe("WorkerTask interface", () => {
   const content = readFileSync(BASE_FILE, "utf-8");
 
   it("should have name field", () => {
-    expect(content).toContain("WorkerTask");
+    assert.ok(content.includes("WorkerTask"));
     // Verify it's in WorkerTask context
     const workerTaskSection = content.substring(
       content.indexOf("export interface WorkerTask"),
       content.indexOf("export interface WorkerTask") + 500
     );
-    expect(workerTaskSection).toContain("name:");
+    assert.ok(workerTaskSection.includes("name:"));
   });
 
   it("should have systemPrompt field", () => {
-    expect(content).toMatch(/systemPrompt:\s*string/);
+    assert.ok(/systemPrompt:\s*string/.test(content));
   });
 
   it("should have prompt field", () => {
-    expect(content).toMatch(/prompt:\s*string/);
+    assert.ok(/prompt:\s*string/.test(content));
   });
 
   it("should have optional model field", () => {
-    expect(content).toMatch(/model\?:\s*string/);
+    assert.ok(/model\?:\s*string/.test(content));
   });
 });
 
@@ -232,25 +233,25 @@ describe("RunWorkersOptions interface", () => {
   const content = readFileSync(BASE_FILE, "utf-8");
 
   it("should have timeout option", () => {
-    expect(content).toContain("RunWorkersOptions");
+    assert.ok(content.includes("RunWorkersOptions"));
     // Find the RunWorkersOptions section
     const optionsSection = content.substring(
       content.indexOf("export interface RunWorkersOptions"),
       content.indexOf("export interface RunWorkersOptions") + 600
     );
-    expect(optionsSection).toContain("timeout?:");
+    assert.ok(optionsSection.includes("timeout?:"));
   });
 
   it("should have continueOnError option", () => {
-    expect(content).toContain("continueOnError?:");
+    assert.ok(content.includes("continueOnError?:"));
   });
 
   it("should document continueOnError default as true", () => {
-    expect(content).toContain("Defaults to true");
+    assert.ok(content.includes("Defaults to true"));
   });
 
   it("should have onWorkerComplete callback option", () => {
-    expect(content).toContain("onWorkerComplete?:");
+    assert.ok(content.includes("onWorkerComplete?:"));
   });
 });
 
@@ -258,7 +259,7 @@ describe("RunWorkersResult interface", () => {
   const content = readFileSync(BASE_FILE, "utf-8");
 
   it("should have results array", () => {
-    expect(content).toContain("results: WorkerResult[]");
+    assert.ok(content.includes("results: WorkerResult[]"));
   });
 
   it("should have totalDuration field", () => {
@@ -267,7 +268,7 @@ describe("RunWorkersResult interface", () => {
       content.indexOf("export interface RunWorkersResult"),
       content.indexOf("export interface RunWorkersResult") + 600
     );
-    expect(resultSection).toContain("totalDuration:");
+    assert.ok(resultSection.includes("totalDuration:"));
   });
 
   it("should have timeSaved field", () => {
@@ -275,15 +276,15 @@ describe("RunWorkersResult interface", () => {
       content.indexOf("export interface RunWorkersResult"),
       content.indexOf("export interface RunWorkersResult") + 600
     );
-    expect(resultSection).toContain("timeSaved:");
+    assert.ok(resultSection.includes("timeSaved:"));
   });
 
   it("should have successCount field", () => {
-    expect(content).toMatch(/successCount:\s*number/);
+    assert.ok(/successCount:\s*number/.test(content));
   });
 
   it("should have failureCount field", () => {
-    expect(content).toMatch(/failureCount:\s*number/);
+    assert.ok(/failureCount:\s*number/.test(content));
   });
 });
 
@@ -292,101 +293,101 @@ describe("AgentPattern abstract class", () => {
 
   describe("class structure", () => {
     it("should be abstract", () => {
-      expect(content).toContain("export abstract class AgentPattern");
+      assert.ok(content.includes("export abstract class AgentPattern"));
     });
 
     it("should have generic type parameters", () => {
-      expect(content).toContain("AgentPattern<");
-      expect(content).toContain("TResult extends AgentPatternResult");
-      expect(content).toContain("TOptions extends AgentPatternOptions");
+      assert.ok(content.includes("AgentPattern<"));
+      assert.ok(content.includes("TResult extends AgentPatternResult"));
+      assert.ok(content.includes("TOptions extends AgentPatternOptions"));
     });
 
     it("should have protected options field", () => {
-      expect(content).toContain("protected options: TOptions");
+      assert.ok(content.includes("protected options: TOptions"));
     });
 
     it("should have static DEFAULT_TIMEOUT constant", () => {
-      expect(content).toContain("static readonly DEFAULT_TIMEOUT = 300000");
+      assert.ok(content.includes("static readonly DEFAULT_TIMEOUT = 300000"));
     });
   });
 
   describe("constructor", () => {
     it("should accept optional TOptions parameter", () => {
-      expect(content).toContain("constructor(options?: TOptions)");
+      assert.ok(content.includes("constructor(options?: TOptions)"));
     });
 
     it("should set default timeout", () => {
-      expect(content).toContain("timeout: AgentPattern.DEFAULT_TIMEOUT");
+      assert.ok(content.includes("timeout: AgentPattern.DEFAULT_TIMEOUT"));
     });
 
     it("should spread provided options", () => {
-      expect(content).toContain("...options");
+      assert.ok(content.includes("...options"));
     });
   });
 
   describe("execute method", () => {
     it("should be abstract", () => {
-      expect(content).toContain("abstract execute(input: string)");
+      assert.ok(content.includes("abstract execute(input: string)"));
     });
 
     it("should return Promise<TResult>", () => {
-      expect(content).toContain("Promise<TResult>");
+      assert.ok(content.includes("Promise<TResult>"));
     });
 
     it("should be documented as main entry point", () => {
-      expect(content).toContain("main entry point that subclasses must implement");
+      assert.ok(content.includes("main entry point that subclasses must implement"));
     });
   });
 
   describe("runWorkers method", () => {
     it("should be protected", () => {
-      expect(content).toContain("protected async runWorkers");
+      assert.ok(content.includes("protected async runWorkers"));
     });
 
     it("should accept WorkerTask array and options", () => {
-      expect(content).toContain(
+      assert.ok(content.includes(
         "runWorkers(\n    tasks: WorkerTask[],\n    options?: RunWorkersOptions\n  )"
-      );
+      ));
     });
 
     it("should return Promise<RunWorkersResult>", () => {
-      expect(content).toContain("Promise<RunWorkersResult>");
+      assert.ok(content.includes("Promise<RunWorkersResult>"));
     });
 
     it("should convert to ParallelAgentTask format", () => {
-      expect(content).toContain("ParallelAgentTask[]");
+      assert.ok(content.includes("ParallelAgentTask[]"));
     });
 
     it("should call runParallelAgents", () => {
-      expect(content).toContain("runParallelAgents(parallelTasks");
+      assert.ok(content.includes("runParallelAgents(parallelTasks"));
     });
 
     it("should calculate timing metrics", () => {
-      expect(content).toContain("const totalDuration = Date.now() - startTime");
-      expect(content).toContain("const sumOfDurations = results.reduce");
+      assert.ok(content.includes("const totalDuration = Date.now() - startTime"));
+      assert.ok(content.includes("const sumOfDurations = results.reduce"));
     });
 
     it("should count successes and failures", () => {
-      expect(content).toContain("const successCount = results.filter");
-      expect(content).toContain("const failureCount = results.length - successCount");
+      assert.ok(content.includes("const successCount = results.filter"));
+      assert.ok(content.includes("const failureCount = results.length - successCount"));
     });
 
     it("should have example in documentation", () => {
-      expect(content).toContain("@example");
-      expect(content).toContain("const result = await this.runWorkers(tasks");
+      assert.ok(content.includes("@example"));
+      assert.ok(content.includes("const result = await this.runWorkers(tasks"));
     });
   });
 
   describe("merge method", () => {
     it("should be protected", () => {
-      expect(content).toContain("protected async merge");
+      assert.ok(content.includes("protected async merge"));
     });
 
     it("should accept context, results, systemPrompt, and model", () => {
-      expect(content).toContain("merge(\n    context: string,");
-      expect(content).toContain("workerResults: WorkerResult[]");
-      expect(content).toContain("mergerSystemPrompt: string");
-      expect(content).toContain("mergerModel: string");
+      assert.ok(content.includes("merge(\n    context: string,"));
+      assert.ok(content.includes("workerResults: WorkerResult[]"));
+      assert.ok(content.includes("mergerSystemPrompt: string"));
+      assert.ok(content.includes("mergerModel: string"));
     });
 
     it("should return Promise<string>", () => {
@@ -395,81 +396,81 @@ describe("AgentPattern abstract class", () => {
         content.indexOf("protected async merge"),
         content.indexOf("protected async merge") + 400
       );
-      expect(mergeMethod).toContain("Promise<string>");
+      assert.ok(mergeMethod.includes("Promise<string>"));
     });
 
     it("should have default model of sonnet", () => {
-      expect(content).toContain('mergerModel: string = "sonnet"');
+      assert.ok(content.includes('mergerModel: string = "sonnet"'));
     });
 
     it("should format worker findings", () => {
-      expect(content).toContain("const findings = workerResults");
+      assert.ok(content.includes("const findings = workerResults"));
     });
 
     it("should use Agent.define for merger", () => {
-      expect(content).toContain("Agent.define(");
-      expect(content).toContain("`merger-${Date.now()}`");
+      assert.ok(content.includes("Agent.define("));
+      assert.ok(content.includes("`merger-${Date.now()}`"));
     });
 
     it("should handle failed workers in output", () => {
-      expect(content).toContain("[Failed:");
+      assert.ok(content.includes("[Failed:"));
     });
   });
 
   describe("runSingleAgent method", () => {
     it("should be protected", () => {
-      expect(content).toContain("protected async runSingleAgent");
+      assert.ok(content.includes("protected async runSingleAgent"));
     });
 
     it("should accept name, systemPrompt, prompt, and optional model", () => {
-      expect(content).toContain("runSingleAgent(\n    name: string,");
-      expect(content).toContain("systemPrompt: string,");
-      expect(content).toContain("prompt: string,");
-      expect(content).toContain("model?: string");
+      assert.ok(content.includes("runSingleAgent(\n    name: string,"));
+      assert.ok(content.includes("systemPrompt: string,"));
+      assert.ok(content.includes("prompt: string,"));
+      assert.ok(content.includes("model?: string"));
     });
 
     it("should return Promise<string>", () => {
       // Find in runSingleAgent method context
       const methodStart = content.indexOf("protected async runSingleAgent");
       const methodSection = content.substring(methodStart, methodStart + 300);
-      expect(methodSection).toContain("Promise<string>");
+      assert.ok(methodSection.includes("Promise<string>"));
     });
 
     it("should use Agent.define", () => {
-      expect(content).toContain("Agent.define(`${name}-${Date.now()}`");
+      assert.ok(content.includes("Agent.define(`${name}-${Date.now()}`"));
     });
 
     it("should use workspaceKey from options", () => {
-      expect(content).toContain("workspaceKey: this.options.workspaceKey");
+      assert.ok(content.includes("workspaceKey: this.options.workspaceKey"));
     });
   });
 
   describe("calculateTimingMetrics method", () => {
     it("should be protected", () => {
-      expect(content).toContain("protected calculateTimingMetrics");
+      assert.ok(content.includes("protected calculateTimingMetrics"));
     });
 
     it("should accept startTime and workerDurations", () => {
-      expect(content).toContain("calculateTimingMetrics(\n    startTime: number,");
-      expect(content).toContain("workerDurations: number[]");
+      assert.ok(content.includes("calculateTimingMetrics(\n    startTime: number,"));
+      assert.ok(content.includes("workerDurations: number[]"));
     });
 
     it("should return object with totalDuration and timeSaved", () => {
-      expect(content).toContain("{ totalDuration: number; timeSaved: number }");
+      assert.ok(content.includes("{ totalDuration: number; timeSaved: number }"));
     });
 
     it("should calculate timeSaved as max of 0", () => {
-      expect(content).toContain("Math.max(0, sumOfDurations - totalDuration)");
+      assert.ok(content.includes("Math.max(0, sumOfDurations - totalDuration)"));
     });
   });
 
   describe("getter methods", () => {
     it("should have timeout getter", () => {
-      expect(content).toContain("protected get timeout()");
+      assert.ok(content.includes("protected get timeout()"));
     });
 
     it("should have workspaceKey getter", () => {
-      expect(content).toContain("protected get workspaceKey()");
+      assert.ok(content.includes("protected get workspaceKey()"));
     });
   });
 });
@@ -478,24 +479,24 @@ describe("Imports and dependencies", () => {
   const content = readFileSync(BASE_FILE, "utf-8");
 
   it("should import Agent from agent.js", () => {
-    expect(content).toContain('import { Agent } from "../agent.js"');
+    assert.ok(content.includes('import { Agent } from "../agent.js"'));
   });
 
   it("should import runParallelAgents from parallel.js", () => {
-    expect(content).toContain("runParallelAgents");
-    expect(content).toContain('from "../parallel.js"');
+    assert.ok(content.includes("runParallelAgents"));
+    assert.ok(content.includes('from "../parallel.js"'));
   });
 
   it("should import ParallelAgentTask type", () => {
-    expect(content).toContain("type ParallelAgentTask");
+    assert.ok(content.includes("type ParallelAgentTask"));
   });
 
   it("should import RunParallelAgentsOptions type", () => {
-    expect(content).toContain("type RunParallelAgentsOptions");
+    assert.ok(content.includes("type RunParallelAgentsOptions"));
   });
 
   it("should import ParallelAgentResult type", () => {
-    expect(content).toContain("type ParallelAgentResult");
+    assert.ok(content.includes("type ParallelAgentResult"));
   });
 });
 
@@ -503,44 +504,44 @@ describe("Documentation", () => {
   const content = readFileSync(BASE_FILE, "utf-8");
 
   it("should have module documentation", () => {
-    expect(content).toContain("@module");
+    assert.ok(content.includes("@module"));
   });
 
   it("should have JSDoc for AgentPattern class", () => {
-    expect(content).toContain("Abstract base class for building custom agent patterns");
+    assert.ok(content.includes("Abstract base class for building custom agent patterns"));
   });
 
   it("should document what agent patterns are", () => {
-    expect(content).toContain("meta-agents that orchestrate multiple agents");
+    assert.ok(content.includes("meta-agents that orchestrate multiple agents"));
   });
 
   it("should list common functionality provided", () => {
-    expect(content).toContain("Parallel worker execution via `runWorkers()`");
-    expect(content).toContain("Result merging via `merge()`");
-    expect(content).toContain("Single agent execution via `runSingleAgent()`");
-    expect(content).toContain("Timing metrics calculation");
+    assert.ok(content.includes("Parallel worker execution via `runWorkers()`"));
+    assert.ok(content.includes("Result merging via `merge()`"));
+    assert.ok(content.includes("Single agent execution via `runSingleAgent()`"));
+    assert.ok(content.includes("Timing metrics calculation"));
   });
 
   it("should document what subclasses must implement", () => {
-    expect(content).toContain("Subclasses must implement:");
-    expect(content).toContain("`execute(input: string): Promise<T>`");
+    assert.ok(content.includes("Subclasses must implement:"));
+    assert.ok(content.includes("`execute(input: string): Promise<T>`"));
   });
 
   it("should have example usage showing inheritance", () => {
-    expect(content).toContain("@example");
-    expect(content).toContain("extends AgentPattern<MyResult, MyOptions>");
+    assert.ok(content.includes("@example"));
+    assert.ok(content.includes("extends AgentPattern<MyResult, MyOptions>"));
   });
 
   it("should show example result interface extension", () => {
-    expect(content).toContain("interface MyResult extends AgentPatternResult");
+    assert.ok(content.includes("interface MyResult extends AgentPatternResult"));
   });
 
   it("should show example options interface extension", () => {
-    expect(content).toContain("interface MyOptions extends AgentPatternOptions");
+    assert.ok(content.includes("interface MyOptions extends AgentPatternOptions"));
   });
 
   it("should show example execute method implementation", () => {
-    expect(content).toContain("async execute(input: string)");
+    assert.ok(content.includes("async execute(input: string)"));
   });
 });
 
@@ -548,32 +549,32 @@ describe("PRD Section 3.4 compliance", () => {
   const content = readFileSync(BASE_FILE, "utf-8");
 
   it("should be an abstract class", () => {
-    expect(content).toContain("abstract class AgentPattern");
+    assert.ok(content.includes("abstract class AgentPattern"));
   });
 
   it("should have execute abstract method", () => {
-    expect(content).toContain("abstract execute(input: string): Promise<TResult>");
+    assert.ok(content.includes("abstract execute(input: string): Promise<TResult>"));
   });
 
   it("should have protected runParallel-like method (runWorkers)", () => {
-    expect(content).toContain("protected async runWorkers");
+    assert.ok(content.includes("protected async runWorkers"));
   });
 
   it("should have protected merge method", () => {
-    expect(content).toContain("protected async merge");
+    assert.ok(content.includes("protected async merge"));
   });
 
   it("should support generic result types", () => {
-    expect(content).toContain("TResult extends AgentPatternResult");
+    assert.ok(content.includes("TResult extends AgentPatternResult"));
   });
 
   it("should support generic options types", () => {
-    expect(content).toContain("TOptions extends AgentPatternOptions");
+    assert.ok(content.includes("TOptions extends AgentPatternOptions"));
   });
 
   it("should provide base interfaces for extension", () => {
-    expect(content).toContain("export interface AgentPatternResult");
-    expect(content).toContain("export interface AgentPatternOptions");
+    assert.ok(content.includes("export interface AgentPatternResult"));
+    assert.ok(content.includes("export interface AgentPatternOptions"));
   });
 });
 
@@ -582,21 +583,21 @@ describe("Design patterns", () => {
 
   it("should use composition over inheritance for parallel execution", () => {
     // Uses runParallelAgents internally rather than inheriting from it
-    expect(content).toContain("runParallelAgents(parallelTasks");
+    assert.ok(content.includes("runParallelAgents(parallelTasks"));
   });
 
   it("should use template method pattern (execute as abstract)", () => {
-    expect(content).toContain("abstract execute");
+    assert.ok(content.includes("abstract execute"));
   });
 
   it("should provide protected utility methods for subclasses", () => {
-    expect(content).toContain("protected async runWorkers");
-    expect(content).toContain("protected async merge");
-    expect(content).toContain("protected async runSingleAgent");
-    expect(content).toContain("protected calculateTimingMetrics");
+    assert.ok(content.includes("protected async runWorkers"));
+    assert.ok(content.includes("protected async merge"));
+    assert.ok(content.includes("protected async runSingleAgent"));
+    assert.ok(content.includes("protected calculateTimingMetrics"));
   });
 
   it("should encapsulate options with protected access", () => {
-    expect(content).toContain("protected options: TOptions");
+    assert.ok(content.includes("protected options: TOptions"));
   });
 });

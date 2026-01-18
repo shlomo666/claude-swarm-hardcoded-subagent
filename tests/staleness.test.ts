@@ -11,9 +11,10 @@
  * - SKILL.md documentation
  */
 
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { describe, it, beforeEach, afterEach } from "node:test";
+import assert from "node:assert";
+import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { join } from "node:path";
 
 describe("Session Staleness Utilities (PRD Section 4.4)", () => {
   // Use ARCHITECT_SESSION_FILE override to avoid directory changes
@@ -44,103 +45,103 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
   describe("Module exports", () => {
     it("exports DEFAULT_STALENESS_THRESHOLD_MS constant", async () => {
       const sdk = await import("../sdk/src/state.js");
-      expect(sdk.DEFAULT_STALENESS_THRESHOLD_MS).toBeDefined();
-      expect(typeof sdk.DEFAULT_STALENESS_THRESHOLD_MS).toBe("number");
+      assert.ok(sdk.DEFAULT_STALENESS_THRESHOLD_MS !== undefined);
+      assert.strictEqual(typeof sdk.DEFAULT_STALENESS_THRESHOLD_MS, "number");
     });
 
     it("DEFAULT_STALENESS_THRESHOLD_MS is 24 hours in milliseconds", async () => {
       const sdk = await import("../sdk/src/state.js");
-      expect(sdk.DEFAULT_STALENESS_THRESHOLD_MS).toBe(24 * 60 * 60 * 1000);
+      assert.strictEqual(sdk.DEFAULT_STALENESS_THRESHOLD_MS, 24 * 60 * 60 * 1000);
     });
 
     it("exports formatDuration function", async () => {
       const sdk = await import("../sdk/src/state.js");
-      expect(sdk.formatDuration).toBeDefined();
-      expect(typeof sdk.formatDuration).toBe("function");
+      assert.ok(sdk.formatDuration !== undefined);
+      assert.strictEqual(typeof sdk.formatDuration, "function");
     });
 
     it("exports checkSessionStaleness function", async () => {
       const sdk = await import("../sdk/src/state.js");
-      expect(sdk.checkSessionStaleness).toBeDefined();
-      expect(typeof sdk.checkSessionStaleness).toBe("function");
+      assert.ok(sdk.checkSessionStaleness !== undefined);
+      assert.strictEqual(typeof sdk.checkSessionStaleness, "function");
     });
 
     it("exports checkAllSessionStaleness function", async () => {
       const sdk = await import("../sdk/src/state.js");
-      expect(sdk.checkAllSessionStaleness).toBeDefined();
-      expect(typeof sdk.checkAllSessionStaleness).toBe("function");
+      assert.ok(sdk.checkAllSessionStaleness !== undefined);
+      assert.strictEqual(typeof sdk.checkAllSessionStaleness, "function");
     });
 
     it("exports touchAgentTimestamp function", async () => {
       const sdk = await import("../sdk/src/state.js");
-      expect(sdk.touchAgentTimestamp).toBeDefined();
-      expect(typeof sdk.touchAgentTimestamp).toBe("function");
+      assert.ok(sdk.touchAgentTimestamp !== undefined);
+      assert.strictEqual(typeof sdk.touchAgentTimestamp, "function");
     });
 
     it("exports touchAgentTimestampSync function", async () => {
       const sdk = await import("../sdk/src/state.js");
-      expect(sdk.touchAgentTimestampSync).toBeDefined();
-      expect(typeof sdk.touchAgentTimestampSync).toBe("function");
+      assert.ok(sdk.touchAgentTimestampSync !== undefined);
+      assert.strictEqual(typeof sdk.touchAgentTimestampSync, "function");
     });
 
     it("exports StalenessCheckOptions type", async () => {
       // Type exports are compile-time only, verify by importing
       const indexContent = readFileSync(join(process.cwd(), "sdk/src/index.ts"), "utf-8");
-      expect(indexContent).toContain("type StalenessCheckOptions");
+      assert.ok(indexContent.includes("type StalenessCheckOptions"));
     });
 
     it("exports StalenessCheckResult type", async () => {
       const indexContent = readFileSync(join(process.cwd(), "sdk/src/index.ts"), "utf-8");
-      expect(indexContent).toContain("type StalenessCheckResult");
+      assert.ok(indexContent.includes("type StalenessCheckResult"));
     });
   });
 
   describe("formatDuration function", () => {
     it("returns 'just now' for durations under 1 minute", async () => {
       const { formatDuration } = await import("../sdk/src/state.js");
-      expect(formatDuration(0)).toBe("just now");
-      expect(formatDuration(30 * 1000)).toBe("just now");
-      expect(formatDuration(59 * 1000)).toBe("just now");
+      assert.strictEqual(formatDuration(0), "just now");
+      assert.strictEqual(formatDuration(30 * 1000), "just now");
+      assert.strictEqual(formatDuration(59 * 1000), "just now");
     });
 
     it("formats minutes correctly", async () => {
       const { formatDuration } = await import("../sdk/src/state.js");
-      expect(formatDuration(60 * 1000)).toBe("1 minute ago");
-      expect(formatDuration(2 * 60 * 1000)).toBe("2 minutes ago");
-      expect(formatDuration(59 * 60 * 1000)).toBe("59 minutes ago");
+      assert.strictEqual(formatDuration(60 * 1000), "1 minute ago");
+      assert.strictEqual(formatDuration(2 * 60 * 1000), "2 minutes ago");
+      assert.strictEqual(formatDuration(59 * 60 * 1000), "59 minutes ago");
     });
 
     it("formats hours correctly", async () => {
       const { formatDuration } = await import("../sdk/src/state.js");
-      expect(formatDuration(60 * 60 * 1000)).toBe("1 hour ago");
-      expect(formatDuration(2 * 60 * 60 * 1000)).toBe("2 hours ago");
-      expect(formatDuration(23 * 60 * 60 * 1000)).toBe("23 hours ago");
+      assert.strictEqual(formatDuration(60 * 60 * 1000), "1 hour ago");
+      assert.strictEqual(formatDuration(2 * 60 * 60 * 1000), "2 hours ago");
+      assert.strictEqual(formatDuration(23 * 60 * 60 * 1000), "23 hours ago");
     });
 
     it("formats days correctly", async () => {
       const { formatDuration } = await import("../sdk/src/state.js");
-      expect(formatDuration(24 * 60 * 60 * 1000)).toBe("1 day ago");
-      expect(formatDuration(2 * 24 * 60 * 60 * 1000)).toBe("2 days ago");
-      expect(formatDuration(7 * 24 * 60 * 60 * 1000)).toBe("7 days ago");
+      assert.strictEqual(formatDuration(24 * 60 * 60 * 1000), "1 day ago");
+      assert.strictEqual(formatDuration(2 * 24 * 60 * 60 * 1000), "2 days ago");
+      assert.strictEqual(formatDuration(7 * 24 * 60 * 60 * 1000), "7 days ago");
     });
 
     it("uses singular form for 1 unit", async () => {
       const { formatDuration } = await import("../sdk/src/state.js");
-      expect(formatDuration(1 * 60 * 1000)).toBe("1 minute ago");
-      expect(formatDuration(1 * 60 * 60 * 1000)).toBe("1 hour ago");
-      expect(formatDuration(1 * 24 * 60 * 60 * 1000)).toBe("1 day ago");
+      assert.strictEqual(formatDuration(1 * 60 * 1000), "1 minute ago");
+      assert.strictEqual(formatDuration(1 * 60 * 60 * 1000), "1 hour ago");
+      assert.strictEqual(formatDuration(1 * 24 * 60 * 60 * 1000), "1 day ago");
     });
   });
 
   describe("AgentState timestamp fields", () => {
     it("AgentState interface includes lastUsedAt field", async () => {
       const stateContent = readFileSync(join(process.cwd(), "sdk/src/state.ts"), "utf-8");
-      expect(stateContent).toContain("lastUsedAt?: string");
+      assert.ok(stateContent.includes("lastUsedAt?: string"));
     });
 
     it("AgentState interface includes createdAt field", async () => {
       const stateContent = readFileSync(join(process.cwd(), "sdk/src/state.ts"), "utf-8");
-      expect(stateContent).toContain("createdAt?: string");
+      assert.ok(stateContent.includes("createdAt?: string"));
     });
 
     it("isValidState accepts lastUsedAt as optional string", async () => {
@@ -156,7 +157,7 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
           },
         },
       };
-      expect(isValidState(stateWithTimestamp)).toBe(true);
+      assert.strictEqual(isValidState(stateWithTimestamp), true);
     });
 
     it("isValidState accepts createdAt as optional string", async () => {
@@ -172,7 +173,7 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
           },
         },
       };
-      expect(isValidState(stateWithTimestamp)).toBe(true);
+      assert.strictEqual(isValidState(stateWithTimestamp), true);
     });
 
     it("isValidState rejects non-string lastUsedAt", async () => {
@@ -188,7 +189,7 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
           },
         },
       };
-      expect(isValidState(stateWithInvalidTimestamp)).toBe(false);
+      assert.strictEqual(isValidState(stateWithInvalidTimestamp), false);
     });
 
     it("isValidState rejects non-string createdAt", async () => {
@@ -204,7 +205,7 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
           },
         },
       };
-      expect(isValidState(stateWithInvalidTimestamp)).toBe(false);
+      assert.strictEqual(isValidState(stateWithInvalidTimestamp), false);
     });
   });
 
@@ -223,7 +224,7 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
       writeStateSync(state);
 
       const result = checkSessionStaleness("test-agent");
-      expect(result.name).toBe("test-agent");
+      assert.strictEqual(result.name, "test-agent");
     });
 
     it("returns isStale: false for non-existent agent", async () => {
@@ -233,9 +234,9 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
       writeStateSync(state);
 
       const result = checkSessionStaleness("nonexistent");
-      expect(result.isStale).toBe(false);
-      expect(result.ageMs).toBeNull();
-      expect(result.warning).toBeNull();
+      assert.strictEqual(result.isStale, false);
+      assert.strictEqual(result.ageMs, null);
+      assert.strictEqual(result.warning, null);
     });
 
     it("returns isStale: false for agent without lastUsedAt", async () => {
@@ -251,9 +252,9 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
       writeStateSync(state);
 
       const result = checkSessionStaleness("test-agent");
-      expect(result.isStale).toBe(false);
-      expect(result.ageMs).toBeNull();
-      expect(result.warning).toContain("no timestamp");
+      assert.strictEqual(result.isStale, false);
+      assert.strictEqual(result.ageMs, null);
+      assert.ok(result.warning !== null && result.warning.includes("no timestamp"));
     });
 
     it("returns isStale: false for recently used session", async () => {
@@ -269,9 +270,9 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
       writeStateSync(state);
 
       const result = checkSessionStaleness("test-agent");
-      expect(result.isStale).toBe(false);
-      expect(result.ageMs).toBeLessThan(1000); // Less than 1 second
-      expect(result.warning).toBeNull();
+      assert.strictEqual(result.isStale, false);
+      assert.ok(result.ageMs !== null && result.ageMs < 1000); // Less than 1 second
+      assert.strictEqual(result.warning, null);
     });
 
     it("returns isStale: true for old session (>24 hours)", async () => {
@@ -290,9 +291,9 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
       writeStateSync(state);
 
       const result = checkSessionStaleness("test-agent");
-      expect(result.isStale).toBe(true);
-      expect(result.ageMs).toBeGreaterThan(24 * 60 * 60 * 1000);
-      expect(result.warning).toContain("reduced recall");
+      assert.strictEqual(result.isStale, true);
+      assert.ok(result.ageMs !== null && result.ageMs > 24 * 60 * 60 * 1000);
+      assert.ok(result.warning !== null && result.warning.includes("reduced recall"));
     });
 
     it("respects custom threshold", async () => {
@@ -312,13 +313,13 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
 
       // With default threshold (24 hours), should not be stale
       const result1 = checkSessionStaleness("test-agent");
-      expect(result1.isStale).toBe(false);
+      assert.strictEqual(result1.isStale, false);
 
       // With 1 hour threshold, should be stale
       const result2 = checkSessionStaleness("test-agent", undefined, {
         thresholdMs: 1 * 60 * 60 * 1000, // 1 hour
       });
-      expect(result2.isStale).toBe(true);
+      assert.strictEqual(result2.isStale, true);
     });
 
     it("includes human-readable age", async () => {
@@ -337,7 +338,7 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
       writeStateSync(state);
 
       const result = checkSessionStaleness("test-agent");
-      expect(result.ageHuman).toBe("5 hours ago");
+      assert.strictEqual(result.ageHuman, "5 hours ago");
     });
   });
 
@@ -349,7 +350,7 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
       writeStateSync(state);
 
       const results = checkAllSessionStaleness();
-      expect(results).toEqual([]);
+      assert.deepStrictEqual(results, []);
     });
 
     it("returns results for all agents", async () => {
@@ -369,8 +370,8 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
       writeStateSync(state);
 
       const results = checkAllSessionStaleness();
-      expect(results).toHaveLength(2);
-      expect(results.map((r) => r.name).sort()).toEqual(["agent-1", "agent-2"]);
+      assert.strictEqual(results.length, 2);
+      assert.deepStrictEqual(results.map((r) => r.name).sort(), ["agent-1", "agent-2"]);
     });
 
     it("identifies stale agents correctly", async () => {
@@ -394,8 +395,8 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
 
       const results = checkAllSessionStaleness();
       const staleAgents = results.filter((r) => r.isStale);
-      expect(staleAgents).toHaveLength(1);
-      expect(staleAgents[0].name).toBe("stale-agent");
+      assert.strictEqual(staleAgents.length, 1);
+      assert.strictEqual(staleAgents[0].name, "stale-agent");
     });
   });
 
@@ -418,8 +419,8 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
       touchAgentTimestampSync("test-agent");
       const afterTouch = readStateSync().agents["test-agent"].lastUsedAt;
 
-      expect(afterTouch).not.toBe(beforeTouch);
-      expect(new Date(afterTouch!).getTime()).toBeGreaterThan(new Date(beforeTouch!).getTime());
+      assert.notStrictEqual(afterTouch, beforeTouch);
+      assert.ok(new Date(afterTouch!).getTime() > new Date(beforeTouch!).getTime());
     });
 
     it("touchAgentTimestamp updates lastUsedAt (async)", async () => {
@@ -444,8 +445,8 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
       const afterState = await readState();
       const afterTouch = afterState.agents["test-agent"].lastUsedAt;
 
-      expect(afterTouch).not.toBe(beforeTouch);
-      expect(new Date(afterTouch!).getTime()).toBeGreaterThan(new Date(beforeTouch!).getTime());
+      assert.notStrictEqual(afterTouch, beforeTouch);
+      assert.ok(new Date(afterTouch!).getTime() > new Date(beforeTouch!).getTime());
     });
 
     it("touchAgentTimestampSync is no-op for non-existent agent", async () => {
@@ -458,101 +459,101 @@ describe("Session Staleness Utilities (PRD Section 4.4)", () => {
       touchAgentTimestampSync("nonexistent");
 
       const afterState = readStateSync();
-      expect(afterState.agents["nonexistent"]).toBeUndefined();
+      assert.strictEqual(afterState.agents["nonexistent"], undefined);
     });
   });
 
   describe("Agent class timestamp integration", () => {
     it("Agent.define sets createdAt for new agents", async () => {
       const agentContent = readFileSync(join(process.cwd(), "sdk/src/agent.ts"), "utf-8");
-      expect(agentContent).toContain("createdAt: existingAgent?.createdAt ?? now");
+      assert.ok(agentContent.includes("createdAt: existingAgent?.createdAt ?? now"));
     });
 
     it("Agent.define preserves createdAt for existing agents", async () => {
       const agentContent = readFileSync(join(process.cwd(), "sdk/src/agent.ts"), "utf-8");
-      expect(agentContent).toContain("existingAgent?.createdAt");
+      assert.ok(agentContent.includes("existingAgent?.createdAt"));
     });
 
     it("persistSessionId updates lastUsedAt timestamp", async () => {
       const agentContent = readFileSync(join(process.cwd(), "sdk/src/agent.ts"), "utf-8");
-      expect(agentContent).toContain("agentState.lastUsedAt = new Date().toISOString()");
+      assert.ok(agentContent.includes("agentState.lastUsedAt = new Date().toISOString()"));
     });
   });
 
   describe("SDK index exports staleness utilities", () => {
     it("exports DEFAULT_STALENESS_THRESHOLD_MS", async () => {
       const indexContent = readFileSync(join(process.cwd(), "sdk/src/index.ts"), "utf-8");
-      expect(indexContent).toContain("DEFAULT_STALENESS_THRESHOLD_MS");
+      assert.ok(indexContent.includes("DEFAULT_STALENESS_THRESHOLD_MS"));
     });
 
     it("exports formatDuration", async () => {
       const indexContent = readFileSync(join(process.cwd(), "sdk/src/index.ts"), "utf-8");
-      expect(indexContent).toContain("formatDuration");
+      assert.ok(indexContent.includes("formatDuration"));
     });
 
     it("exports checkSessionStaleness", async () => {
       const indexContent = readFileSync(join(process.cwd(), "sdk/src/index.ts"), "utf-8");
-      expect(indexContent).toContain("checkSessionStaleness");
+      assert.ok(indexContent.includes("checkSessionStaleness"));
     });
 
     it("exports checkAllSessionStaleness", async () => {
       const indexContent = readFileSync(join(process.cwd(), "sdk/src/index.ts"), "utf-8");
-      expect(indexContent).toContain("checkAllSessionStaleness");
+      assert.ok(indexContent.includes("checkAllSessionStaleness"));
     });
 
     it("exports touchAgentTimestamp", async () => {
       const indexContent = readFileSync(join(process.cwd(), "sdk/src/index.ts"), "utf-8");
-      expect(indexContent).toContain("touchAgentTimestamp");
+      assert.ok(indexContent.includes("touchAgentTimestamp"));
     });
 
     it("exports touchAgentTimestampSync", async () => {
       const indexContent = readFileSync(join(process.cwd(), "sdk/src/index.ts"), "utf-8");
-      expect(indexContent).toContain("touchAgentTimestampSync");
+      assert.ok(indexContent.includes("touchAgentTimestampSync"));
     });
   });
 
   describe("SKILL.md documentation", () => {
     it("documents session staleness feature", () => {
       const skillMd = readFileSync(join(process.cwd(), "skills/architect/skill/SKILL.md"), "utf-8");
-      expect(skillMd).toContain("Session Staleness");
+      assert.ok(skillMd.includes("Session Staleness"));
     });
 
     it("documents checkSessionStaleness function", () => {
       const skillMd = readFileSync(join(process.cwd(), "skills/architect/skill/SKILL.md"), "utf-8");
-      expect(skillMd).toContain("checkSessionStaleness");
+      assert.ok(skillMd.includes("checkSessionStaleness"));
     });
 
     it("documents checkAllSessionStaleness function", () => {
       const skillMd = readFileSync(join(process.cwd(), "skills/architect/skill/SKILL.md"), "utf-8");
-      expect(skillMd).toContain("checkAllSessionStaleness");
+      assert.ok(skillMd.includes("checkAllSessionStaleness"));
     });
 
     it("documents 24-hour default threshold", () => {
       const skillMd = readFileSync(join(process.cwd(), "skills/architect/skill/SKILL.md"), "utf-8");
-      expect(skillMd).toContain("24 hour");
+      assert.ok(skillMd.includes("24 hour"));
     });
 
     it("documents StalenessCheckResult fields", () => {
       const skillMd = readFileSync(join(process.cwd(), "skills/architect/skill/SKILL.md"), "utf-8");
-      expect(skillMd).toContain("isStale");
-      expect(skillMd).toContain("ageMs");
-      expect(skillMd).toContain("ageHuman");
-      expect(skillMd).toContain("lastUsedAt");
+      assert.ok(skillMd.includes("isStale"));
+      assert.ok(skillMd.includes("ageMs"));
+      assert.ok(skillMd.includes("ageHuman"));
+      assert.ok(skillMd.includes("lastUsedAt"));
     });
 
     it("documents custom threshold option", () => {
       const skillMd = readFileSync(join(process.cwd(), "skills/architect/skill/SKILL.md"), "utf-8");
-      expect(skillMd).toContain("thresholdMs");
+      assert.ok(skillMd.includes("thresholdMs"));
     });
 
     it("documents troubleshooting for stale sessions", () => {
       const skillMd = readFileSync(join(process.cwd(), "skills/architect/skill/SKILL.md"), "utf-8");
-      expect(skillMd).toContain("Session appears stale");
+      assert.ok(skillMd.includes("Session appears stale"));
     });
 
     it("documents touchAgentTimestampSync in troubleshooting", () => {
       const skillMd = readFileSync(join(process.cwd(), "skills/architect/skill/SKILL.md"), "utf-8");
-      expect(skillMd).toContain("touchAgentTimestampSync");
+      assert.ok(skillMd.includes("touchAgentTimestampSync"));
     });
   });
 });

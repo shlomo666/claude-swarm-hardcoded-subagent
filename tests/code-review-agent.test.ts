@@ -2,7 +2,8 @@
  * Tests for CodeReviewAgent - Pre-built agent pattern for code review tasks.
  */
 
-import { describe, it, expect } from "vitest";
+import { describe, it } from "node:test";
+import assert from "node:assert";
 import { readFileSync, existsSync } from "fs";
 import { join } from "path";
 
@@ -16,15 +17,15 @@ const SDK_INDEX = join(SDK_SRC, "index.ts");
 describe("CodeReviewAgent Module Structure", () => {
   describe("sdk/src/agents/ directory", () => {
     it("should have agents directory", () => {
-      expect(existsSync(AGENTS_DIR)).toBe(true);
+      assert.strictEqual(existsSync(AGENTS_DIR), true);
     });
 
     it("should have code-review.ts file", () => {
-      expect(existsSync(CODE_REVIEW_FILE)).toBe(true);
+      assert.strictEqual(existsSync(CODE_REVIEW_FILE), true);
     });
 
     it("should have index.ts file", () => {
-      expect(existsSync(AGENTS_INDEX)).toBe(true);
+      assert.strictEqual(existsSync(AGENTS_INDEX), true);
     });
   });
 
@@ -32,31 +33,31 @@ describe("CodeReviewAgent Module Structure", () => {
     const content = readFileSync(CODE_REVIEW_FILE, "utf-8");
 
     it("should export CodeReviewAgent class", () => {
-      expect(content).toContain("export class CodeReviewAgent");
+      assert.ok(content.includes("export class CodeReviewAgent"));
     });
 
     it("should export CodeReviewAgentOptions interface", () => {
-      expect(content).toContain("export interface CodeReviewAgentOptions");
+      assert.ok(content.includes("export interface CodeReviewAgentOptions"));
     });
 
     it("should export CodeReviewResult interface", () => {
-      expect(content).toContain("export interface CodeReviewResult");
+      assert.ok(content.includes("export interface CodeReviewResult"));
     });
 
     it("should export ReviewerResult interface", () => {
-      expect(content).toContain("export interface ReviewerResult");
+      assert.ok(content.includes("export interface ReviewerResult"));
     });
 
     it("should export ReviewerConfig interface", () => {
-      expect(content).toContain("export interface ReviewerConfig");
+      assert.ok(content.includes("export interface ReviewerConfig"));
     });
 
     it("should export ReviewerType type", () => {
-      expect(content).toContain("export type ReviewerType");
+      assert.ok(content.includes("export type ReviewerType"));
     });
 
     it("should export IssueSummary interface", () => {
-      expect(content).toContain("export interface IssueSummary");
+      assert.ok(content.includes("export interface IssueSummary"));
     });
   });
 
@@ -64,35 +65,35 @@ describe("CodeReviewAgent Module Structure", () => {
     const content = readFileSync(AGENTS_INDEX, "utf-8");
 
     it("should re-export CodeReviewAgent", () => {
-      expect(content).toContain("CodeReviewAgent");
+      assert.ok(content.includes("CodeReviewAgent"));
     });
 
     it("should re-export CodeReviewAgentOptions", () => {
-      expect(content).toContain("CodeReviewAgentOptions");
+      assert.ok(content.includes("CodeReviewAgentOptions"));
     });
 
     it("should re-export CodeReviewResult", () => {
-      expect(content).toContain("CodeReviewResult");
+      assert.ok(content.includes("CodeReviewResult"));
     });
 
     it("should re-export ReviewerResult", () => {
-      expect(content).toContain("ReviewerResult");
+      assert.ok(content.includes("ReviewerResult"));
     });
 
     it("should re-export ReviewerConfig", () => {
-      expect(content).toContain("ReviewerConfig");
+      assert.ok(content.includes("ReviewerConfig"));
     });
 
     it("should re-export ReviewerType", () => {
-      expect(content).toContain("ReviewerType");
+      assert.ok(content.includes("ReviewerType"));
     });
 
     it("should re-export IssueSummary", () => {
-      expect(content).toContain("IssueSummary");
+      assert.ok(content.includes("IssueSummary"));
     });
 
     it("should import from code-review.js", () => {
-      expect(content).toContain('from "./code-review.js"');
+      assert.ok(content.includes('from "./code-review.js"'));
     });
   });
 
@@ -100,39 +101,39 @@ describe("CodeReviewAgent Module Structure", () => {
     const content = readFileSync(SDK_INDEX, "utf-8");
 
     it("should export from agents module", () => {
-      expect(content).toContain('from "./agents/index.js"');
+      assert.ok(content.includes('from "./agents/index.js"'));
     });
 
     it("should export CodeReviewAgent", () => {
-      expect(content).toContain("CodeReviewAgent");
+      assert.ok(content.includes("CodeReviewAgent"));
     });
 
     it("should export CodeReviewAgentOptions type", () => {
-      expect(content).toContain("type CodeReviewAgentOptions");
+      assert.ok(content.includes("type CodeReviewAgentOptions"));
     });
 
     it("should export CodeReviewResult type", () => {
-      expect(content).toContain("type CodeReviewResult");
+      assert.ok(content.includes("type CodeReviewResult"));
     });
 
     it("should export ReviewerResult type", () => {
-      expect(content).toContain("type ReviewerResult");
+      assert.ok(content.includes("type ReviewerResult"));
     });
 
     it("should export ReviewerConfig type", () => {
-      expect(content).toContain("type ReviewerConfig");
+      assert.ok(content.includes("type ReviewerConfig"));
     });
 
     it("should export ReviewerType type", () => {
-      expect(content).toContain("type ReviewerType");
+      assert.ok(content.includes("type ReviewerType"));
     });
 
     it("should export IssueSummary type", () => {
-      expect(content).toContain("type IssueSummary");
+      assert.ok(content.includes("type IssueSummary"));
     });
 
     it("should have PRD Section 3.2 comment", () => {
-      expect(content).toContain("PRD Section 3.2");
+      assert.ok(content.includes("PRD Section 3.2"));
     });
   });
 });
@@ -141,15 +142,15 @@ describe("ReviewerType type", () => {
   const content = readFileSync(CODE_REVIEW_FILE, "utf-8");
 
   it("should include security reviewer type", () => {
-    expect(content).toContain('"security"');
+    assert.ok(content.includes('"security"'));
   });
 
   it("should include style reviewer type", () => {
-    expect(content).toContain('"style"');
+    assert.ok(content.includes('"style"'));
   });
 
   it("should include logic reviewer type", () => {
-    expect(content).toContain('"logic"');
+    assert.ok(content.includes('"logic"'));
   });
 });
 
@@ -157,15 +158,15 @@ describe("ReviewerConfig interface", () => {
   const content = readFileSync(CODE_REVIEW_FILE, "utf-8");
 
   it("should have enabled option", () => {
-    expect(content).toMatch(/enabled\?:\s*boolean/);
+    assert.ok(/enabled\?:\s*boolean/.test(content));
   });
 
   it("should have systemPrompt option", () => {
-    expect(content).toMatch(/systemPrompt\?:\s*string/);
+    assert.ok(/systemPrompt\?:\s*string/.test(content));
   });
 
   it("should have model option", () => {
-    expect(content).toMatch(/model\?:\s*string/);
+    assert.ok(/model\?:\s*string/.test(content));
   });
 });
 
@@ -173,57 +174,57 @@ describe("CodeReviewAgentOptions interface", () => {
   const content = readFileSync(CODE_REVIEW_FILE, "utf-8");
 
   it("should have reviewerModel option", () => {
-    expect(content).toMatch(/reviewerModel\?:\s*string/);
+    assert.ok(/reviewerModel\?:\s*string/.test(content));
   });
 
   it("should have mergerModel option", () => {
-    expect(content).toMatch(/mergerModel\?:\s*string/);
+    assert.ok(/mergerModel\?:\s*string/.test(content));
   });
 
   it("should have securityReviewer option", () => {
-    expect(content).toMatch(/securityReviewer\?:\s*ReviewerConfig/);
+    assert.ok(/securityReviewer\?:\s*ReviewerConfig/.test(content));
   });
 
   it("should have styleReviewer option", () => {
-    expect(content).toMatch(/styleReviewer\?:\s*ReviewerConfig/);
+    assert.ok(/styleReviewer\?:\s*ReviewerConfig/.test(content));
   });
 
   it("should have logicReviewer option", () => {
-    expect(content).toMatch(/logicReviewer\?:\s*ReviewerConfig/);
+    assert.ok(/logicReviewer\?:\s*ReviewerConfig/.test(content));
   });
 
   it("should have mergerSystemPrompt option", () => {
-    expect(content).toMatch(/mergerSystemPrompt\?:\s*string/);
+    assert.ok(/mergerSystemPrompt\?:\s*string/.test(content));
   });
 
   it("should have workspaceKey option", () => {
-    expect(content).toMatch(/workspaceKey\?:\s*string/);
+    assert.ok(/workspaceKey\?:\s*string/.test(content));
   });
 
   it("should have context option", () => {
-    expect(content).toMatch(/context\?:\s*string/);
+    assert.ok(/context\?:\s*string/.test(content));
   });
 
   it("should have timeout option", () => {
-    expect(content).toMatch(/timeout\?:\s*number/);
+    assert.ok(/timeout\?:\s*number/.test(content));
   });
 
   it("should have onReviewerComplete callback option", () => {
-    expect(content).toContain("onReviewerComplete");
+    assert.ok(content.includes("onReviewerComplete"));
   });
 
   it("should have outputFormat option", () => {
-    expect(content).toContain("outputFormat");
-    expect(content).toContain('"detailed"');
-    expect(content).toContain('"summary"');
-    expect(content).toContain('"actionable"');
+    assert.ok(content.includes("outputFormat"));
+    assert.ok(content.includes('"detailed"'));
+    assert.ok(content.includes('"summary"'));
+    assert.ok(content.includes('"actionable"'));
   });
 
   it("should have severityThreshold option", () => {
-    expect(content).toContain("severityThreshold");
-    expect(content).toContain('"all"');
-    expect(content).toContain('"medium"');
-    expect(content).toContain('"high"');
+    assert.ok(content.includes("severityThreshold"));
+    assert.ok(content.includes('"all"'));
+    assert.ok(content.includes('"medium"'));
+    assert.ok(content.includes('"high"'));
   });
 });
 
@@ -231,27 +232,27 @@ describe("CodeReviewResult interface", () => {
   const content = readFileSync(CODE_REVIEW_FILE, "utf-8");
 
   it("should have response field", () => {
-    expect(content).toMatch(/response:\s*string/);
+    assert.ok(/response:\s*string/.test(content));
   });
 
   it("should have reviewerResults field", () => {
-    expect(content).toContain("reviewerResults: ReviewerResult[]");
+    assert.ok(content.includes("reviewerResults: ReviewerResult[]"));
   });
 
   it("should have reviewerCount field", () => {
-    expect(content).toMatch(/reviewerCount:\s*number/);
+    assert.ok(/reviewerCount:\s*number/.test(content));
   });
 
   it("should have totalDuration field", () => {
-    expect(content).toMatch(/totalDuration:\s*number/);
+    assert.ok(/totalDuration:\s*number/.test(content));
   });
 
   it("should have timeSaved field", () => {
-    expect(content).toMatch(/timeSaved:\s*number/);
+    assert.ok(/timeSaved:\s*number/.test(content));
   });
 
   it("should have issueSummary field", () => {
-    expect(content).toContain("issueSummary: IssueSummary");
+    assert.ok(content.includes("issueSummary: IssueSummary"));
   });
 });
 
@@ -259,23 +260,23 @@ describe("ReviewerResult interface", () => {
   const content = readFileSync(CODE_REVIEW_FILE, "utf-8");
 
   it("should have type field", () => {
-    expect(content).toContain("type: ReviewerType");
+    assert.ok(content.includes("type: ReviewerType"));
   });
 
   it("should have name field", () => {
-    expect(content).toMatch(/name:\s*string/);
+    assert.ok(/name:\s*string/.test(content));
   });
 
   it("should have result field", () => {
-    expect(content).toMatch(/result:\s*string/);
+    assert.ok(/result:\s*string/.test(content));
   });
 
   it("should have success field", () => {
-    expect(content).toMatch(/success:\s*boolean/);
+    assert.ok(/success:\s*boolean/.test(content));
   });
 
   it("should have duration field", () => {
-    expect(content).toMatch(/duration:\s*number/);
+    assert.ok(/duration:\s*number/.test(content));
   });
 });
 
@@ -283,19 +284,19 @@ describe("IssueSummary interface", () => {
   const content = readFileSync(CODE_REVIEW_FILE, "utf-8");
 
   it("should have security count field", () => {
-    expect(content).toMatch(/security:\s*number/);
+    assert.ok(/security:\s*number/.test(content));
   });
 
   it("should have style count field", () => {
-    expect(content).toMatch(/style:\s*number/);
+    assert.ok(/style:\s*number/.test(content));
   });
 
   it("should have logic count field", () => {
-    expect(content).toMatch(/logic:\s*number/);
+    assert.ok(/logic:\s*number/.test(content));
   });
 
   it("should have total count field", () => {
-    expect(content).toMatch(/total:\s*number/);
+    assert.ok(/total:\s*number/.test(content));
   });
 });
 
@@ -304,129 +305,129 @@ describe("CodeReviewAgent class", () => {
 
   describe("constructor", () => {
     it("should accept optional CodeReviewAgentOptions", () => {
-      expect(content).toContain("constructor(options?: CodeReviewAgentOptions)");
+      assert.ok(content.includes("constructor(options?: CodeReviewAgentOptions)"));
     });
 
     it("should set default reviewerModel to haiku", () => {
-      expect(content).toContain('reviewerModel: "haiku"');
+      assert.ok(content.includes('reviewerModel: "haiku"'));
     });
 
     it("should set default mergerModel to sonnet", () => {
-      expect(content).toContain('mergerModel: "sonnet"');
+      assert.ok(content.includes('mergerModel: "sonnet"'));
     });
 
     it("should set default timeout to 300000", () => {
-      expect(content).toContain("timeout: 300000");
+      assert.ok(content.includes("timeout: 300000"));
     });
 
     it("should set default outputFormat to detailed", () => {
-      expect(content).toContain('outputFormat: "detailed"');
+      assert.ok(content.includes('outputFormat: "detailed"'));
     });
 
     it("should set default severityThreshold to all", () => {
-      expect(content).toContain('severityThreshold: "all"');
+      assert.ok(content.includes('severityThreshold: "all"'));
     });
 
     it("should enable all reviewers by default", () => {
-      expect(content).toContain("securityReviewer: { enabled: true }");
-      expect(content).toContain("styleReviewer: { enabled: true }");
-      expect(content).toContain("logicReviewer: { enabled: true }");
+      assert.ok(content.includes("securityReviewer: { enabled: true }"));
+      assert.ok(content.includes("styleReviewer: { enabled: true }"));
+      assert.ok(content.includes("logicReviewer: { enabled: true }"));
     });
   });
 
   describe("review method", () => {
     it("should have review method", () => {
-      expect(content).toContain("async review(");
+      assert.ok(content.includes("async review("));
     });
 
     it("should accept codeOrDiff parameter", () => {
-      expect(content).toContain("codeOrDiff: string");
+      assert.ok(content.includes("codeOrDiff: string"));
     });
 
     it("should accept optional description parameter", () => {
-      expect(content).toContain("description?: string");
+      assert.ok(content.includes("description?: string"));
     });
 
     it("should return Promise<CodeReviewResult>", () => {
-      expect(content).toContain("Promise<CodeReviewResult>");
+      assert.ok(content.includes("Promise<CodeReviewResult>"));
     });
 
     it("should get enabled reviewers", () => {
-      expect(content).toContain("getEnabledReviewers()");
+      assert.ok(content.includes("getEnabledReviewers()"));
     });
 
     it("should handle single reviewer case", () => {
-      expect(content).toContain("singleReviewerReview");
+      assert.ok(content.includes("singleReviewerReview"));
     });
 
     it("should call runReviewers for multiple reviewers", () => {
-      expect(content).toContain("runReviewers(");
+      assert.ok(content.includes("runReviewers("));
     });
 
     it("should call mergeResults after reviewers complete", () => {
-      expect(content).toContain("mergeResults(");
+      assert.ok(content.includes("mergeResults("));
     });
 
     it("should count issues", () => {
-      expect(content).toContain("countIssues(reviewerResults)");
+      assert.ok(content.includes("countIssues(reviewerResults)"));
     });
   });
 
   describe("runReviewers method", () => {
     it("should have runReviewers method", () => {
-      expect(content).toContain("runReviewers(");
+      assert.ok(content.includes("runReviewers("));
     });
 
     it("should use runParallelAgents", () => {
-      expect(content).toContain("runParallelAgents(tasks");
+      assert.ok(content.includes("runParallelAgents(tasks"));
     });
 
     it("should build ParallelAgentTask for each reviewer", () => {
-      expect(content).toContain("ParallelAgentTask[]");
+      assert.ok(content.includes("ParallelAgentTask[]"));
     });
 
     it("should set continueOnError to true", () => {
-      expect(content).toContain("continueOnError: true");
+      assert.ok(content.includes("continueOnError: true"));
     });
   });
 
   describe("mergeResults method", () => {
     it("should have mergeResults method", () => {
-      expect(content).toContain("mergeResults(");
+      assert.ok(content.includes("mergeResults("));
     });
 
     it("should use Agent.define for merger", () => {
-      expect(content).toContain("Agent.define(");
+      assert.ok(content.includes("Agent.define("));
     });
 
     it("should use mergerModel for synthesis", () => {
-      expect(content).toContain("this.options.mergerModel");
+      assert.ok(content.includes("this.options.mergerModel"));
     });
 
     it("should include format instruction", () => {
-      expect(content).toContain("getFormatInstruction()");
+      assert.ok(content.includes("getFormatInstruction()"));
     });
 
     it("should include severity instruction", () => {
-      expect(content).toContain("getSeverityInstruction()");
+      assert.ok(content.includes("getSeverityInstruction()"));
     });
   });
 
   describe("getEnabledReviewers method", () => {
     it("should have getEnabledReviewers method", () => {
-      expect(content).toContain("getEnabledReviewers(): ReviewerType[]");
+      assert.ok(content.includes("getEnabledReviewers(): ReviewerType[]"));
     });
 
     it("should check securityReviewer enabled", () => {
-      expect(content).toContain("this.options.securityReviewer?.enabled !== false");
+      assert.ok(content.includes("this.options.securityReviewer?.enabled !== false"));
     });
 
     it("should check styleReviewer enabled", () => {
-      expect(content).toContain("this.options.styleReviewer?.enabled !== false");
+      assert.ok(content.includes("this.options.styleReviewer?.enabled !== false"));
     });
 
     it("should check logicReviewer enabled", () => {
-      expect(content).toContain("this.options.logicReviewer?.enabled !== false");
+      assert.ok(content.includes("this.options.logicReviewer?.enabled !== false"));
     });
   });
 });
@@ -436,81 +437,81 @@ describe("Default prompts", () => {
 
   describe("DEFAULT_SECURITY_REVIEWER_PROMPT", () => {
     it("should be defined", () => {
-      expect(content).toContain("DEFAULT_SECURITY_REVIEWER_PROMPT");
+      assert.ok(content.includes("DEFAULT_SECURITY_REVIEWER_PROMPT"));
     });
 
     it("should focus on security vulnerabilities", () => {
-      expect(content).toContain("security vulnerabilities");
+      assert.ok(content.includes("security vulnerabilities"));
     });
 
     it("should mention injection vulnerabilities", () => {
-      expect(content).toContain("Injection vulnerabilities");
+      assert.ok(content.includes("Injection vulnerabilities"));
     });
 
     it("should mention OWASP", () => {
-      expect(content).toContain("OWASP");
+      assert.ok(content.includes("OWASP"));
     });
 
     it("should require severity ratings", () => {
-      expect(content).toContain("severity: HIGH, MEDIUM, or LOW");
+      assert.ok(content.includes("severity: HIGH, MEDIUM, or LOW"));
     });
   });
 
   describe("DEFAULT_STYLE_REVIEWER_PROMPT", () => {
     it("should be defined", () => {
-      expect(content).toContain("DEFAULT_STYLE_REVIEWER_PROMPT");
+      assert.ok(content.includes("DEFAULT_STYLE_REVIEWER_PROMPT"));
     });
 
     it("should focus on style and consistency", () => {
-      expect(content).toContain("code style and consistency");
+      assert.ok(content.includes("code style and consistency"));
     });
 
     it("should mention naming conventions", () => {
-      expect(content).toContain("Naming conventions");
+      assert.ok(content.includes("Naming conventions"));
     });
 
     it("should mention DRY principle", () => {
-      expect(content).toContain("DRY");
+      assert.ok(content.includes("DRY"));
     });
   });
 
   describe("DEFAULT_LOGIC_REVIEWER_PROMPT", () => {
     it("should be defined", () => {
-      expect(content).toContain("DEFAULT_LOGIC_REVIEWER_PROMPT");
+      assert.ok(content.includes("DEFAULT_LOGIC_REVIEWER_PROMPT"));
     });
 
     it("should focus on logic and correctness", () => {
-      expect(content).toContain("logic and correctness");
+      assert.ok(content.includes("logic and correctness"));
     });
 
     it("should mention off-by-one errors", () => {
-      expect(content).toContain("Off-by-one errors");
+      assert.ok(content.includes("Off-by-one errors"));
     });
 
     it("should mention edge cases", () => {
-      expect(content).toContain("Edge case handling");
+      assert.ok(content.includes("Edge case handling"));
     });
 
     it("should mention race conditions", () => {
-      expect(content).toContain("Race conditions");
+      assert.ok(content.includes("Race conditions"));
     });
   });
 
   describe("DEFAULT_MERGER_SYSTEM_PROMPT", () => {
     it("should be defined", () => {
-      expect(content).toContain("DEFAULT_MERGER_SYSTEM_PROMPT");
+      assert.ok(content.includes("DEFAULT_MERGER_SYSTEM_PROMPT"));
     });
 
     it("should mention code review synthesis", () => {
-      expect(content).toContain("code review synthesis");
+      assert.ok(content.includes("code review synthesis"));
     });
 
     it("should mention overall assessment", () => {
-      expect(content).toContain("APPROVE, REQUEST_CHANGES, or NEEDS_DISCUSSION");
+      assert.ok(content.includes("APPROVE, REQUEST_CHANGES, or NEEDS_DISCUSSION"));
     });
 
     it("should organize by severity", () => {
-      expect(content).toContain("Organize findings by severity");
+      assert.ok(content.includes("Organize findings by severity"));
     });
   });
 });
@@ -519,13 +520,13 @@ describe("Context injection", () => {
   const content = readFileSync(CODE_REVIEW_FILE, "utf-8");
 
   it("should support context option in CodeReviewAgentOptions", () => {
-    expect(content).toContain(
+    assert.ok(content.includes(
       "Additional context to inject into reviewer prompts"
-    );
+    ));
   });
 
   it("should build context prefix when context is provided", () => {
-    expect(content).toContain("const contextPrefix = this.options.context");
+    assert.ok(content.includes("const contextPrefix = this.options.context"));
   });
 });
 
@@ -533,19 +534,19 @@ describe("Output format options", () => {
   const content = readFileSync(CODE_REVIEW_FILE, "utf-8");
 
   it("should have getFormatInstruction method", () => {
-    expect(content).toContain("getFormatInstruction()");
+    assert.ok(content.includes("getFormatInstruction()"));
   });
 
   it("should handle detailed format", () => {
-    expect(content).toContain("detailed analysis with all findings");
+    assert.ok(content.includes("detailed analysis with all findings"));
   });
 
   it("should handle summary format", () => {
-    expect(content).toContain("condensed summary");
+    assert.ok(content.includes("condensed summary"));
   });
 
   it("should handle actionable format", () => {
-    expect(content).toContain("items that require immediate action");
+    assert.ok(content.includes("items that require immediate action"));
   });
 });
 
@@ -553,15 +554,15 @@ describe("Severity threshold options", () => {
   const content = readFileSync(CODE_REVIEW_FILE, "utf-8");
 
   it("should have getSeverityInstruction method", () => {
-    expect(content).toContain("getSeverityInstruction()");
+    assert.ok(content.includes("getSeverityInstruction()"));
   });
 
   it("should handle high severity threshold", () => {
-    expect(content).toContain("Only report HIGH severity");
+    assert.ok(content.includes("Only report HIGH severity"));
   });
 
   it("should handle medium severity threshold", () => {
-    expect(content).toContain("Only report MEDIUM and HIGH severity");
+    assert.ok(content.includes("Only report MEDIUM and HIGH severity"));
   });
 });
 
@@ -569,23 +570,23 @@ describe("Issue counting", () => {
   const content = readFileSync(CODE_REVIEW_FILE, "utf-8");
 
   it("should have countIssues method", () => {
-    expect(content).toContain("countIssues(results: ReviewerResult[])");
+    assert.ok(content.includes("countIssues(results: ReviewerResult[])"));
   });
 
   it("should count HIGH severity markers", () => {
-    expect(content).toContain("\\[HIGH\\]");
+    assert.ok(content.includes("\\[HIGH\\]"));
   });
 
   it("should count MEDIUM severity markers", () => {
-    expect(content).toContain("\\[MEDIUM\\]");
+    assert.ok(content.includes("\\[MEDIUM\\]"));
   });
 
   it("should count LOW severity markers", () => {
-    expect(content).toContain("\\[LOW\\]");
+    assert.ok(content.includes("\\[LOW\\]"));
   });
 
   it("should calculate total issues", () => {
-    expect(content).toContain("summary.total = summary.security + summary.style + summary.logic");
+    assert.ok(content.includes("summary.total = summary.security + summary.style + summary.logic"));
   });
 });
 
@@ -593,20 +594,20 @@ describe("Imports and dependencies", () => {
   const content = readFileSync(CODE_REVIEW_FILE, "utf-8");
 
   it("should import Agent from agent.js", () => {
-    expect(content).toContain('import { Agent } from "../agent.js"');
+    assert.ok(content.includes('import { Agent } from "../agent.js"'));
   });
 
   it("should import runParallelAgents from parallel.js", () => {
-    expect(content).toContain("runParallelAgents");
-    expect(content).toContain('from "../parallel.js"');
+    assert.ok(content.includes("runParallelAgents"));
+    assert.ok(content.includes('from "../parallel.js"'));
   });
 
   it("should import ParallelAgentTask type", () => {
-    expect(content).toContain("type ParallelAgentTask");
+    assert.ok(content.includes("type ParallelAgentTask"));
   });
 
   it("should import RunParallelAgentsOptions type", () => {
-    expect(content).toContain("type RunParallelAgentsOptions");
+    assert.ok(content.includes("type RunParallelAgentsOptions"));
   });
 });
 
@@ -614,22 +615,22 @@ describe("Documentation", () => {
   const content = readFileSync(CODE_REVIEW_FILE, "utf-8");
 
   it("should have module documentation", () => {
-    expect(content).toContain("@module");
+    assert.ok(content.includes("@module"));
   });
 
   it("should have JSDoc for CodeReviewAgent class", () => {
-    expect(content).toContain(
+    assert.ok(content.includes(
       "A meta-agent that orchestrates multiple parallel reviewers"
-    );
+    ));
   });
 
   it("should have example usage", () => {
-    expect(content).toContain("@example");
-    expect(content).toContain('import { CodeReviewAgent } from "claude-swarm-code"');
+    assert.ok(content.includes("@example"));
+    assert.ok(content.includes('import { CodeReviewAgent } from "claude-swarm-code"'));
   });
 
   it("should document review method", () => {
-    expect(content).toContain("Performs a code review on the given code or diff");
+    assert.ok(content.includes("Performs a code review on the given code or diff"));
   });
 });
 
@@ -637,49 +638,49 @@ describe("PRD Section 3.2 compliance", () => {
   const content = readFileSync(CODE_REVIEW_FILE, "utf-8");
 
   it("should have security reviewer", () => {
-    expect(content).toContain("security");
-    expect(content).toContain("security-focused code reviewer");
+    assert.ok(content.includes("security"));
+    assert.ok(content.includes("security-focused code reviewer"));
   });
 
   it("should have style/consistency reviewer", () => {
-    expect(content).toContain("style");
-    expect(content).toContain("code style and consistency reviewer");
+    assert.ok(content.includes("style"));
+    assert.ok(content.includes("code style and consistency reviewer"));
   });
 
   it("should have logic/correctness reviewer", () => {
-    expect(content).toContain("logic");
-    expect(content).toContain("logic and correctness code reviewer");
+    assert.ok(content.includes("logic"));
+    assert.ok(content.includes("logic and correctness code reviewer"));
   });
 
   it("should merge results into actionable feedback", () => {
-    expect(content).toContain("mergeResults");
-    expect(content).toContain("actionable");
+    assert.ok(content.includes("mergeResults"));
+    assert.ok(content.includes("actionable"));
   });
 
   it("should support configuration structure", () => {
-    expect(content).toContain("CodeReviewAgentOptions");
-    expect(content).toContain("ReviewerConfig");
+    assert.ok(content.includes("CodeReviewAgentOptions"));
+    assert.ok(content.includes("ReviewerConfig"));
   });
 
   it("should have default prompts for each reviewer", () => {
-    expect(content).toContain("DEFAULT_SECURITY_REVIEWER_PROMPT");
-    expect(content).toContain("DEFAULT_STYLE_REVIEWER_PROMPT");
-    expect(content).toContain("DEFAULT_LOGIC_REVIEWER_PROMPT");
-    expect(content).toContain("DEFAULT_MERGER_SYSTEM_PROMPT");
+    assert.ok(content.includes("DEFAULT_SECURITY_REVIEWER_PROMPT"));
+    assert.ok(content.includes("DEFAULT_STYLE_REVIEWER_PROMPT"));
+    assert.ok(content.includes("DEFAULT_LOGIC_REVIEWER_PROMPT"));
+    assert.ok(content.includes("DEFAULT_MERGER_SYSTEM_PROMPT"));
   });
 
   it("should define output format", () => {
-    expect(content).toContain("CodeReviewResult");
-    expect(content).toContain("ReviewerResult");
-    expect(content).toContain("IssueSummary");
+    assert.ok(content.includes("CodeReviewResult"));
+    assert.ok(content.includes("ReviewerResult"));
+    assert.ok(content.includes("IssueSummary"));
   });
 
   it("should spawn reviewers in parallel", () => {
-    expect(content).toContain("runParallelAgents");
+    assert.ok(content.includes("runParallelAgents"));
   });
 
   it("should synthesize results via merger", () => {
-    expect(content).toContain("merger");
-    expect(content).toContain("synthesize");
+    assert.ok(content.includes("merger"));
+    assert.ok(content.includes("synthesize"));
   });
 });

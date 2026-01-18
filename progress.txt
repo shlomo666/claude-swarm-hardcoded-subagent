@@ -2328,3 +2328,27 @@ Added new helper function `checkTsxViaNpx()` that:
 3. `checkTsx` - `should pass when tsx is available via npx (even if not globally installed)`
 4. `checkTsx` - `should indicate npx in message when tsx is not globally installed but available via npx`
 5. `doctor.ts module structure` - `should export checkTsxViaNpx function`
+
+## 2026-01-18: Fix broken tests using vitest (issue found during verification)
+
+**Issue discovered**: 4 test files were importing from "vitest" which isn't installed, causing test failures.
+
+**Files converted from vitest to node:test**:
+1. `tests/staleness.test.ts` - 50 tests (using beforeEach/afterEach hooks)
+2. `tests/research-agent.test.ts` - 120 tests
+3. `tests/code-review-agent.test.ts` - 135 tests
+4. `tests/agent-pattern-base.test.ts` - 103 tests
+
+**Changes made**:
+- Replaced `import { describe, it, expect, beforeEach, afterEach } from "vitest"` with `import { describe, it, beforeEach, afterEach } from "node:test"` and `import assert from "node:assert"`
+- Converted all `expect().toBe()` to `assert.strictEqual()`
+- Converted all `expect().toContain()` to `assert.ok(content.includes())`
+- Converted all `expect().toMatch()` to `assert.ok(regex.test())`
+- Maintained full test coverage and behavior
+
+**Verification**:
+- All 1511 tests pass
+- TypeScript type checking passes
+- No linting errors
+
+**Note**: This was not a PRD task but rather a bug fix discovered during verification. All PRD v0 tasks remain complete.

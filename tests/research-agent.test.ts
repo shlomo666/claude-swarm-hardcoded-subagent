@@ -2,8 +2,9 @@
  * Tests for ResearchAgent - Pre-built agent pattern for research tasks.
  */
 
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { readFileSync, existsSync, rmSync } from "fs";
+import { describe, it } from "node:test";
+import assert from "node:assert";
+import { readFileSync, existsSync } from "fs";
 import { join } from "path";
 
 // Test file paths
@@ -16,15 +17,15 @@ const SDK_INDEX = join(SDK_SRC, "index.ts");
 describe("ResearchAgent Module Structure", () => {
   describe("sdk/src/agents/ directory", () => {
     it("should have agents directory", () => {
-      expect(existsSync(AGENTS_DIR)).toBe(true);
+      assert.strictEqual(existsSync(AGENTS_DIR), true);
     });
 
     it("should have research.ts file", () => {
-      expect(existsSync(RESEARCH_FILE)).toBe(true);
+      assert.strictEqual(existsSync(RESEARCH_FILE), true);
     });
 
     it("should have index.ts file", () => {
-      expect(existsSync(AGENTS_INDEX)).toBe(true);
+      assert.strictEqual(existsSync(AGENTS_INDEX), true);
     });
   });
 
@@ -32,27 +33,27 @@ describe("ResearchAgent Module Structure", () => {
     const content = readFileSync(RESEARCH_FILE, "utf-8");
 
     it("should export ResearchAgent class", () => {
-      expect(content).toContain("export class ResearchAgent");
+      assert.ok(content.includes("export class ResearchAgent"));
     });
 
     it("should export ResearchAgentOptions interface", () => {
-      expect(content).toContain("export interface ResearchAgentOptions");
+      assert.ok(content.includes("export interface ResearchAgentOptions"));
     });
 
     it("should export ResearchResult interface", () => {
-      expect(content).toContain("export interface ResearchResult");
+      assert.ok(content.includes("export interface ResearchResult"));
     });
 
     it("should export ExplorerResult interface", () => {
-      expect(content).toContain("export interface ExplorerResult");
+      assert.ok(content.includes("export interface ExplorerResult"));
     });
 
     it("should export analyzePrompt function", () => {
-      expect(content).toContain("export function analyzePrompt");
+      assert.ok(content.includes("export function analyzePrompt"));
     });
 
     it("should export generateTopics function", () => {
-      expect(content).toContain("export function generateTopics");
+      assert.ok(content.includes("export function generateTopics"));
     });
   });
 
@@ -60,27 +61,27 @@ describe("ResearchAgent Module Structure", () => {
     const content = readFileSync(AGENTS_INDEX, "utf-8");
 
     it("should re-export ResearchAgent", () => {
-      expect(content).toContain("ResearchAgent");
+      assert.ok(content.includes("ResearchAgent"));
     });
 
     it("should re-export ResearchAgentOptions", () => {
-      expect(content).toContain("ResearchAgentOptions");
+      assert.ok(content.includes("ResearchAgentOptions"));
     });
 
     it("should re-export ResearchResult", () => {
-      expect(content).toContain("ResearchResult");
+      assert.ok(content.includes("ResearchResult"));
     });
 
     it("should re-export ExplorerResult", () => {
-      expect(content).toContain("ExplorerResult");
+      assert.ok(content.includes("ExplorerResult"));
     });
 
     it("should re-export analyzePrompt", () => {
-      expect(content).toContain("analyzePrompt");
+      assert.ok(content.includes("analyzePrompt"));
     });
 
     it("should re-export generateTopics", () => {
-      expect(content).toContain("generateTopics");
+      assert.ok(content.includes("generateTopics"));
     });
   });
 
@@ -88,27 +89,27 @@ describe("ResearchAgent Module Structure", () => {
     const content = readFileSync(SDK_INDEX, "utf-8");
 
     it("should export from agents module", () => {
-      expect(content).toContain('from "./agents/index.js"');
+      assert.ok(content.includes('from "./agents/index.js"'));
     });
 
     it("should export ResearchAgent", () => {
-      expect(content).toContain("ResearchAgent");
+      assert.ok(content.includes("ResearchAgent"));
     });
 
     it("should export ResearchAgentOptions type", () => {
-      expect(content).toContain("type ResearchAgentOptions");
+      assert.ok(content.includes("type ResearchAgentOptions"));
     });
 
     it("should export ResearchResult type", () => {
-      expect(content).toContain("type ResearchResult");
+      assert.ok(content.includes("type ResearchResult"));
     });
 
     it("should export ExplorerResult type", () => {
-      expect(content).toContain("type ExplorerResult");
+      assert.ok(content.includes("type ExplorerResult"));
     });
 
     it("should have PRD Section 3 comment", () => {
-      expect(content).toContain("PRD Section 3");
+      assert.ok(content.includes("PRD Section 3"));
     });
   });
 });
@@ -117,43 +118,43 @@ describe("ResearchAgentOptions interface", () => {
   const content = readFileSync(RESEARCH_FILE, "utf-8");
 
   it("should have maxExplorers option", () => {
-    expect(content).toMatch(/maxExplorers\?:\s*number/);
+    assert.ok(/maxExplorers\?:\s*number/.test(content));
   });
 
   it("should have explorerModel option", () => {
-    expect(content).toMatch(/explorerModel\?:\s*string/);
+    assert.ok(/explorerModel\?:\s*string/.test(content));
   });
 
   it("should have mergerModel option", () => {
-    expect(content).toMatch(/mergerModel\?:\s*string/);
+    assert.ok(/mergerModel\?:\s*string/.test(content));
   });
 
   it("should have explorerPromptTemplate option", () => {
-    expect(content).toMatch(/explorerPromptTemplate\?:\s*string/);
+    assert.ok(/explorerPromptTemplate\?:\s*string/.test(content));
   });
 
   it("should have mergerSystemPrompt option", () => {
-    expect(content).toMatch(/mergerSystemPrompt\?:\s*string/);
+    assert.ok(/mergerSystemPrompt\?:\s*string/.test(content));
   });
 
   it("should have workspaceKey option", () => {
-    expect(content).toMatch(/workspaceKey\?:\s*string/);
+    assert.ok(/workspaceKey\?:\s*string/.test(content));
   });
 
   it("should have context option for injecting context", () => {
-    expect(content).toMatch(/context\?:\s*string/);
+    assert.ok(/context\?:\s*string/.test(content));
   });
 
   it("should have depthVsBreadth option", () => {
-    expect(content).toMatch(/depthVsBreadth\?:\s*number/);
+    assert.ok(/depthVsBreadth\?:\s*number/.test(content));
   });
 
   it("should have timeout option", () => {
-    expect(content).toMatch(/timeout\?:\s*number/);
+    assert.ok(/timeout\?:\s*number/.test(content));
   });
 
   it("should have onExplorerComplete callback option", () => {
-    expect(content).toContain("onExplorerComplete");
+    assert.ok(content.includes("onExplorerComplete"));
   });
 });
 
@@ -161,23 +162,23 @@ describe("ResearchResult interface", () => {
   const content = readFileSync(RESEARCH_FILE, "utf-8");
 
   it("should have response field", () => {
-    expect(content).toMatch(/response:\s*string/);
+    assert.ok(/response:\s*string/.test(content));
   });
 
   it("should have explorerResults field", () => {
-    expect(content).toContain("explorerResults: ExplorerResult[]");
+    assert.ok(content.includes("explorerResults: ExplorerResult[]"));
   });
 
   it("should have explorerCount field", () => {
-    expect(content).toMatch(/explorerCount:\s*number/);
+    assert.ok(/explorerCount:\s*number/.test(content));
   });
 
   it("should have totalDuration field", () => {
-    expect(content).toMatch(/totalDuration:\s*number/);
+    assert.ok(/totalDuration:\s*number/.test(content));
   });
 
   it("should have timeSaved field", () => {
-    expect(content).toMatch(/timeSaved:\s*number/);
+    assert.ok(/timeSaved:\s*number/.test(content));
   });
 });
 
@@ -186,24 +187,24 @@ describe("ExplorerResult interface", () => {
 
   it("should have name field", () => {
     // Match within ExplorerResult context
-    expect(content).toContain("ExplorerResult");
-    expect(content).toMatch(/name:\s*string/);
+    assert.ok(content.includes("ExplorerResult"));
+    assert.ok(/name:\s*string/.test(content));
   });
 
   it("should have topic field", () => {
-    expect(content).toMatch(/topic:\s*string/);
+    assert.ok(/topic:\s*string/.test(content));
   });
 
   it("should have result field", () => {
-    expect(content).toMatch(/result:\s*string/);
+    assert.ok(/result:\s*string/.test(content));
   });
 
   it("should have success field", () => {
-    expect(content).toMatch(/success:\s*boolean/);
+    assert.ok(/success:\s*boolean/.test(content));
   });
 
   it("should have duration field", () => {
-    expect(content).toMatch(/duration:\s*number/);
+    assert.ok(/duration:\s*number/.test(content));
   });
 });
 
@@ -212,85 +213,85 @@ describe("ResearchAgent class", () => {
 
   describe("constructor", () => {
     it("should accept optional ResearchAgentOptions", () => {
-      expect(content).toContain("constructor(options?: ResearchAgentOptions)");
+      assert.ok(content.includes("constructor(options?: ResearchAgentOptions)"));
     });
 
     it("should set default maxExplorers to 5", () => {
-      expect(content).toContain("maxExplorers: 5");
+      assert.ok(content.includes("maxExplorers: 5"));
     });
 
     it("should set default explorerModel to haiku", () => {
-      expect(content).toContain('explorerModel: "haiku"');
+      assert.ok(content.includes('explorerModel: "haiku"'));
     });
 
     it("should set default mergerModel to sonnet", () => {
-      expect(content).toContain('mergerModel: "sonnet"');
+      assert.ok(content.includes('mergerModel: "sonnet"'));
     });
 
     it("should set default depthVsBreadth to 0.5", () => {
-      expect(content).toContain("depthVsBreadth: 0.5");
+      assert.ok(content.includes("depthVsBreadth: 0.5"));
     });
 
     it("should set default timeout to 300000", () => {
-      expect(content).toContain("timeout: 300000");
+      assert.ok(content.includes("timeout: 300000"));
     });
   });
 
   describe("research method", () => {
     it("should have research method", () => {
-      expect(content).toContain("async research(prompt: string)");
+      assert.ok(content.includes("async research(prompt: string)"));
     });
 
     it("should return Promise<ResearchResult>", () => {
-      expect(content).toContain("Promise<ResearchResult>");
+      assert.ok(content.includes("Promise<ResearchResult>"));
     });
 
     it("should call analyzePrompt", () => {
-      expect(content).toContain("analyzePrompt(prompt");
+      assert.ok(content.includes("analyzePrompt(prompt"));
     });
 
     it("should handle single topic case", () => {
-      expect(content).toContain("singleExplorerResearch");
+      assert.ok(content.includes("singleExplorerResearch"));
     });
 
     it("should call runExplorers for multiple topics", () => {
-      expect(content).toContain("runExplorers(topics)");
+      assert.ok(content.includes("runExplorers(topics)"));
     });
 
     it("should call mergeResults after explorers complete", () => {
-      expect(content).toContain("mergeResults(prompt, explorerResults)");
+      assert.ok(content.includes("mergeResults(prompt, explorerResults)"));
     });
   });
 
   describe("runExplorers method", () => {
     it("should have runExplorers method", () => {
-      expect(content).toContain("runExplorers(topics: string[])");
+      assert.ok(content.includes("runExplorers(topics: string[])"));
     });
 
     it("should use runParallelAgents", () => {
-      expect(content).toContain("runParallelAgents(tasks");
+      assert.ok(content.includes("runParallelAgents(tasks"));
     });
 
     it("should build ParallelAgentTask for each topic", () => {
-      expect(content).toContain("ParallelAgentTask[]");
+      assert.ok(content.includes("ParallelAgentTask[]"));
     });
 
     it("should set continueOnError to true", () => {
-      expect(content).toContain("continueOnError: true");
+      assert.ok(content.includes("continueOnError: true"));
     });
   });
 
   describe("mergeResults method", () => {
     it("should have mergeResults method", () => {
-      expect(content).toContain("mergeResults(");
+      assert.ok(content.includes("mergeResults("));
     });
 
     it("should use Agent.define for merger", () => {
-      expect(content).toContain("Agent.define(");
+      assert.ok(content.includes("Agent.define("));
     });
 
     it("should use mergerModel for synthesis", () => {
-      expect(content).toContain("this.options.mergerModel");
+      assert.ok(content.includes("this.options.mergerModel"));
     });
   });
 });
@@ -299,41 +300,41 @@ describe("analyzePrompt function", () => {
   const content = readFileSync(RESEARCH_FILE, "utf-8");
 
   it("should be exported", () => {
-    expect(content).toContain("export function analyzePrompt");
+    assert.ok(content.includes("export function analyzePrompt"));
   });
 
   it("should accept prompt string and options", () => {
-    expect(content).toContain(
+    assert.ok(content.includes(
       "analyzePrompt(\n  prompt: string,\n  options?: ResearchAgentOptions\n)"
-    );
+    ));
   });
 
   it("should return topics array and complexity", () => {
-    expect(content).toContain("{ topics: string[]; complexity: number }");
+    assert.ok(content.includes("{ topics: string[]; complexity: number }"));
   });
 
   it("should use maxExplorers from options", () => {
-    expect(content).toContain("options?.maxExplorers ?? 5");
+    assert.ok(content.includes("options?.maxExplorers ?? 5"));
   });
 
   it("should use depthVsBreadth from options", () => {
-    expect(content).toContain("options?.depthVsBreadth ?? 0.5");
+    assert.ok(content.includes("options?.depthVsBreadth ?? 0.5"));
   });
 
   it("should detect multiple questions pattern", () => {
-    expect(content).toContain("multipleQuestions");
+    assert.ok(content.includes("multipleQuestions"));
   });
 
   it("should detect conjunctions", () => {
-    expect(content).toContain("conjunctions");
+    assert.ok(content.includes("conjunctions"));
   });
 
   it("should detect comparison keywords", () => {
-    expect(content).toContain("comparisons");
+    assert.ok(content.includes("comparisons"));
   });
 
   it("should call generateTopics", () => {
-    expect(content).toContain("generateTopics(prompt, explorerCount)");
+    assert.ok(content.includes("generateTopics(prompt, explorerCount)"));
   });
 });
 
@@ -341,33 +342,33 @@ describe("generateTopics function", () => {
   const content = readFileSync(RESEARCH_FILE, "utf-8");
 
   it("should be exported", () => {
-    expect(content).toContain("export function generateTopics");
+    assert.ok(content.includes("export function generateTopics"));
   });
 
   it("should accept prompt and count", () => {
-    expect(content).toContain(
+    assert.ok(content.includes(
       "generateTopics(prompt: string, count: number)"
-    );
+    ));
   });
 
   it("should return string array", () => {
-    expect(content).toContain("string[]");
+    assert.ok(content.includes("string[]"));
   });
 
   it("should handle single topic case", () => {
-    expect(content).toContain('if (count === 1)');
-    expect(content).toContain("return [prompt]");
+    assert.ok(content.includes('if (count === 1)'));
+    assert.ok(content.includes("return [prompt]"));
   });
 
   it("should split by conjunctions", () => {
-    expect(content).toContain("/\\band\\b/gi");
-    expect(content).toContain("/\\bor\\b/gi");
+    assert.ok(content.includes("/\\band\\b/gi"));
+    assert.ok(content.includes("/\\bor\\b/gi"));
   });
 
   it("should create aspect-based topics when natural splits insufficient", () => {
-    expect(content).toContain("Overview and main concepts");
-    expect(content).toContain("Implementation details");
-    expect(content).toContain("Common patterns and best practices");
+    assert.ok(content.includes("Overview and main concepts"));
+    assert.ok(content.includes("Implementation details"));
+    assert.ok(content.includes("Common patterns and best practices"));
   });
 });
 
@@ -376,29 +377,29 @@ describe("Default prompts", () => {
 
   describe("DEFAULT_EXPLORER_PROMPT_TEMPLATE", () => {
     it("should be defined", () => {
-      expect(content).toContain("DEFAULT_EXPLORER_PROMPT_TEMPLATE");
+      assert.ok(content.includes("DEFAULT_EXPLORER_PROMPT_TEMPLATE"));
     });
 
     it("should contain {topic} placeholder", () => {
-      expect(content).toContain("{topic}");
+      assert.ok(content.includes("{topic}"));
     });
 
     it("should instruct explorer to focus on assigned topic", () => {
-      expect(content).toContain("Focus ONLY on your assigned topic");
+      assert.ok(content.includes("Focus ONLY on your assigned topic"));
     });
   });
 
   describe("DEFAULT_MERGER_SYSTEM_PROMPT", () => {
     it("should be defined", () => {
-      expect(content).toContain("DEFAULT_MERGER_SYSTEM_PROMPT");
+      assert.ok(content.includes("DEFAULT_MERGER_SYSTEM_PROMPT"));
     });
 
     it("should instruct synthesis of findings", () => {
-      expect(content).toContain("Synthesize the findings");
+      assert.ok(content.includes("Synthesize the findings"));
     });
 
     it("should instruct to eliminate redundancy", () => {
-      expect(content).toContain("Eliminate redundancy");
+      assert.ok(content.includes("Eliminate redundancy"));
     });
   });
 });
@@ -408,17 +409,17 @@ describe("Context injection", () => {
 
   it("should support context option in ResearchAgentOptions", () => {
     // Context option documented
-    expect(content).toContain(
+    assert.ok(content.includes(
       "Additional context to inject into explorer prompts"
-    );
+    ));
   });
 
   it("should build context prefix when context is provided", () => {
-    expect(content).toContain("const contextPrefix = this.options.context");
+    assert.ok(content.includes("const contextPrefix = this.options.context"));
   });
 
   it("should include context in explorer prompts", () => {
-    expect(content).toContain("${contextPrefix}");
+    assert.ok(content.includes("${contextPrefix}"));
   });
 });
 
@@ -426,17 +427,17 @@ describe("Depth vs Breadth tradeoff", () => {
   const content = readFileSync(RESEARCH_FILE, "utf-8");
 
   it("should document depthVsBreadth option", () => {
-    expect(content).toContain(
+    assert.ok(content.includes(
       "Bias towards more explorers (breadth) or fewer but deeper exploration (depth)"
-    );
+    ));
   });
 
   it("should document range 0.0 to 1.0", () => {
-    expect(content).toContain("Range: 0.0 (depth-focused) to 1.0 (breadth-focused)");
+    assert.ok(content.includes("Range: 0.0 (depth-focused) to 1.0 (breadth-focused)"));
   });
 
   it("should use depthVsBreadth in explorer count calculation", () => {
-    expect(content).toContain("depthVsBreadth * 0.5");
+    assert.ok(content.includes("depthVsBreadth * 0.5"));
   });
 });
 
@@ -444,16 +445,16 @@ describe("Imports and dependencies", () => {
   const content = readFileSync(RESEARCH_FILE, "utf-8");
 
   it("should import Agent from agent.js", () => {
-    expect(content).toContain('import { Agent } from "../agent.js"');
+    assert.ok(content.includes('import { Agent } from "../agent.js"'));
   });
 
   it("should import runParallelAgents from parallel.js", () => {
-    expect(content).toContain("runParallelAgents");
-    expect(content).toContain('from "../parallel.js"');
+    assert.ok(content.includes("runParallelAgents"));
+    assert.ok(content.includes('from "../parallel.js"'));
   });
 
   it("should import ParallelAgentTask type", () => {
-    expect(content).toContain("type ParallelAgentTask");
+    assert.ok(content.includes("type ParallelAgentTask"));
   });
 });
 
@@ -461,22 +462,22 @@ describe("Documentation", () => {
   const content = readFileSync(RESEARCH_FILE, "utf-8");
 
   it("should have module documentation", () => {
-    expect(content).toContain("@module");
+    assert.ok(content.includes("@module"));
   });
 
   it("should have JSDoc for ResearchAgent class", () => {
-    expect(content).toContain(
+    assert.ok(content.includes(
       "A meta-agent that orchestrates multiple parallel explorers"
-    );
+    ));
   });
 
   it("should have example usage", () => {
-    expect(content).toContain("@example");
-    expect(content).toContain('import { ResearchAgent } from "claude-swarm-code/agents"');
+    assert.ok(content.includes("@example"));
+    assert.ok(content.includes('import { ResearchAgent } from "claude-swarm-code/agents"'));
   });
 
   it("should document research method", () => {
-    expect(content).toContain("Performs research on a given prompt");
+    assert.ok(content.includes("Performs research on a given prompt"));
   });
 });
 
@@ -484,53 +485,53 @@ describe("PRD Section 3.1 compliance", () => {
   const content = readFileSync(RESEARCH_FILE, "utf-8");
 
   it("should analyze prompt complexity", () => {
-    expect(content).toContain("analyzePrompt");
-    expect(content).toContain("complexity");
+    assert.ok(content.includes("analyzePrompt"));
+    assert.ok(content.includes("complexity"));
   });
 
   it("should decide explorer count based on complexity", () => {
-    expect(content).toContain("explorerCount");
+    assert.ok(content.includes("explorerCount"));
   });
 
   it("should generate focused sub-prompts", () => {
-    expect(content).toContain("generateTopics");
+    assert.ok(content.includes("generateTopics"));
   });
 
   it("should spawn explorers in parallel", () => {
-    expect(content).toContain("runParallelAgents");
+    assert.ok(content.includes("runParallelAgents"));
   });
 
   it("should merge results via synthesis agent", () => {
-    expect(content).toContain("mergeResults");
-    expect(content).toContain("merger");
+    assert.ok(content.includes("mergeResults"));
+    assert.ok(content.includes("merger"));
   });
 
   it("should return unified response", () => {
-    expect(content).toContain("ResearchResult");
-    expect(content).toContain("response");
+    assert.ok(content.includes("ResearchResult"));
+    assert.ok(content.includes("response"));
   });
 
   it("should support maxExplorers configuration", () => {
-    expect(content).toContain("maxExplorers");
+    assert.ok(content.includes("maxExplorers"));
   });
 
   it("should support explorerModel configuration", () => {
-    expect(content).toContain("explorerModel");
+    assert.ok(content.includes("explorerModel"));
   });
 
   it("should support mergerModel configuration", () => {
-    expect(content).toContain("mergerModel");
+    assert.ok(content.includes("mergerModel"));
   });
 
   it("should support explorerPromptTemplate override", () => {
-    expect(content).toContain("explorerPromptTemplate");
+    assert.ok(content.includes("explorerPromptTemplate"));
   });
 
   it("should support context injection", () => {
-    expect(content).toContain("context");
+    assert.ok(content.includes("context"));
   });
 
   it("should support depth vs breadth tradeoff", () => {
-    expect(content).toContain("depthVsBreadth");
+    assert.ok(content.includes("depthVsBreadth"));
   });
 });
