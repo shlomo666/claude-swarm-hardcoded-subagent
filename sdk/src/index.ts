@@ -63,6 +63,16 @@ export {
   getWorkerScriptPath,
 } from "./parallel.js";
 
+// Pre-built agent patterns (PRD Section 3)
+export {
+  ResearchAgent,
+  analyzePrompt,
+  generateTopics,
+  type ResearchAgentOptions,
+  type ResearchResult,
+  type ExplorerResult,
+} from "./agents/index.js";
+
 // Re-export query() and core types from Claude Agent SDK (Task 2.4)
 export { query } from "@anthropic-ai/claude-agent-sdk";
 export type {

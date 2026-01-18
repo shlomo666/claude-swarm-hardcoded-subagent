@@ -1392,3 +1392,91 @@ Marked auto-resume features as complete and documented the unique names constrai
 - /Users/Shlomo/.claude/plans/curried-enchanting-whisper.md (PRD updates)
 - skills/architect/skill/references/PATTERNS.md
 - tests/reference-docs.test.ts
+
+## 2026-01-18: PRD Section 3.1 — ResearchAgent Implementation
+
+### Summary
+
+Implemented the ResearchAgent, a meta-agent that orchestrates multiple parallel explorers for research tasks. This is the first pre-built agent pattern in the SDK.
+
+### Changes Made
+
+1. **Created `sdk/src/agents/research.ts`** with:
+   - `ResearchAgent` class with configurable options
+   - `ResearchAgentOptions` interface with all PRD-specified options:
+     - `maxExplorers` (default: 5)
+     - `explorerModel` (default: "haiku")
+     - `mergerModel` (default: "sonnet")
+     - `explorerPromptTemplate` (customizable)
+     - `mergerSystemPrompt` (customizable)
+     - `workspaceKey` for state persistence
+     - `context` for injecting additional context
+     - `depthVsBreadth` (0.0-1.0 range for exploration strategy)
+     - `timeout` and `onExplorerComplete` callback
+   - `ResearchResult` and `ExplorerResult` interfaces
+   - `analyzePrompt()` function for complexity analysis:
+     - Word count-based base complexity
+     - Pattern detection (multiple questions, conjunctions, comparisons)
+     - Explorer count calculation based on complexity and depth/breadth bias
+   - `generateTopics()` function for sub-prompt generation:
+     - Natural language splitting by conjunctions/delimiters
+     - Aspect-based topic generation fallback
+   - Default prompt templates for explorers and merger
+
+2. **Created `sdk/src/agents/index.ts`**:
+   - Re-exports all ResearchAgent types and functions
+
+3. **Updated `sdk/src/index.ts`**:
+   - Added exports for ResearchAgent and related types
+   - Added PRD Section 3 comment
+
+4. **Created `tests/research-agent.test.ts`** with 106 tests covering:
+   - Module structure (agents directory, files, exports)
+   - ResearchAgentOptions interface (all options)
+   - ResearchResult and ExplorerResult interfaces
+   - ResearchAgent class (constructor, research method, runExplorers, mergeResults)
+   - analyzePrompt function (complexity detection, topic generation)
+   - generateTopics function (splitting logic, aspect-based fallback)
+   - Default prompts (explorer template, merger prompt)
+   - Context injection support
+   - Depth vs breadth tradeoff
+   - Imports and dependencies
+   - Documentation (JSDoc, examples)
+   - PRD Section 3.1 compliance (all requirements)
+
+### API Design
+
+```typescript
+import { ResearchAgent } from "claude-swarm-code";
+
+const researcher = new ResearchAgent({
+  maxExplorers: 5,
+  explorerModel: "haiku",
+  mergerModel: "sonnet",
+  depthVsBreadth: 0.5, // 0.0 = depth, 1.0 = breadth
+  context: "Additional context here...",
+});
+
+const result = await researcher.research(
+  "How does authentication work in this codebase?"
+);
+
+console.log(result.response);           // Synthesized research response
+console.log(result.explorerCount);      // Number of explorers spawned
+console.log(result.timeSaved);          // ms saved via parallelization
+```
+
+### Test Results
+
+- **106 tests pass** in research-agent.test.ts
+- TypeScript type checking passes (`pnpm -r typecheck`)
+
+### Files Created
+
+- sdk/src/agents/research.ts
+- sdk/src/agents/index.ts
+- tests/research-agent.test.ts
+
+### Files Modified
+
+- sdk/src/index.ts
